@@ -7,6 +7,10 @@
   margin-block-end: 0;
 }
 
+.header h2 {
+  font-size: clamp(28px, 4.4vw, 48px);
+}
+
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: 1fr 1fr;

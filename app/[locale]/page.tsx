@@ -1,18 +1,17 @@
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { About } from "@/components/sections/About";
-import { Audience } from "@/components/sections/Audience";
+import { Academy } from "@/components/sections/Academy";
+import { Approach } from "@/components/sections/Approach";
 import { Beliefs } from "@/components/sections/Beliefs";
-import { FirstCourse } from "@/components/sections/FirstCourse";
 import { Hero } from "@/components/sections/Hero";
-import { HowWeTeach } from "@/components/sections/HowWeTeach";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
+import { Units } from "@/components/sections/Units";
 import { Waitlist } from "@/components/sections/Waitlist";
 import { routing } from "@/lib/i18n/routing";
 
-/** v1: one page, in the order of hq/website/sitemap.md. */
+/** v1: the FOR company page, in the order of hq/website/sitemap.md. FOR Academy is a section. */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -23,12 +22,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <HowWeTeach />
-        <FirstCourse />
-        <Audience />
-        <About />
-        <Beliefs />
+        <Approach />
+        <Units />
+        <Academy />
         <Waitlist />
+        <Beliefs />
       </main>
       <SiteFooter />
     </>

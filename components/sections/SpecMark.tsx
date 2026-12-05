@@ -1,0 +1,68 @@
+import { BAR, WORDMARK_PATH, WORDMARK_TRANSFORM } from "@/lib/brand/wordmark";
+import styles from "./SpecMark.module.css";
+
+const GAP_START = BAR.x - 10;
+const BAR_END = BAR.x + BAR.width;
+const BAR_MID = BAR.x + BAR.width / 2;
+
+/**
+ * The FOR logo drawn as an engineering spec, after the approved motion logo
+ * ("Spec + the blank opens"): the measurements draw in, the glyphs appear, the bar
+ * drops into its slot and then blinks. Static under prefers-reduced-motion.
+ * Logo units: cap height 100, so every label is a real measurement.
+ */
+export function SpecMark({ label }: { label: string }) {
+  return (
+    <svg
+      className={styles.svg}
+      viewBox="-38 -46 480 190"
+      role="img"
+      aria-label={label}
+      direction="ltr"
+      lang="en"
+    >
+      <g className={styles.lines}>
+        {/* The open line: the baseline runs on past the bar. */}
+        <line x1="-38" y1="100" x2="440" y2="100" pathLength={1} />
+        {/* Cap height. */}
+        <line x1="-12" y1="0" x2="-12" y2="100" pathLength={1} />
+        <line x1="-17" y1="0" x2="-7" y2="0" pathLength={1} />
+        <line x1="-17" y1="100" x2="-7" y2="100" pathLength={1} />
+        {/* Gap between the R and the bar. */}
+        <line x1={GAP_START} y1="-22" x2={GAP_START} y2="-10" pathLength={1} />
+        <line x1={BAR.x} y1="-22" x2={BAR.x} y2="-10" pathLength={1} />
+        <line x1={GAP_START} y1="-16" x2={BAR.x} y2="-16" pathLength={1} />
+        {/* Bar width. */}
+        <line x1={BAR.x} y1="110" x2={BAR.x} y2="122" pathLength={1} />
+        <line x1={BAR_END} y1="110" x2={BAR_END} y2="122" pathLength={1} />
+        <line x1={BAR.x} y1="116" x2={BAR_END} y2="116" pathLength={1} />
+        <line x1="440" y1="94" x2="440" y2="106" pathLength={1} />
+      </g>
+      <g className={styles.guides}>
+        <line x1="-7" y1="0" x2={BAR_END + 20} y2="0" />
+        <rect x={BAR.x} y={BAR.y} width={BAR.width} height={BAR.height} />
+      </g>
+
+      <g className={styles.text}>
+        <text x="-21" y="50" transform="rotate(-90 -21 50)" textAnchor="middle">
+          CAP 1.00
+        </text>
+        <text x={(GAP_START + BAR.x) / 2} y="-28" textAnchor="middle">
+          GAP 0.10
+        </text>
+        <text x={BAR_MID} y="74" textAnchor="middle">
+          FOR ___
+        </text>
+        <text x={BAR_MID} y="138" textAnchor="middle">
+          BAR 0.54
+        </text>
+        <text x="0" y="118">
+          BASELINE
+        </text>
+      </g>
+
+      <path className={styles.glyphs} transform={WORDMARK_TRANSFORM} d={WORDMARK_PATH} />
+      <rect className={styles.bar} x={BAR.x} y={BAR.y} width={BAR.width} height={BAR.height} />
+    </svg>
+  );
+}

@@ -1,9 +1,18 @@
 # FOR website
 
-The public site of FOR, starting with FOR Academy. v1 is one bilingual page: Arabic (default, at
-`/`) and English (at `/en`). It is built to grow into the Academy platform (course and lesson
-pages, student accounts, paid courses, progress, a dashboard) and later FOR Tech pages, without a
-rewrite.
+The public site of FOR, the company. FOR Academy (the first unit to launch) and FOR Tech are
+sections of it. v1 is one bilingual page: Arabic (default, at `/`) and English (at `/en`). It is
+built to grow into the Academy platform (course and lesson pages, student accounts, paid courses,
+progress, a dashboard) and later FOR Tech pages, without a rewrite.
+
+## Design idea
+
+FOR is a preposition: it needs a word after it. The bar in the logo is that blank. The hero draws
+the FOR logo as an engineering spec with its real measurements (CAP 1.00, GAP 0.10, BAR 0.54),
+after the approved motion logo "Spec + the blank opens", and the bar drops into its slot. The rest
+of the page keeps the same drawing language: the open line as a timeline (How FOR works), FOR Tech
+drawn as a dashed outline on a grid because it is not built yet, and FOR Academy as a drawing's
+title block where every field is a plain fact.
 
 Company context, brand rules and the page spec live in the `hq` repo:
 `hq/CLAUDE.md`, `hq/website/sitemap.md`, `hq/brand/project/README.md`. If this repo and `hq`
@@ -53,14 +62,15 @@ app/
 components/
   ui/                    brand primitives ported from hq/brand/project/components:
                          Button, Tag, Highlight, Card, Label, Navbar, SectionHeader, Field, Logo
-  sections/              page sections: SiteHeader, Hero, HowWeTeach, FirstCourse, Audience,
-                         About, Beliefs, Waitlist (+ WaitlistForm), SiteFooter
+  sections/              page sections: SiteHeader, Hero (+ SpecMark, the logo drawing), Approach,
+                         Units, Academy, Waitlist (+ WaitlistForm), Beliefs, SiteFooter
 content/
   courses/<slug>/        course content (course.json now, MDX lessons later); see its README
 lib/
   i18n/                  locales, routing, message loading, a key-parity check for ar/en
   waitlist/              email validation, the server action, storage
   content/courses.ts     typed loader for content/courses
+  brand/wordmark.ts      the FOR glyph path and bar geometry, for the hero drawing and OG image
   fonts.ts, site.ts      brand fonts; site settings (URL, email, social links)
 messages/
   ar.json, en.json       every line of copy. Never hard-code copy in components.
@@ -87,12 +97,12 @@ proxy.ts                 next-intl locale routing
   keys.
 - **Direction:** use logical properties (`margin-inline-start`, `padding-block`,
   `inset-inline-end`) so one stylesheet serves RTL and LTR. Never `left`/`right`.
-- **Colour:** the page accent is Academy Gold. Set `data-accent="signal"` on a section to switch
-  it (only About FOR does). One accent moment per section. Coloured text uses the `*-text`
+- **Colour:** the page accent is Signal orange (the company). FOR Academy blocks set
+  `data-accent="academy"` for gold. One accent moment per section. Coloured text uses the `*-text`
   tokens; never orange or gold text on bone.
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
-- **Motion:** the hero's bar is the only thing that moves (1.1s, `steps(1)`, off under
-  `prefers-reduced-motion`).
+- **Motion:** only the hero drawing moves: the spec lines draw in, the bar drops into its slot,
+  then blinks (1.1s, `steps(1)`). All of it is off under `prefers-reduced-motion`.
 - **Logos:** use `<Logo>`; never set the wordmark in a font.
 
 ## Waitlist

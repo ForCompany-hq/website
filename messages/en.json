@@ -1,96 +1,89 @@
 {
   "meta": {
-    "title": "FOR Academy — Learn AI by building real systems",
-    "description": "FOR Academy: learn AI by building real systems, not just theory. Join the waitlist and we'll tell you when the first course is out."
+    "title": "FOR — Applied intelligence, properly engineered",
+    "description": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, and teach how they're built. Starting with FOR Academy."
   },
   "common": {
     "skipToContent": "Skip to content"
   },
   "nav": {
     "label": "Main navigation",
-    "home": "FOR Academy, home",
+    "home": "FOR, home",
+    "approach": "What we do",
     "academy": "Academy",
-    "about": "About FOR",
+    "tech": "FOR Tech",
     "contact": "Contact",
-    "cta": "Join the waitlist",
+    "cta": "Academy waitlist",
     "switchText": "ع",
     "switchLabel": "العربية",
     "switchLang": "ar"
   },
   "hero": {
-    "label": "FOR ACADEMY",
-    "title": "Learn AI by building <em>real</em> systems.",
-    "lead": "Not just theory. Every lesson ends with something that works.",
-    "primary": "Join the waitlist",
-    "secondary": "Watch on YouTube",
-    "diagram": {
-      "input": "INPUT",
-      "logic": "LOGIC",
-      "output": "OUTPUT",
-      "note": "EVERY LESSON ENDS IN A WORKING SYSTEM"
-    }
+    "drawing": "The FOR logo as a technical drawing: cap height 1.00, a gap of 0.10, and the bar, 0.54 wide, on the baseline.",
+    "name": "FOR is a preposition, not an acronym. Everything we build is for someone, and for a real problem.",
+    "title": "We turn real problems into working intelligent systems.",
+    "lead": "FOR is an engineering-driven technology company for applied intelligence. We build these systems, and we teach how they're built.",
+    "primary": "Explore FOR Academy",
+    "secondary": "What we do"
   },
-  "teach": {
-    "title": "How we teach",
-    "items": {
-      "build": {
-        "label": "01 / BUILD",
-        "title": "Build, don't just watch.",
-        "body": "Every lesson ends with something that runs."
+  "approach": {
+    "title": "How FOR works",
+    "intro": "One way of working, from the first question to the thing that runs.",
+    "now": "We start here",
+    "steps": {
+      "problem": {
+        "name": "Problem",
+        "body": "We start from a real problem, not from a tool."
       },
       "system": {
-        "label": "02 / SYSTEM",
-        "title": "From basics to systems.",
-        "body": "Why before how, then we connect the parts."
+        "name": "System",
+        "body": "We build a system that solves it, with the care of real infrastructure: understood and tested."
       },
-      "honest": {
-        "label": "03 / HONEST",
-        "title": "Honest.",
-        "body": "Where tools work, and where they fail."
+      "lesson": {
+        "name": "Lesson",
+        "body": "We teach how it was built, including where it fails."
       },
-      "arabic": {
-        "label": "04 / ARABIC",
-        "title": "In Arabic.",
-        "body": "Technical terms stay in English, as you'll meet them at work."
+      "product": {
+        "name": "Product",
+        "body": "What repeats becomes a product."
       }
     }
   },
-  "course": {
-    "title": "The first course",
-    "cardTitle": "First course — coming soon",
-    "tag": "In preparation",
-    "body": "The name, content and date will be announced here when they're ready.",
-    "cta": "Join the waitlist"
-  },
-  "audience": {
-    "title": "Who it's for",
-    "items": {
-      "student": "If you're a university student who wants to build real AI systems, not just read about them, this is for you.",
-      "graduate": "If you've graduated and want to turn what you learned into something that works, this is for you.",
-      "growth": "If you want to grow your skills and understand how these systems are built from the ground up, this is for you."
-    }
-  },
-  "about": {
-    "title": "FOR: applied intelligence, properly engineered.",
-    "body": "FOR is an engineering-driven technology company. We turn real problems into working intelligent systems, and teach how they're built. We're starting with the Academy.",
-    "unitsLabel": "FOR units",
+  "units": {
+    "title": "Two units. One way of working.",
     "academy": {
-      "name": "FOR Academy",
-      "body": "Practical teaching for building AI systems.",
-      "tag": "Now"
+      "status": "Starting now",
+      "body": "Practical teaching for building AI and automation systems, in Arabic.",
+      "link": "Go to the Academy"
     },
     "tech": {
-      "name": "FOR Tech",
-      "body": "AI and automation systems for companies, and products from the solutions that repeat.",
-      "tag": "Later"
+      "status": "Later",
+      "body": "Designing and building AI and automation systems for companies and institutions, with the research, prototypes and products that come from them.",
+      "note": "In design. Not taking projects yet."
     }
   },
-  "beliefs": {
-    "title": "What we believe",
-    "items": {
-      "drudgery": "Automation should remove drudgery, not judgment.",
-      "model": "The hard part is rarely the model.",
-      "fundamentals": "Tools change fast; fundamentals don't."
+  "academy": {
+    "title": "Learn AI by building real systems.",
+    "lead": "Not just theory. Every lesson ends with something that works.",
+    "youtube": "Watch on YouTube",
+    "specLabel": "FOR Academy at a glance",
+    "fields": {
+      "for": {
+        "key": "For",
+        "value": "University students, graduates, and anyone developing their own skills."
+      },
+      "course": {
+        "key": "First course",
+        "value": "In preparation.",
+        "note": "Name, content and date will be announced here."
+      },
+      "output": { "key": "Output", "value": "Every lesson ends with something that runs." },
+      "order": { "key": "Order", "value": "Why before how. Then the parts connect into a system." },
+      "honesty": { "key": "Honesty", "value": "Where tools work, and where they fail." },
+      "language": {
+        "key": "Language",
+        "value": "Arabic. Technical terms stay in English, as you'll meet them at work."
+      }
     }
   },
   "waitlist": {
@@ -108,7 +101,18 @@
     "privacy": "We only store your email, and only use it to tell you about the Academy.",
     "honeypot": "Leave this field empty"
   },
+  "beliefs": {
+    "title": "What we believe",
+    "items": {
+      "component": "AI is a component, not a product. It needs engineering around it to be useful.",
+      "model": "The hard part is rarely the model. It is data, workflow, integration and trust.",
+      "drudgery": "Automation should remove drudgery, not judgment.",
+      "fundamentals": "The field changes fast; fundamentals change slowly. We invest in fundamentals.",
+      "limits": "We say what a system can't do as clearly as what it can."
+    }
+  },
   "footer": {
+    "tagline": "Applied intelligence, properly engineered.",
     "contact": "Contact",
     "email": "Email",
     "emailPending": "Coming soon",

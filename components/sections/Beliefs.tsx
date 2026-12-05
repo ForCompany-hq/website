@@ -1,23 +1,24 @@
 import { getTranslations } from "next-intl/server";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import styles from "./Beliefs.module.css";
 
-const ITEMS = ["drudgery", "model", "fundamentals"] as const;
+const ITEMS = ["component", "model", "drudgery", "fundamentals", "limits"] as const;
 
 export async function Beliefs() {
   const t = await getTranslations("beliefs");
 
   return (
     <section id="beliefs" className="section" aria-labelledby="beliefs-title">
-      <div className="container">
-        <SectionHeader id="beliefs-title" title={t("title")} />
-        <ol className={styles.list}>
+      <div className={`container ${styles.layout}`}>
+        <h2 id="beliefs-title" className={styles.title}>
+          {t("title")}
+        </h2>
+        <ul className={styles.list}>
           {ITEMS.map((item) => (
             <li key={item} className={styles.item}>
-              <p className={styles.line}>{t(`items.${item}`)}</p>
+              {t(`items.${item}`)}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

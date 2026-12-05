@@ -9,9 +9,17 @@ export async function SiteFooter() {
   const t = await getTranslations("footer");
 
   return (
-    <footer id="contact" className={styles.footer} aria-labelledby="contact-title">
+    <footer
+      id="contact"
+      className={`blueprint ${styles.footer}`}
+      data-surface="dark"
+      aria-labelledby="contact-title"
+    >
       <div className={`container ${styles.grid}`}>
-        <Logo unit="for" height={28} alt={t("logo")} />
+        <div className={styles.mark}>
+          <Logo unit="for" ink="bone" height={100} alt={t("logo")} className={styles.logo} />
+          <p className={styles.tagline}>{t("tagline")}</p>
+        </div>
 
         <div>
           <h2 id="contact-title" className={styles.heading}>

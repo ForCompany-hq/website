@@ -15,8 +15,8 @@
   --gutter: clamp(var(--space-4), 4vw, var(--space-8));
   --section-space: var(--space-12);
 
-  /* FOR Academy page: the unit colour leads. Sections can switch it with data-accent. */
-  --accent: var(--academy-gold);
+  /* The company page: signal leads. FOR Academy sections switch to gold with data-accent. */
+  --accent: var(--signal);
 }
 
 @media (min-width: 768px) {

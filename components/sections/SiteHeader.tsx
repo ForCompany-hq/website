@@ -16,10 +16,11 @@ export async function SiteHeader() {
       label={t("label")}
       homeHref={homePath(locale)}
       homeLabel={t("home")}
-      logo={<Logo unit="academy" height={28} alt="" priority />}
+      logo={<Logo unit="for" ink="bone" height={28} alt="" priority />}
       links={[
+        { href: "#approach", label: t("approach") },
         { href: "#academy", label: t("academy") },
-        { href: "#about", label: t("about") },
+        { href: "#tech", label: t("tech") },
         { href: "#contact", label: t("contact") },
       ]}
       lang={
@@ -31,7 +32,8 @@ export async function SiteHeader() {
           className={styles.switch}
         />
       }
-      // The logo's gold bar is the header's accent, so the button is graphite.
+      dark
+      // The logo's bar is the header's accent, so the button stays neutral.
       action={
         <Button href="#waitlist" variant="secondary" size="sm">
           {t("cta")}

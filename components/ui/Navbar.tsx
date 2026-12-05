@@ -14,11 +14,22 @@ type NavbarProps = {
   lang: ReactNode;
   /** Primary action, e.g. the waitlist button. */
   action: ReactNode;
+  /** Graphite bar with the bone logo. */
+  dark?: boolean;
 };
 
-export function Navbar({ label, logo, homeHref, homeLabel, links, lang, action }: NavbarProps) {
+export function Navbar({
+  label,
+  logo,
+  homeHref,
+  homeLabel,
+  links,
+  lang,
+  action,
+  dark = false,
+}: NavbarProps) {
   return (
-    <header className={styles.nav}>
+    <header className={styles.nav} data-surface={dark ? "dark" : undefined}>
       <div className={`container ${styles.inner}`}>
         <a href={homeHref} className={styles.logo} aria-label={homeLabel}>
           {logo}

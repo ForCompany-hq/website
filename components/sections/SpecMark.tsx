@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { BAR, WORDMARK_PATH, WORDMARK_TRANSFORM } from "@/lib/brand/wordmark";
 import styles from "./SpecMark.module.css";
 
@@ -11,6 +12,8 @@ const BAR_MID = BAR.x + BAR.width / 2;
  * drops into its slot and then blinks. Static under prefers-reduced-motion.
  * Logo units: cap height 100, so every label is a real measurement.
  */
+export { BAR };
+
 export type SpecLabels = { cap: string; gap: string; slot: string; bar: string; baseline: string };
 
 export function SpecMark({
@@ -18,19 +21,29 @@ export function SpecMark({
   labels,
   lang,
   state = "filled",
+  quiet = false,
   className,
+  children,
 }: {
   label: string;
   labels: SpecLabels;
   lang: string;
-  /** `empty`: the slot stays a dashed outline (a unit not built yet). */
-  state?: "filled" | "empty";
+  /**
+   * `filled`: the bar drops into its slot and blinks. `empty`: the slot stays a
+   * dashed outline (a unit not built yet). `none`: no bar; `children` draw their own.
+   */
+  state?: "filled" | "empty" | "none";
+  /** Fades the bar-width dimension, for scenes that move the bar. */
+  quiet?: boolean;
   className?: string;
+  /** Extra SVG drawn on top, in logo units. */
+  children?: ReactNode;
 }) {
   return (
     <svg
       className={[styles.svg, className].filter(Boolean).join(" ")}
       data-state={state}
+      data-quiet={quiet || undefined}
       viewBox="-38 -46 480 190"
       role="img"
       aria-label={label}
@@ -48,11 +61,16 @@ export function SpecMark({
         <line x1={GAP_START} y1="-22" x2={GAP_START} y2="-10" pathLength={1} />
         <line x1={BAR.x} y1="-22" x2={BAR.x} y2="-10" pathLength={1} />
         <line x1={GAP_START} y1="-16" x2={BAR.x} y2="-16" pathLength={1} />
-        {/* Bar width. */}
+        <line x1="440" y1="94" x2="440" y2="106" pathLength={1} />
+      </g>
+      {/* Bar width: its own group, so the intro film can fade it. */}
+      <g className={`${styles.lines} ${styles.barDim}`}>
         <line x1={BAR.x} y1="110" x2={BAR.x} y2="122" pathLength={1} />
         <line x1={BAR_END} y1="110" x2={BAR_END} y2="122" pathLength={1} />
         <line x1={BAR.x} y1="116" x2={BAR_END} y2="116" pathLength={1} />
-        <line x1="440" y1="94" x2="440" y2="106" pathLength={1} />
+        <text x={BAR_MID} y="138" textAnchor="middle" className={styles.text}>
+          {labels.bar}
+        </text>
       </g>
       <g className={styles.guides}>
         <line x1="-7" y1="0" x2={BAR_END + 20} y2="0" />
@@ -69,9 +87,6 @@ export function SpecMark({
         <text x={BAR_MID} y="74" textAnchor="middle">
           {labels.slot}
         </text>
-        <text x={BAR_MID} y="138" textAnchor="middle">
-          {labels.bar}
-        </text>
         <text x="0" y="118" className={styles.start}>
           {labels.baseline}
         </text>
@@ -81,6 +96,7 @@ export function SpecMark({
       {state === "filled" ? (
         <rect className={styles.bar} x={BAR.x} y={BAR.y} width={BAR.width} height={BAR.height} />
       ) : null}
+      {children}
     </svg>
   );
 }

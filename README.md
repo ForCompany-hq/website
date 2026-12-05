@@ -112,7 +112,9 @@ proxy.ts                 next-intl locale routing
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
 - **Motion:** all of it is decoration on a complete static page, and all of it is off under
   `prefers-reduced-motion`. Hero drawings: spec lines draw in, the bar drops into its slot and
-  blinks (1.1s, `steps(1)`; the only place the bar blinks). Page arrival: a signal bar runs across
+  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `HeroFilm`, an intro "film"
+  made from the logo in the browser (no video file): six scenes with subtitles, pause and replay,
+  paused off screen, last frame only under reduced motion. Page arrival: a signal bar runs across
   the top (`template.tsx`). Scroll: `.reveal` and the Track line use CSS scroll-driven animations
   where supported. Home: the "FOR ___" sentence cycles its completions over the bar.
 - **New page:** add its path to `lib/pages.ts`, its title and description under `pages` in both

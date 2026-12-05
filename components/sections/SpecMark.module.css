@@ -57,6 +57,19 @@
   text-anchor: start;
 }
 
+/* .text is also set on the bar label inside .barDim. */
+.barDim text {
+  stroke: none;
+}
+
+.barDim {
+  transition: opacity 0.4s;
+}
+
+.svg[data-quiet] .barDim {
+  opacity: 0;
+}
+
 .glyphs {
   fill: var(--ink);
 }
@@ -90,8 +103,22 @@
   }
 
   .guides,
-  .text {
+  .text,
+  .barDim text {
     animation: appear 0.4s 0.5s both;
+  }
+
+  /* .text is also set on the bar label inside .barDim. */
+  .barDim text {
+    stroke: none;
+  }
+
+  .barDim {
+    transition: opacity 0.4s;
+  }
+
+  .svg[data-quiet] .barDim {
+    opacity: 0;
   }
 
   .glyphs {

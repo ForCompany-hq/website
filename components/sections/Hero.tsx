@@ -1,12 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
-import { SpecDrawing } from "./SpecDrawing";
+import { HeroFilm } from "./HeroFilm";
 import styles from "./Hero.module.css";
 
 export async function Hero() {
   const t = await getTranslations("hero");
+  const locale = await getLocale();
 
   return (
     <section
@@ -16,10 +17,36 @@ export async function Hero() {
       aria-labelledby="hero-title"
     >
       <div className={`container ${styles.inner}`}>
-        <figure className={styles.figure}>
-          <SpecDrawing label={t("drawing")} />
-          <figcaption className={styles.name}>{t("name")}</figcaption>
-        </figure>
+        <HeroFilm
+          lang={locale}
+          drawing={t("drawing")}
+          labels={{
+            cap: t("spec.cap"),
+            gap: t("spec.gap"),
+            slot: t("spec.slot"),
+            bar: t("spec.bar"),
+            baseline: t("spec.baseline"),
+          }}
+          copy={{
+            label: t("film.label"),
+            play: t("film.play"),
+            pause: t("film.pause"),
+            replay: t("film.replay"),
+            end: t("name"),
+            scenes: {
+              intro: t("film.scenes.intro"),
+              problem: t("film.scenes.problem"),
+              system: t("film.scenes.system"),
+              teach: t("film.scenes.teach"),
+              product: t("film.scenes.product"),
+            },
+            parts: {
+              input: t("film.parts.input"),
+              logic: t("film.parts.logic"),
+              output: t("film.parts.output"),
+            },
+          }}
+        />
 
         <div className={styles.copy}>
           <h1 id="hero-title" className={styles.title}>

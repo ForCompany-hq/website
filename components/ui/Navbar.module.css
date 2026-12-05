@@ -22,6 +22,10 @@
   grid-area: logo;
   margin-inline-end: auto;
   display: inline-flex;
+}
+
+.logo a {
+  display: inline-flex;
   border-radius: var(--radius-sm);
 }
 
@@ -33,26 +37,6 @@
 .menu {
   grid-area: links;
   flex: 1 1 auto;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-4);
-  font: 500 15px/1.2 var(--font-text);
-}
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.links a:hover {
-  box-shadow: inset 0 -2px 0 var(--ink);
 }
 
 /* Phones: logo and button on the first line, links and language below. */
@@ -89,14 +73,5 @@
 
   .lang {
     justify-self: end;
-  }
-
-  .links a {
-    min-height: 44px;
-  }
-
-  .links {
-    justify-content: center;
-    gap: var(--space-6);
   }
 }

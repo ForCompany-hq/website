@@ -17,14 +17,20 @@ export function SpecMark({
   label,
   labels,
   lang,
+  state = "filled",
+  className,
 }: {
   label: string;
   labels: SpecLabels;
   lang: string;
+  /** `empty`: the slot stays a dashed outline (a unit not built yet). */
+  state?: "filled" | "empty";
+  className?: string;
 }) {
   return (
     <svg
-      className={styles.svg}
+      className={[styles.svg, className].filter(Boolean).join(" ")}
+      data-state={state}
       viewBox="-38 -46 480 190"
       role="img"
       aria-label={label}
@@ -72,7 +78,9 @@ export function SpecMark({
       </g>
 
       <path className={styles.glyphs} transform={WORDMARK_TRANSFORM} d={WORDMARK_PATH} />
-      <rect className={styles.bar} x={BAR.x} y={BAR.y} width={BAR.width} height={BAR.height} />
+      {state === "filled" ? (
+        <rect className={styles.bar} x={BAR.x} y={BAR.y} width={BAR.width} height={BAR.height} />
+      ) : null}
     </svg>
   );
 }

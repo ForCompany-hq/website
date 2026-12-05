@@ -3,15 +3,39 @@
     "title": "FOR — Applied intelligence, properly engineered",
     "description": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, and teach how they're built. Starting with FOR Academy."
   },
+  "pages": {
+    "home": {
+      "title": "FOR — Applied intelligence, properly engineered",
+      "description": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, and teach how they're built. Starting with FOR Academy."
+    },
+    "academy": {
+      "title": "FOR Academy — Learn AI by building real systems",
+      "description": "Learn AI by building real systems, not just theory. Join the waitlist and we'll tell you when the first course is out."
+    },
+    "tech": {
+      "title": "FOR Tech — AI and automation systems",
+      "description": "FOR Tech: designing and building AI and automation systems for companies and institutions. In design; not taking projects yet."
+    },
+    "about": {
+      "title": "About FOR",
+      "description": "FOR is a preposition, not an acronym. An engineering-driven company for applied intelligence, and what we believe."
+    },
+    "contact": {
+      "title": "Contact FOR",
+      "description": "Contact FOR: email, social accounts, and the Academy waitlist."
+    }
+  },
   "common": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "now": "Starting now",
+    "later": "Later"
   },
   "nav": {
     "label": "Main navigation",
     "home": "FOR, home",
-    "approach": "What we do",
-    "academy": "Academy",
+    "academy": "FOR Academy",
     "tech": "FOR Tech",
+    "about": "About",
     "contact": "Contact",
     "cta": "Academy waitlist",
     "switchText": "ع",
@@ -24,13 +48,21 @@
     "title": "We turn real problems into working intelligent systems.",
     "lead": "FOR is an engineering-driven technology company for applied intelligence. We build these systems, and we teach how they're built.",
     "primary": "Explore FOR Academy",
-    "secondary": "What we do",
+    "secondary": "How we work",
     "spec": {
       "cap": "CAP 1.00",
       "gap": "GAP 0.10",
       "slot": "FOR ___",
       "bar": "BAR 0.54",
       "baseline": "BASELINE"
+    }
+  },
+  "completion": {
+    "lead": "Everything we build is for",
+    "items": {
+      "problem": "a real problem.",
+      "people": "the people who depend on it.",
+      "students": "students who want to build."
     }
   },
   "approach": {
@@ -59,20 +91,57 @@
   "units": {
     "title": "Two units. One way of working.",
     "academy": {
-      "status": "Starting now",
       "body": "Practical teaching for building AI and automation systems, in Arabic.",
-      "link": "Go to the Academy"
+      "link": "Visit the Academy"
     },
     "tech": {
-      "status": "Later",
       "body": "Designing and building AI and automation systems for companies and institutions, with the research, prototypes and products that come from them.",
-      "note": "In design. Not taking projects yet."
+      "note": "In design. Not taking projects yet.",
+      "link": "About FOR Tech"
     }
   },
+  "beliefs": {
+    "title": "What we believe",
+    "items": {
+      "component": "AI is a component, not a product. It needs engineering around it to be useful.",
+      "model": "The hard part is rarely the model. It is data, workflow, integration and trust.",
+      "drudgery": "Automation should remove drudgery, not judgment.",
+      "fundamentals": "The field changes fast; fundamentals change slowly. We invest in fundamentals.",
+      "limits": "We say what a system can't do as clearly as what it can."
+    },
+    "link": "More about FOR"
+  },
   "academy": {
-    "title": "Learn AI by building real systems.",
-    "lead": "Not just theory. Every lesson ends with something that works.",
-    "youtube": "Watch on YouTube",
+    "hero": {
+      "title": "Learn AI by building real systems.",
+      "lead": "Not just theory. Every lesson ends with something that works.",
+      "primary": "Join the waitlist",
+      "youtube": "Watch on YouTube",
+      "drawing": "The FOR logo as a technical drawing, with the Academy's gold bar in its slot."
+    },
+    "lesson": {
+      "title": "How a lesson runs",
+      "intro": "The same order in every lesson, from the question to something that runs.",
+      "steps": {
+        "why": {
+          "name": "Why",
+          "body": "What the problem is, and why it needs solving."
+        },
+        "how": {
+          "name": "How",
+          "body": "The idea and the tools, from the ground up."
+        },
+        "build": {
+          "name": "Build",
+          "body": "We build it together until it runs."
+        },
+        "limits": {
+          "name": "Where it fails",
+          "body": "Honestly: the limits of the tool and the system."
+        }
+      }
+    },
+    "specTitle": "At a glance",
     "specLabel": "FOR Academy at a glance",
     "fields": {
       "for": {
@@ -100,6 +169,35 @@
         "key": "Language",
         "value": "Arabic. Technical terms stay in English, as you'll meet them at work."
       }
+    },
+    "audience": {
+      "title": "Who it's for",
+      "items": {
+        "student": "If you're a university student who wants to build real AI systems, not just read about them, this is for you.",
+        "graduate": "If you've graduated and want to turn what you learned into something that works, this is for you.",
+        "growth": "If you want to grow your skills and understand how these systems are built from the ground up, this is for you."
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "when": {
+          "q": "When does the first course start?",
+          "a": "No date yet. Join the waitlist and you'll hear first."
+        },
+        "price": {
+          "q": "Is it free or paid?",
+          "a": "Not decided yet. We'll say so clearly before anything starts."
+        },
+        "language": {
+          "q": "In what language?",
+          "a": "Arabic. Technical terms stay in English, as you'll meet them at work."
+        },
+        "who": {
+          "q": "Do I need to be a programmer?",
+          "a": "The Academy is for university students, graduates and anyone developing their skills. The first course's level comes with its announcement."
+        }
+      }
     }
   },
   "waitlist": {
@@ -117,14 +215,73 @@
     "privacy": "We only store your email, and only use it to tell you about the Academy.",
     "honeypot": "Leave this field empty"
   },
-  "beliefs": {
-    "title": "What we believe",
-    "items": {
-      "component": "AI is a component, not a product. It needs engineering around it to be useful.",
-      "model": "The hard part is rarely the model. It is data, workflow, integration and trust.",
-      "drudgery": "Automation should remove drudgery, not judgment.",
-      "fundamentals": "The field changes fast; fundamentals change slowly. We invest in fundamentals.",
-      "limits": "We say what a system can't do as clearly as what it can."
+  "tech": {
+    "hero": {
+      "title": "AI and automation systems, properly engineered.",
+      "lead": "FOR Tech will design and build AI and automation systems for companies and institutions, with the research, prototypes and products that come from them.",
+      "note": "In design. Not taking projects yet.",
+      "drawing": "The FOR logo as a technical drawing, with the bar slot still empty: FOR Tech is not built yet."
+    },
+    "areas": {
+      "title": "What it will do",
+      "items": {
+        "systems": {
+          "name": "AI and automation systems",
+          "body": "Designed and built for companies and institutions, from a real problem to a system that runs."
+        },
+        "research": {
+          "name": "Research and prototypes",
+          "body": "Testing what works before anyone depends on it."
+        },
+        "products": {
+          "name": "Products",
+          "body": "What repeats across problems becomes a product."
+        }
+      }
+    },
+    "diagram": {
+      "title": "The model is the small part.",
+      "body": "AI is a component, not a product. Most of the work is around it: the data it reads, the workflow it lives in, the systems it connects to, and the trust people can put in it.",
+      "trust": "Trust",
+      "integration": "Integration",
+      "workflow": "Workflow",
+      "data": "Data",
+      "model": "Model"
+    },
+    "status": {
+      "title": "Where it stands",
+      "body": "FOR Tech is in design. We're starting with the Academy, and we're not taking projects yet. If you have a real problem you'd like us to know about, write to us.",
+      "link": "Contact"
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "FOR is a preposition, not an acronym.",
+      "lead": "Everything we build is for someone, and for a real problem. That's the name, and it's the rule we work by."
+    },
+    "what": {
+      "title": "What we do",
+      "body": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, teach how they are built, and turn the solutions that repeat into products."
+    },
+    "stage": {
+      "title": "Where we are",
+      "body": "FOR is at its foundation stage. We're starting with FOR Academy; FOR Tech comes later. There are no clients or results to show yet, and we won't invent any."
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For anything about FOR, the Academy, or a future FOR Tech project.",
+    "email": {
+      "title": "Email",
+      "pending": "Coming soon"
+    },
+    "academy": {
+      "title": "Waiting for the first course?",
+      "body": "Join the waitlist and we'll tell you when it's out.",
+      "link": "Join the waitlist"
+    },
+    "social": {
+      "title": "Follow"
     }
   },
   "footer": {
@@ -137,6 +294,8 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "logo": "FOR",
-    "copyright": "© 2026 FOR"
+    "copyright": "© 2026 FOR",
+    "company": "Company",
+    "units": "Units"
   }
 }

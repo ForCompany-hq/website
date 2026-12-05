@@ -1,11 +1,12 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { Button } from "@/components/ui/Button";
-import { SpecMark } from "./SpecMark";
+import { getTranslations } from "next-intl/server";
+import { buttonClassName } from "@/components/ui/Button";
+import { Link } from "@/lib/i18n/navigation";
+import { PAGES } from "@/lib/pages";
+import { SpecDrawing } from "./SpecDrawing";
 import styles from "./Hero.module.css";
 
 export async function Hero() {
   const t = await getTranslations("hero");
-  const locale = await getLocale();
 
   return (
     <section
@@ -16,17 +17,7 @@ export async function Hero() {
     >
       <div className={`container ${styles.inner}`}>
         <figure className={styles.figure}>
-          <SpecMark
-            label={t("drawing")}
-            lang={locale}
-            labels={{
-              cap: t("spec.cap"),
-              gap: t("spec.gap"),
-              slot: t("spec.slot"),
-              bar: t("spec.bar"),
-              baseline: t("spec.baseline"),
-            }}
-          />
+          <SpecDrawing label={t("drawing")} />
           <figcaption className={styles.name}>{t("name")}</figcaption>
         </figure>
 
@@ -38,12 +29,12 @@ export async function Hero() {
             <p className={styles.lead}>{t("lead")}</p>
             {/* The bar in the drawing is the hero's one accent, so the buttons stay neutral. */}
             <div className={styles.actions}>
-              <Button href="#academy" variant="secondary">
+              <Link href={PAGES.academy} className={buttonClassName("secondary")}>
                 {t("primary")}
-              </Button>
-              <Button href="#approach" variant="ghost">
+              </Link>
+              <a href="#approach" className={buttonClassName("ghost")}>
                 {t("secondary")}
-              </Button>
+              </a>
             </div>
           </div>
         </div>

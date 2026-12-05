@@ -6,21 +6,22 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   variable: "--font-plex-arabic",
   display: "swap",
+  // Four static files: preloading them all on every page delayed first paint.
+  // Text shows in the fallback at once and swaps when they arrive.
+  preload: false,
 });
 
+// Inter and Inter Tight are variable fonts: one file each covers every weight.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
-  // Only the headline fonts (Inter Tight, Plex Arabic) are preloaded: body and
-  // label fonts are not in the largest first paint, so they wait their turn.
+  // Only the headline font is preloaded; body and label fonts wait their turn.
   preload: false,
 });
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-inter-tight",
   display: "swap",
 });

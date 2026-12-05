@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { hasLocale } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { fontVariables } from "@/lib/fonts";
-import { directionOf, homePath, routing } from "@/lib/i18n/routing";
+import { SiteFooter } from "@/components/sections/SiteFooter";
+import { SiteHeader } from "@/components/sections/SiteHeader";
+import { directionOf, routing } from "@/lib/i18n/routing";
 import { site } from "@/lib/site";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
@@ -22,32 +24,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
 
+  // Each page sets its own title, canonical and Open Graph through lib/metadata.ts.
   return {
     metadataBase: new URL(site.url),
-    title: t("title"),
+    title: { default: t("title"), template: `%s — FOR` },
     description: t("description"),
-    alternates: {
-      canonical: homePath(locale),
-      languages: {
-        ar: homePath("ar"),
-        en: homePath("en"),
-        "x-default": homePath(routing.defaultLocale),
-      },
-    },
-    openGraph: {
-      type: "website",
-      siteName: "FOR Academy",
-      title: t("title"),
-      description: t("description"),
-      url: homePath(locale),
-      locale: locale === "ar" ? "ar" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-    },
     icons: {
       icon: [
         { url: "/brand/favicon/for-icon-16.png", sizes: "16x16", type: "image/png" },
@@ -85,7 +66,14 @@ export default async function LocaleLayout({
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>
-        {children}
+        {/* Client components only need the locale; their copy arrives as props. */}
+        <NextIntlClientProvider locale={locale} messages={{}}>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

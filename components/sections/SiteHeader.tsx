@@ -1,9 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Button } from "@/components/ui/Button";
+import { buttonClassName } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { Navbar } from "@/components/ui/Navbar";
-import { homePath, routing, type Locale } from "@/lib/i18n/routing";
+import { Link } from "@/lib/i18n/navigation";
+import { routing, type Locale } from "@/lib/i18n/routing";
+import { PAGES } from "@/lib/pages";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { NavLinks } from "./NavLinks";
 import styles from "./SiteHeader.module.css";
 
 export async function SiteHeader() {
@@ -13,31 +16,39 @@ export async function SiteHeader() {
 
   return (
     <Navbar
+      dark
       label={t("label")}
-      homeHref={homePath(locale)}
-      homeLabel={t("home")}
-      logo={<Logo unit="for" ink="bone" height={28} alt="" priority />}
-      links={[
-        { href: "#approach", label: t("approach") },
-        { href: "#academy", label: t("academy") },
-        { href: "#tech", label: t("tech") },
-        { href: "#contact", label: t("contact") },
-      ]}
+      home={
+        <Link href={PAGES.home} aria-label={t("home")}>
+          <Logo unit="for" ink="bone" height={28} alt="" priority />
+        </Link>
+      }
+      menu={
+        <NavLinks
+          items={[
+            { href: PAGES.academy, label: t("academy") },
+            { href: PAGES.tech, label: t("tech") },
+            { href: PAGES.about, label: t("about") },
+            { href: PAGES.contact, label: t("contact") },
+          ]}
+        />
+      }
       lang={
         <LanguageSwitch
-          href={homePath(other)}
+          locale={other}
           text={t("switchText")}
           label={t("switchLabel")}
-          lang={t("switchLang")}
           className={styles.switch}
         />
       }
-      dark
       // The logo's bar is the header's accent, so the button stays neutral.
       action={
-        <Button href="#waitlist" variant="secondary" size="sm">
+        <Link
+          href={{ pathname: PAGES.academy, hash: "waitlist" }}
+          className={buttonClassName("secondary", "sm")}
+        >
           {t("cta")}
-        </Button>
+        </Link>
       }
     />
   );

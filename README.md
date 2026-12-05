@@ -1,7 +1,8 @@
 # FOR website
 
 The public site of FOR, the company. FOR Academy (the first unit to launch) and FOR Tech are
-sections of it. v1 is one bilingual page: Arabic (default, at `/`) and English (at `/en`). It is
+sections of it. v1 has five pages in Arabic (default, unprefixed) and English (under `/en`):
+home `/`, `/academy`, `/tech`, `/about`, `/contact`. It is
 built to grow into the Academy platform (course and lesson pages, student accounts, paid courses,
 progress, a dashboard) and later FOR Tech pages, without a rewrite.
 
@@ -55,19 +56,28 @@ Everything else is development tooling.
 ```
 app/
   [locale]/              every page lives under the locale segment
-    layout.tsx           <html lang dir>, fonts, metadata (title, hreflang, icons)
-    page.tsx             the v1 one-page site, sections in sitemap order
+    layout.tsx           <html lang dir>, fonts, header, footer, icons
+    template.tsx         re-mounts per navigation: the page-arrival bar
+    page.tsx             home
+    academy/, tech/, about/, contact/   one folder per page
     opengraph-image.tsx  share image 1200×630, generated at build time
-  robots.ts, sitemap.ts
+  robots.ts, sitemap.ts  every page in both languages
 components/
   ui/                    brand primitives ported from hq/brand/project/components:
                          Button, Tag, Highlight, Card, Label, Navbar, SectionHeader, Field, Logo
-  sections/              page sections: SiteHeader, Hero (+ SpecMark, the logo drawing), Approach,
-                         Units, Academy, Waitlist (+ WaitlistForm), Beliefs, SiteFooter
+  sections/              page sections. Shared: SiteHeader (+ NavLinks, LanguageSwitch),
+                         SiteFooter, PageHero, SpecMark/SpecDrawing (the logo drawing), Track
+                         (a sequence on the open line), Units, Beliefs, Waitlist (+ WaitlistForm).
+                         Per page: Completion (home), AcademySpec, Audience, Faq (academy),
+                         TechAreas, SystemDiagram, TechStatus (tech), TextBlocks (about),
+                         ContactCards (contact)
 content/
   courses/<slug>/        course content (course.json now, MDX lessons later); see its README
 lib/
-  i18n/                  locales, routing, message loading, a key-parity check for ar/en
+  i18n/                  locales, routing, locale-aware Link/usePathname, message loading,
+                         a key-parity check for ar/en
+  pages.ts               every page path; localePath() for public URLs
+  metadata.ts            per-page title, description, canonical, hreflang, Open Graph
   waitlist/              email validation, the server action, storage
   content/courses.ts     typed loader for content/courses
   brand/wordmark.ts      the FOR glyph path and bar geometry, for the hero drawing and OG image
@@ -83,13 +93,12 @@ proxy.ts                 next-intl locale routing
 
 ### How it grows
 
-- **Course pages:** `app/[locale]/courses/[slug]/page.tsx`, reading `lib/content/courses.ts`,
+- **Course pages:** `app/[locale]/academy/courses/[slug]/page.tsx`, reading `lib/content/courses.ts`,
   with `generateStaticParams` so they stay static. Lessons as MDX next to `course.json`.
 - **Accounts, progress, payments:** server-only code under `lib/`, Route Handlers in `app/api/`
   or Server Actions, and signed-in routes in a route group such as
   `app/[locale]/(platform)/dashboard/`. The waitlist table lives in the same Supabase project the
   platform will use.
-- **FOR Tech:** `app/[locale]/tech/`, with its own sections and the same `components/ui`.
 
 ## Rules that matter in code
 
@@ -101,8 +110,13 @@ proxy.ts                 next-intl locale routing
   `data-accent="academy"` for gold. One accent moment per section. Coloured text uses the `*-text`
   tokens; never orange or gold text on bone.
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
-- **Motion:** only the hero drawing moves: the spec lines draw in, the bar drops into its slot,
-  then blinks (1.1s, `steps(1)`). All of it is off under `prefers-reduced-motion`.
+- **Motion:** all of it is decoration on a complete static page, and all of it is off under
+  `prefers-reduced-motion`. Hero drawings: spec lines draw in, the bar drops into its slot and
+  blinks (1.1s, `steps(1)`; the only place the bar blinks). Page arrival: a signal bar runs across
+  the top (`template.tsx`). Scroll: `.reveal` and the Track line use CSS scroll-driven animations
+  where supported. Home: the "FOR ___" sentence cycles its completions over the bar.
+- **New page:** add its path to `lib/pages.ts`, its title and description under `pages` in both
+  message files, and a folder in `app/[locale]/` calling `setupPage` and `pageMetadata`.
 - **Logos:** use `<Logo>`; never set the wordmark in a font.
 
 ## Waitlist

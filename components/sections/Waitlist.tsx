@@ -15,7 +15,7 @@ export async function Waitlist() {
       data-accent="academy"
       aria-labelledby="waitlist-title"
     >
-      <div className={`container ${styles.layout}`}>
+      <div className={`container reveal ${styles.layout}`}>
         <SectionHeader
           id="waitlist-title"
           title={t("title")}

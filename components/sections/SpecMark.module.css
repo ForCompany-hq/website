@@ -61,8 +61,14 @@
   fill: var(--ink);
 }
 
+/* The bar takes the section's accent: signal for FOR, gold for the Academy. */
 .bar {
-  fill: var(--signal);
+  fill: var(--accent);
+}
+
+/* An empty slot is drawn stronger, so the missing bar reads as intended. */
+.svg[data-state="empty"] .guides rect {
+  stroke: var(--ink-muted);
 }
 
 /*

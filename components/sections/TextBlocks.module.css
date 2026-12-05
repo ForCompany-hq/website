@@ -1,0 +1,28 @@
+.grid {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.body {
+  max-width: 48ch;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.body:lang(ar) {
+  font-size: 19px;
+  line-height: 1.85;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}

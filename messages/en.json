@@ -44,10 +44,6 @@
   },
   "hero": {
     "drawing": "The FOR logo as a technical drawing: cap height 1.00, a gap of 0.10, and the bar, 0.54 wide, on the baseline.",
-    "name": "FOR is a preposition, not an acronym. Everything we build is for someone, and for a real problem.",
-    "lead": "FOR is an engineering-driven technology company for applied intelligence. We build these systems, and we teach how they're built.",
-    "primary": "Explore FOR Academy",
-    "secondary": "About FOR",
     "spec": {
       "cap": "CAP 1.00",
       "gap": "GAP 0.10",
@@ -55,15 +51,59 @@
       "bar": "BAR 0.54",
       "baseline": "BASELINE"
     },
-    "lines": {
-      "problem": "We start from a real problem.",
-      "system": "We build a system that works.",
-      "teach": "We teach how it's built.",
-      "product": "What repeats becomes a product."
-    },
-    "tags": {
-      "tech": "FOR Tech, later",
-      "academy": "FOR Academy, starting now"
+    "film": {
+      "title": "FOR is an engineering-driven technology company for applied intelligence",
+      "transcript": "Transcript of the intro film",
+      "play": "Play the intro film",
+      "pause": "Pause the intro film",
+      "logo": {
+        "line": "FOR is a preposition, not an acronym."
+      },
+      "blank": {
+        "lead": "Everything we build is for",
+        "items": {
+          "problem": "a real problem.",
+          "people": "the people who depend on it.",
+          "students": "students who want to build."
+        }
+      },
+      "problem": {
+        "line": "We start from a real problem.",
+        "note": "Before any model or tool, we understand the problem and who lives with it.",
+        "label": "THE PROBLEM"
+      },
+      "system": {
+        "line": "We build a system that works.",
+        "note": "AI is one part of a whole system, built to run in the real world, not only in a demo.",
+        "tag": "FOR Tech",
+        "parts": {
+          "input": "INPUT",
+          "model": "MODEL",
+          "output": "OUTPUT",
+          "frame": "SYSTEM"
+        }
+      },
+      "teach": {
+        "line": "We teach how it's built.",
+        "note": "Step by step, from the question to a system that runs.",
+        "tag": "FOR Academy · starting now",
+        "steps": {
+          "why": "Why",
+          "how": "How",
+          "build": "Build",
+          "limits": "Limits"
+        }
+      },
+      "product": {
+        "line": "What repeats becomes a product.",
+        "note": "A solution we build more than once becomes a product.",
+        "tag": "FOR Tech · later",
+        "label": "PRODUCT"
+      },
+      "end": {
+        "line": "An engineering-driven technology company for applied intelligence.",
+        "units": "FOR Academy · FOR Tech"
+      }
     }
   },
   "completion": {

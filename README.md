@@ -112,11 +112,14 @@ proxy.ts                 next-intl locale routing
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
 - **Motion:** all of it is decoration on a complete static page, and all of it is off under
   `prefers-reduced-motion`. Hero drawings: spec lines draw in, the bar drops into its slot and
-  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: a split scene in about two
-  seconds, no video file. The logo draws itself as a spec (the approved logo motion) on one side, a
-  hairline cuts the page, and on the other side four lines are wiped in by a bar, each tagged with
-  its unit. Text is painted from the first frame under a cover, so the motion never delays the
-  largest paint. Page arrival: a signal bar runs across
+  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `IntroFilm`, a 30-second intro film that
+  fills the first screen, drawn in the browser (no video file): the logo draws as a spec, its bar
+  opens to fill the frame, then six scenes (the blank, the problem, the system, teaching, the
+  product, the company) each opened and closed by the bar. Silent, loops, pauses off screen, in a
+  background tab and with its button; rests on the last scene under reduced motion. Scenes are
+  stacked and painted from the start, so the film never delays the largest paint. Add `?film=render`
+  to the URL to get `window.__filmSeek(ms)` for rendering it to MP4 frame by frame.
+  Page arrival: a signal bar runs across
   the top (`template.tsx`). Scroll: `.reveal` and the Track line use CSS scroll-driven animations
   where supported. Home: the "FOR ___" sentence cycles its completions over the bar.
 - **New page:** add its path to `lib/pages.ts`, its title and description under `pages` in both

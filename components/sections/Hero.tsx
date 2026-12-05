@@ -1,69 +1,101 @@
-import { getTranslations } from "next-intl/server";
-import { buttonClassName } from "@/components/ui/Button";
-import { Link } from "@/lib/i18n/navigation";
-import { PAGES } from "@/lib/pages";
-import { SpecDrawing } from "./SpecDrawing";
-import styles from "./Hero.module.css";
-
-/** Each line of the headline, with the unit it belongs to. */
-const LINES = [
-  { key: "problem", tag: null },
-  { key: "system", tag: "tech" },
-  { key: "teach", tag: "academy" },
-  { key: "product", tag: "tech" },
-] as const;
+import { getLocale, getTranslations } from "next-intl/server";
+import { IntroFilm, type FilmCopy } from "./IntroFilm";
+import styles from "./IntroFilm.module.css";
 
 /**
- * Split opening: the logo as an engineering drawing on one side, a hairline down
- * the middle, and on the other side four short lines that say what FOR does, each
- * wiped in by the logo's bar. About two seconds, once; all still under reduced motion.
+ * Home opening: the intro film fills the first screen and tells who FOR is in
+ * about thirty seconds, then loops. It is drawn in the browser from the brand
+ * (no video file), so it stays sharp, light and in the page's language.
+ * Screen readers get the heading and the film's script as text.
  */
 export async function Hero() {
   const t = await getTranslations("hero");
+  const locale = await getLocale();
+  const f = await getTranslations("hero.film");
+
+  const copy: FilmCopy = {
+    play: f("play"),
+    pause: f("pause"),
+    logo: { line: f("logo.line") },
+    blank: {
+      lead: f("blank.lead"),
+      items: [f("blank.items.problem"), f("blank.items.people"), f("blank.items.students")],
+    },
+    problem: { line: f("problem.line"), note: f("problem.note"), label: f("problem.label") },
+    system: {
+      line: f("system.line"),
+      note: f("system.note"),
+      tag: f("system.tag"),
+      parts: {
+        input: f("system.parts.input"),
+        model: f("system.parts.model"),
+        output: f("system.parts.output"),
+        frame: f("system.parts.frame"),
+      },
+    },
+    teach: {
+      line: f("teach.line"),
+      note: f("teach.note"),
+      tag: f("teach.tag"),
+      steps: [
+        f("teach.steps.why"),
+        f("teach.steps.how"),
+        f("teach.steps.build"),
+        f("teach.steps.limits"),
+      ],
+    },
+    product: {
+      line: f("product.line"),
+      note: f("product.note"),
+      tag: f("product.tag"),
+      label: f("product.label"),
+    },
+    end: { line: f("end.line"), units: f("end.units") },
+  };
+
+  const spec = {
+    cap: t("spec.cap"),
+    gap: t("spec.gap"),
+    slot: t("spec.slot"),
+    bar: t("spec.bar"),
+    baseline: t("spec.baseline"),
+  };
 
   return (
     <section
-      className={`blueprint ${styles.hero}`}
+      className={styles.hero}
       data-surface="dark"
       data-accent="signal"
       aria-labelledby="hero-title"
     >
-      <div className={`container ${styles.split}`}>
-        <figure className={styles.figure}>
-          <SpecDrawing label={t("drawing")} className={styles.drawing} />
-          <figcaption className={styles.name}>{t("name")}</figcaption>
-        </figure>
-
-        <span className={styles.divider} aria-hidden="true" />
-
-        <div className={styles.copy}>
-          <h1 id="hero-title" className={styles.title}>
-            {LINES.map((line, i) => (
-              <span
-                key={line.key}
-                className={styles.line}
-                data-unit={line.tag ?? undefined}
-                style={{ "--i": i } as React.CSSProperties}
-              >
-                <span className={styles.words}>
-                  {t(`lines.${line.key}`)}
-                  <span className={styles.wipe} aria-hidden="true" />
-                </span>
-                {line.tag ? <span className={styles.tag}>{t(`tags.${line.tag}`)}</span> : null}
-              </span>
-            ))}
-          </h1>
-          <p className={styles.lead}>{t("lead")}</p>
-          <div className={styles.actions}>
-            <Link href={PAGES.academy} className={buttonClassName("secondary")}>
-              {t("primary")}
-            </Link>
-            <Link href={PAGES.about} className={buttonClassName("ghost")}>
-              {t("secondary")}
-            </Link>
-          </div>
-        </div>
+      <h1 id="hero-title" className="visually-hidden">
+        {f("title")}
+      </h1>
+      <div className="visually-hidden">
+        <h2>{f("transcript")}</h2>
+        <ol>
+          <li>{copy.logo.line}</li>
+          <li>
+            {copy.blank.lead} {copy.blank.items.join(" ")}
+          </li>
+          <li>
+            {copy.problem.line} {copy.problem.note}
+          </li>
+          <li>
+            {copy.system.line} {copy.system.note} ({copy.system.tag})
+          </li>
+          <li>
+            {copy.teach.line} {copy.teach.note} ({copy.teach.tag})
+          </li>
+          <li>
+            {copy.product.line} {copy.product.note} ({copy.product.tag})
+          </li>
+          <li>
+            FOR: {copy.end.line} {copy.end.units}
+          </li>
+        </ol>
       </div>
+      <IntroFilm copy={copy} spec={spec} drawing={t("drawing")} lang={locale} />
     </section>
   );
 }

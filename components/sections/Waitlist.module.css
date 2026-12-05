@@ -1,0 +1,16 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.header {
+  margin-block-end: 0;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+}

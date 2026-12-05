@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "title": "FOR Academy — Learn AI by building real systems",
+    "description": "FOR Academy: learn AI by building real systems, not just theory. Join the waitlist and we'll tell you when the first course is out."
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "FOR Academy, home",
+    "academy": "Academy",
+    "about": "About FOR",
+    "contact": "Contact",
+    "cta": "Join the waitlist",
+    "switchText": "ع",
+    "switchLabel": "العربية",
+    "switchLang": "ar"
+  },
+  "hero": {
+    "label": "FOR ACADEMY",
+    "title": "Learn AI by building <em>real</em> systems.",
+    "lead": "Not just theory. Every lesson ends with something that works.",
+    "primary": "Join the waitlist",
+    "secondary": "Watch on YouTube",
+    "diagram": {
+      "input": "INPUT",
+      "logic": "LOGIC",
+      "output": "OUTPUT",
+      "note": "EVERY LESSON ENDS IN A WORKING SYSTEM"
+    }
+  },
+  "teach": {
+    "title": "How we teach",
+    "items": {
+      "build": {
+        "label": "01 / BUILD",
+        "title": "Build, don't just watch.",
+        "body": "Every lesson ends with something that runs."
+      },
+      "system": {
+        "label": "02 / SYSTEM",
+        "title": "From basics to systems.",
+        "body": "Why before how, then we connect the parts."
+      },
+      "honest": {
+        "label": "03 / HONEST",
+        "title": "Honest.",
+        "body": "Where tools work, and where they fail."
+      },
+      "arabic": {
+        "label": "04 / ARABIC",
+        "title": "In Arabic.",
+        "body": "Technical terms stay in English, as you'll meet them at work."
+      }
+    }
+  },
+  "course": {
+    "title": "The first course",
+    "cardTitle": "First course — coming soon",
+    "tag": "In preparation",
+    "body": "The name, content and date will be announced here when they're ready.",
+    "cta": "Join the waitlist"
+  },
+  "audience": {
+    "title": "Who it's for",
+    "items": {
+      "student": "If you're a university student who wants to build real AI systems, not just read about them, this is for you.",
+      "graduate": "If you've graduated and want to turn what you learned into something that works, this is for you.",
+      "growth": "If you want to grow your skills and understand how these systems are built from the ground up, this is for you."
+    }
+  },
+  "about": {
+    "title": "FOR: applied intelligence, properly engineered.",
+    "body": "FOR is an engineering-driven technology company. We turn real problems into working intelligent systems, and teach how they're built. We're starting with the Academy.",
+    "unitsLabel": "FOR units",
+    "academy": {
+      "name": "FOR Academy",
+      "body": "Practical teaching for building AI systems.",
+      "tag": "Now"
+    },
+    "tech": {
+      "name": "FOR Tech",
+      "body": "AI and automation systems for companies, and products from the solutions that repeat.",
+      "tag": "Later"
+    }
+  },
+  "beliefs": {
+    "title": "What we believe",
+    "items": {
+      "drudgery": "Automation should remove drudgery, not judgment.",
+      "model": "The hard part is rarely the model.",
+      "fundamentals": "Tools change fast; fundamentals don't."
+    }
+  },
+  "waitlist": {
+    "title": "The first course is in the works.",
+    "body": "Leave your email and we'll tell you when it's out. No spam.",
+    "label": "Email",
+    "placeholder": "name@example.com",
+    "submit": "Notify me",
+    "submitting": "Sending…",
+    "success": "Done. We'll let you know.",
+    "successPrefix": "Saved:",
+    "invalid": "Enter a valid email, like name@example.com.",
+    "error": "We couldn't save your email just now. Try again in a moment.",
+    "errorPrefix": "Error:",
+    "privacy": "We only store your email, and only use it to tell you about the Academy.",
+    "honeypot": "Leave this field empty"
+  },
+  "footer": {
+    "contact": "Contact",
+    "email": "Email",
+    "emailPending": "Coming soon",
+    "social": "Follow",
+    "youtube": "YouTube",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "logo": "FOR",
+    "copyright": "© 2026 FOR"
+  }
+}

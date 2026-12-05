@@ -85,27 +85,28 @@
 }
 
 /*
- * Sequence (about 2s): spec lines draw, labels and slot appear, the glyphs fill in,
- * the bar drops into its slot, then blinks: 1.1s, steps(1), the only loop on the page.
+ * Sequence (about 1.3s), the approved motion logo "Spec + the blank opens": spec
+ * lines draw, labels and slot appear, the glyphs fill in, the bar drops into its
+ * slot, then blinks: 1.1s, steps(1), the only loop on the page.
  */
 @media (prefers-reduced-motion: no-preference) {
   .lines line {
     stroke-dasharray: 1;
-    animation: draw 0.7s cubic-bezier(0.3, 0, 0.2, 1) both;
+    animation: draw 0.5s cubic-bezier(0.3, 0, 0.2, 1) both;
   }
 
   .lines line:nth-child(n + 2) {
-    animation-delay: 0.25s;
+    animation-delay: 0.15s;
   }
 
   .lines line:nth-child(n + 5) {
-    animation-delay: 0.45s;
+    animation-delay: 0.3s;
   }
 
   .guides,
   .text,
   .barDim text {
-    animation: appear 0.4s 0.5s both;
+    animation: appear 0.3s 0.35s both;
   }
 
   /* .text is also set on the bar label inside .barDim. */
@@ -122,13 +123,13 @@
   }
 
   .glyphs {
-    animation: appear 0.5s 0.75s both;
+    animation: appear 0.4s 0.5s both;
   }
 
   .bar {
     animation:
-      drop 0.45s 1.3s cubic-bezier(0.3, 0, 0.1, 1) both,
-      blink 1.1s 2.6s steps(1) infinite;
+      drop 0.4s 0.9s cubic-bezier(0.3, 0, 0.1, 1) both,
+      blink 1.1s 3s steps(1) infinite;
   }
 }
 

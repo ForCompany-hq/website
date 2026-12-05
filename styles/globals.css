@@ -44,7 +44,12 @@
   color: var(--ink);
 }
 
-/* Start edge for transform-origin, which has no logical keyword. */
+/* Start and end edges for transform-origin, which has no logical keyword. */
+:root {
+  --origin-start: left;
+  --origin-end: right;
+}
+
 html[dir="rtl"] {
   --origin-start: right;
   --origin-end: left;

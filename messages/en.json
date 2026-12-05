@@ -45,10 +45,9 @@
   "hero": {
     "drawing": "The FOR logo as a technical drawing: cap height 1.00, a gap of 0.10, and the bar, 0.54 wide, on the baseline.",
     "name": "FOR is a preposition, not an acronym. Everything we build is for someone, and for a real problem.",
-    "title": "We turn real problems into working intelligent systems.",
     "lead": "FOR is an engineering-driven technology company for applied intelligence. We build these systems, and we teach how they're built.",
     "primary": "Explore FOR Academy",
-    "secondary": "How we work",
+    "secondary": "About FOR",
     "spec": {
       "cap": "CAP 1.00",
       "gap": "GAP 0.10",
@@ -56,23 +55,15 @@
       "bar": "BAR 0.54",
       "baseline": "BASELINE"
     },
-    "film": {
-      "label": "FOR, introduced by its logo",
-      "play": "Play",
-      "pause": "Pause",
-      "replay": "Replay",
-      "scenes": {
-        "intro": "FOR is a preposition. It needs a word after it.",
-        "problem": "The word is a real problem.",
-        "system": "We turn it into a system that works.",
-        "teach": "We teach how it's built: FOR Academy.",
-        "product": "What repeats becomes a product: FOR Tech, later."
-      },
-      "parts": {
-        "input": "input",
-        "logic": "logic",
-        "output": "output"
-      }
+    "lines": {
+      "problem": "We start from a real problem.",
+      "system": "We build a system that works.",
+      "teach": "We teach how it's built.",
+      "product": "What repeats becomes a product."
+    },
+    "tags": {
+      "tech": "FOR Tech, later",
+      "academy": "FOR Academy, starting now"
     }
   },
   "completion": {

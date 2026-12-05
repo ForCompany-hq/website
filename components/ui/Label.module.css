@@ -1,0 +1,6 @@
+.label {
+  color: var(--ink-muted);
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

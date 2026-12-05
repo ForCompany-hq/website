@@ -1,0 +1,191 @@
+/*
+ * Global styles. Tokens come from tokens.css (a copy of hq/brand/for-tokens.css).
+ * Component styles live next to each component as CSS Modules.
+ * Use logical properties (inline/block) only, so one stylesheet serves RTL and LTR.
+ */
+
+:root {
+  /* next/font gives each family a hashed name; point the brand families at them. */
+  --font-display: var(--font-inter-tight), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-text: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --content-max: 1240px;
+  --gutter: clamp(var(--space-4), 4vw, var(--space-8));
+  --section-space: var(--space-12);
+
+  /* FOR Academy page: the unit colour leads. Sections can switch it with data-accent. */
+  --accent: var(--academy-gold);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-space: var(--space-16);
+  }
+}
+
+/* A band that flips to graphite: the brand's dark values, applied locally. */
+[data-surface="dark"] {
+  --surface: var(--graphite);
+  --surface-raised: #1c1d1a;
+  --surface-inverse: var(--bone);
+  --ink: #ece9e1;
+  --ink-muted: #a3a094;
+  --ink-inverse: var(--graphite);
+  --line: #34362f;
+  --line-strong: #6e6b62;
+  --signal-text: #ff7a55;
+  --academy-text: #e8b653;
+  --focus: var(--bone);
+  --success: #7cc79a;
+  --danger: #ff8a7a;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+[data-accent="academy"] {
+  --accent: var(--academy-gold);
+}
+
+[data-accent="signal"] {
+  --accent: var(--signal);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keep anchored sections clear of the sticky header. */
+  scroll-padding-block-start: 96px;
+}
+
+@media (min-width: 900px) {
+  html {
+    scroll-padding-block-start: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+/*
+ * Arabic pages: every family resolves to IBM Plex Sans Arabic first (Latin falls
+ * through to Inter). Components reset negative tracking with :lang(ar).
+ * Arabic body runs one size larger and looser (ar-body).
+ */
+html[lang="ar"] {
+  --font-display: var(--font-arabic);
+  --font-text: var(--font-arabic);
+}
+
+html[lang="ar"] body {
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Anchored sections land with a little air above them. */
+[id] {
+  scroll-margin-block-start: var(--space-4);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section + .section:not([data-surface]) {
+  border-block-start: 1px solid var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--graphite);
+  color: var(--bone);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Blueprint grid: bone at 5% on graphite. */
+.blueprint {
+  background-color: var(--graphite);
+  background-image:
+    linear-gradient(rgba(242, 239, 231, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 239, 231, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

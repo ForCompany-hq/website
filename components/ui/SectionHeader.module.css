@@ -1,0 +1,35 @@
+.header {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 62ch;
+  margin-block-end: var(--space-8);
+}
+
+.title {
+  font: 700 28px/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title:lang(ar) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.intro {
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 40px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .title:lang(ar) {
+    font-size: 36px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+}

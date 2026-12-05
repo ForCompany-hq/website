@@ -1,10 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { SpecMark } from "./SpecMark";
 import styles from "./Hero.module.css";
 
 export async function Hero() {
   const t = await getTranslations("hero");
+  const locale = await getLocale();
 
   return (
     <section
@@ -15,7 +16,17 @@ export async function Hero() {
     >
       <div className={`container ${styles.inner}`}>
         <figure className={styles.figure}>
-          <SpecMark label={t("drawing")} />
+          <SpecMark
+            label={t("drawing")}
+            lang={locale}
+            labels={{
+              cap: t("spec.cap"),
+              gap: t("spec.gap"),
+              slot: t("spec.slot"),
+              bar: t("spec.bar"),
+              baseline: t("spec.baseline"),
+            }}
+          />
           <figcaption className={styles.name}>{t("name")}</figcaption>
         </figure>
 

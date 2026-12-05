@@ -1,7 +1,7 @@
 .title {
   max-width: 16ch;
   margin-block-end: var(--space-12);
-  font: 700 clamp(32px, 5vw, 56px) / 1.05 var(--font-display);
+  font: 700 clamp(26px, 3.4vw, 38px) / 1.05 var(--font-display);
   letter-spacing: -0.03em;
 }
 
@@ -54,11 +54,11 @@
 
 .body {
   max-width: 38ch;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .body:lang(ar) {
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .link {
@@ -95,6 +95,6 @@
   }
 
   .logo img {
-    height: 44px;
+    height: 36px;
   }
 }

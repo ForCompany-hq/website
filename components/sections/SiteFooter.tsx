@@ -46,9 +46,7 @@ export async function SiteFooter() {
           <ul className={styles.list}>
             {SOCIAL.map((network) => (
               <li key={network}>
-                <a href={site.social[network] ?? "#"} lang="en" dir="ltr">
-                  {t(network)}
-                </a>
+                <a href={site.social[network] ?? "#"}>{t(network)}</a>
               </li>
             ))}
           </ul>

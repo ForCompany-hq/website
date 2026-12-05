@@ -11,7 +11,17 @@ const BAR_MID = BAR.x + BAR.width / 2;
  * drops into its slot and then blinks. Static under prefers-reduced-motion.
  * Logo units: cap height 100, so every label is a real measurement.
  */
-export function SpecMark({ label }: { label: string }) {
+export type SpecLabels = { cap: string; gap: string; slot: string; bar: string; baseline: string };
+
+export function SpecMark({
+  label,
+  labels,
+  lang,
+}: {
+  label: string;
+  labels: SpecLabels;
+  lang: string;
+}) {
   return (
     <svg
       className={styles.svg}
@@ -19,7 +29,7 @@ export function SpecMark({ label }: { label: string }) {
       role="img"
       aria-label={label}
       direction="ltr"
-      lang="en"
+      lang={lang}
     >
       <g className={styles.lines}>
         {/* The open line: the baseline runs on past the bar. */}
@@ -45,19 +55,19 @@ export function SpecMark({ label }: { label: string }) {
 
       <g className={styles.text}>
         <text x="-21" y="50" transform="rotate(-90 -21 50)" textAnchor="middle">
-          CAP 1.00
+          {labels.cap}
         </text>
         <text x={(GAP_START + BAR.x) / 2} y="-28" textAnchor="middle">
-          GAP 0.10
+          {labels.gap}
         </text>
         <text x={BAR_MID} y="74" textAnchor="middle">
-          FOR ___
+          {labels.slot}
         </text>
         <text x={BAR_MID} y="138" textAnchor="middle">
-          BAR 0.54
+          {labels.bar}
         </text>
-        <text x="0" y="118">
-          BASELINE
+        <text x="0" y="118" className={styles.start}>
+          {labels.baseline}
         </text>
       </g>
 

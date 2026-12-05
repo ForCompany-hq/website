@@ -4,7 +4,7 @@
 }
 
 .title {
-  font: 700 clamp(32px, 5vw, 56px) / 1.05 var(--font-display);
+  font: 700 clamp(26px, 3.4vw, 38px) / 1.05 var(--font-display);
   letter-spacing: -0.03em;
 }
 
@@ -20,8 +20,8 @@
 
 /* Each belief opens on the bar: a statement that completes "FOR ___". */
 .item {
-  max-width: 30ch;
-  font: 600 clamp(22px, 2.8vw, 34px) / 1.25 var(--font-display);
+  max-width: 36ch;
+  font: 600 clamp(19px, 2vw, 24px) / 1.35 var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
@@ -36,8 +36,8 @@
 }
 
 .item:lang(ar) {
-  max-width: 34ch;
-  line-height: 1.6;
+  max-width: 40ch;
+  line-height: 1.75;
   letter-spacing: 0;
 }
 
@@ -54,6 +54,6 @@
   }
 
   .list {
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 }

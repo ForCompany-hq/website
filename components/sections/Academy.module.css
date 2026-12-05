@@ -16,7 +16,7 @@
 
 .title {
   max-width: 15ch;
-  font: 700 clamp(34px, 6vw, 68px) / 1.02 var(--font-display);
+  font: 700 clamp(28px, 3.8vw, 44px) / 1.02 var(--font-display);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
@@ -77,19 +77,19 @@
 
 .value {
   margin: 0;
-  font: 600 18px/1.4 var(--font-display);
+  font: 600 16px/1.5 var(--font-display);
   letter-spacing: -0.01em;
 }
 
 .value:lang(ar) {
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.8;
   letter-spacing: 0;
 }
 
 .cell[data-field="for"] .value {
-  font-size: clamp(22px, 2.6vw, 30px);
-  line-height: 1.25;
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.35;
   letter-spacing: -0.02em;
 }
 
@@ -102,7 +102,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-size: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(19px, 1.8vw, 22px);
 }
 
 .bar {
@@ -156,6 +156,6 @@
   .cell[data-field="for"],
   .cell[data-field="course"] {
     grid-column: span 2;
-    min-height: 200px;
+    min-height: 0;
   }
 }

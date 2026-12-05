@@ -40,6 +40,23 @@
   }
 }
 
+/* Arabic labels: Plex Arabic, no tracking (it breaks the letter joins). */
+.text:lang(ar) {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .text:lang(ar) {
+    font-size: 11px;
+  }
+}
+
+.text:lang(ar) .start {
+  text-anchor: start;
+}
+
 .glyphs {
   fill: var(--ink);
 }

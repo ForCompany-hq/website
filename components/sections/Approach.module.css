@@ -9,7 +9,7 @@
 }
 
 .title {
-  font: 700 clamp(32px, 5vw, 56px) / 1.05 var(--font-display);
+  font: 700 clamp(26px, 3.4vw, 38px) / 1.05 var(--font-display);
   letter-spacing: -0.03em;
 }
 
@@ -21,7 +21,7 @@
 .intro {
   max-width: 40ch;
   color: var(--ink-muted);
-  font-size: 18px;
+  font-size: 17px;
 }
 
 /* Phones: the line runs down the inline-start edge. */
@@ -59,7 +59,7 @@
 }
 
 .name {
-  font: 700 clamp(24px, 3vw, 32px) / 1.15 var(--font-display);
+  font: 700 clamp(20px, 2vw, 24px) / 1.15 var(--font-display);
   letter-spacing: -0.02em;
 }
 

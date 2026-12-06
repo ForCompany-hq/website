@@ -30,6 +30,9 @@ export async function SiteFooter() {
             <li>
               <Link href={PAGES.contact}>{nav("contact")}</Link>
             </li>
+            <li>
+              <Link href={PAGES.privacy}>{t("privacy")}</Link>
+            </li>
           </ul>
         </nav>
 
@@ -59,7 +62,6 @@ export async function SiteFooter() {
 
         <div className={styles.col}>
           <h2 className={styles.heading}>{t("email")}</h2>
-          {/* TODO(ceo): contact email in lib/site.ts. */}
           {site.email ? (
             <a href={`mailto:${site.email}`} dir="ltr" className={styles.email}>
               {site.email}

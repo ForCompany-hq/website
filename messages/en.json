@@ -23,6 +23,10 @@
     "contact": {
       "title": "Contact FOR",
       "description": "Contact FOR: email, social accounts, and the Academy waitlist."
+    },
+    "privacy": {
+      "title": "Privacy at FOR",
+      "description": "What the FOR website stores about you, why, where, and how to have it deleted."
     }
   },
   "common": {
@@ -230,8 +234,9 @@
     "invalid": "Enter a valid email, like name@example.com.",
     "error": "We couldn't save your email just now. Try again in a moment.",
     "errorPrefix": "Error:",
-    "privacy": "We only store your email, and only use it to tell you about the Academy.",
-    "honeypot": "Leave this field empty"
+    "privacy": "We store only your email, the page language and the time, and only use them to tell you about the Academy.",
+    "honeypot": "Leave this field empty",
+    "privacyLink": "How we handle your email"
   },
   "tech": {
     "hero": {
@@ -314,6 +319,32 @@
     "logo": "FOR",
     "copyright": "© 2026 FOR",
     "company": "Company",
-    "units": "Units"
+    "units": "Units",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "What we store about you, why, and how to have it deleted.",
+    "store": {
+      "title": "What we store",
+      "body": "When you join the FOR Academy waitlist we store three things only: your email, the language of the page you signed up on, and the time. We do not ask for your name or phone number."
+    },
+    "use": {
+      "title": "Why",
+      "body": "To tell you when the first FOR Academy course starts, and to send Academy news only. We do not sell your email or share it with anyone for marketing."
+    },
+    "where": {
+      "title": "Where",
+      "body": "The list is kept in a Supabase database in Frankfurt, Germany. It cannot be read or changed from a browser; only the website's server writes to it."
+    },
+    "not": {
+      "title": "What we do not do",
+      "body": "The site uses no cookies, tracking or advertising tools. Our hosting service (Vercel) may keep short-lived technical logs, such as IP addresses, to run and protect the site."
+    },
+    "delete": {
+      "title": "Deleting your data",
+      "body": "Email us at {email} from the address you signed up with, and we will remove it from the list."
+    },
+    "updated": "Last updated: 6 December 2026."
   }
 }

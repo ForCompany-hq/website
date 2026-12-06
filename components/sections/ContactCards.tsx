@@ -15,7 +15,6 @@ export async function ContactCards() {
       <div className={`container ${styles.grid}`}>
         <div className={`reveal ${styles.card} ${styles.wide}`}>
           <h2 className={styles.title}>{t("email.title")}</h2>
-          {/* TODO(ceo): contact email in lib/site.ts. */}
           {site.email ? (
             <a href={`mailto:${site.email}`} dir="ltr" className={styles.email}>
               {site.email}

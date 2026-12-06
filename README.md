@@ -144,15 +144,9 @@ Storage is Supabase (`lib/waitlist/store.ts`), written from the server with `SUP
 `SUPABASE_SECRET_KEY`. Without those variables the form uses a stub: it shows success and stores
 and logs nothing.
 
-Table (RLS on, no public policies, so only the server key can write):
-
-```sql
-create extension if not exists citext;
-create table public.waitlist (
-  id bigint generated always as identity primary key,
-  email citext not null unique,
-  locale text not null check (locale in ('ar', 'en')),
-  created_at timestamptz not null default now()
-);
-alter table public.waitlist enable row level security;
-```
+The Supabase project is `for-website` (Frankfurt, `eu-central-1`) in the company's Supabase
+account. The table is created by `supabase/migrations/20261206200500_create_waitlist.sql`: RLS on,
+no policies, and no grants to `anon` or `authenticated`, so only the server key can read or write.
+Emails are stored lowercase (the action normalises them; a check constraint enforces it).
+`SUPABASE_URL` is set in Vercel; `SUPABASE_SECRET_KEY` is added in Vercel by the founders (never
+in this repo). What the site stores is explained to visitors on `/privacy`.

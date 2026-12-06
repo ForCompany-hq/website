@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Link } from "@/lib/i18n/navigation";
+import { PAGES } from "@/lib/pages";
 import { WaitlistForm } from "./WaitlistForm";
 import styles from "./Waitlist.module.css";
 
@@ -16,12 +18,17 @@ export async function Waitlist() {
       aria-labelledby="waitlist-title"
     >
       <div className={`container reveal ${styles.layout}`}>
-        <SectionHeader
-          id="waitlist-title"
-          title={t("title")}
-          intro={t("body")}
-          className={styles.header}
-        />
+        <div>
+          <SectionHeader
+            id="waitlist-title"
+            title={t("title")}
+            intro={t("body")}
+            className={styles.header}
+          />
+          <p className={styles.privacy}>
+            <Link href={PAGES.privacy}>{t("privacyLink")}</Link>
+          </p>
+        </div>
         <WaitlistForm
           locale={locale}
           copy={{

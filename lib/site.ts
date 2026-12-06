@@ -10,8 +10,8 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
 
-  // TODO(ceo): contact email, e.g. hello@<domain>.
-  email: null as string | null,
+  /** Company email (Gmail for now; move to an address on the domain once there is one). */
+  email: "for.co.company@gmail.com" as string | null,
 
   social: {
     // TODO(ceo): channel and account links. Until then the links point to "#".

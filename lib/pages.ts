@@ -7,6 +7,7 @@ export const PAGES = {
   tech: "/tech",
   about: "/about",
   contact: "/contact",
+  privacy: "/privacy",
 } as const;
 
 export type PageKey = keyof typeof PAGES;

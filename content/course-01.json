@@ -1,0 +1,391 @@
+{
+  "_source": "ForCompany-hq/academy-course courses/01-python-for-ai/curriculum.json v0.3 (draft until Mohammad approves). English lines written for the website.",
+  "number": "01",
+  "version": "v0.3",
+  "title": {
+    "ar": "بايثون وهندسة الذكاء الاصطناعي",
+    "en": "Python and AI Engineering"
+  },
+  "subtitle": {
+    "ar": "من أول سطر كود إلى تطبيق ذكاء اصطناعي منشور على الإنترنت.",
+    "en": "From your first line of code to an AI app deployed on the internet."
+  },
+  "audience": [
+    {
+      "ar": "مبتدئ جاد يريد أن يصبح AI Engineer، ومستعد للالتزام بمشاريع حقيقية.",
+      "en": "A committed beginner who wants to become an AI Engineer and is ready for real projects."
+    },
+    {
+      "ar": "مبرمج بلغة أخرى أو محلل بيانات يريد الانتقال إلى بناء تطبيقات الذكاء الاصطناعي.",
+      "en": "A developer in another language, or a data analyst, moving into building AI applications."
+    },
+    {
+      "ar": "لا يشترط خبرة سابقة. الرياضيات بالحد الأدنى، وتُشرح عند الحاجة فقط.",
+      "en": "No prior experience needed. Minimal maths, explained only when needed."
+    }
+  ],
+  "outcomes": [
+    {
+      "ar": "يكتب كود بايثون احترافياً: type hints، اختبارات، Git، و CI.",
+      "en": "Writes professional Python: type hints, tests, Git and CI."
+    },
+    {
+      "ar": "يبني APIs بـ FastAPI ويتعامل مع البيانات بـ pandas و pydantic.",
+      "en": "Builds APIs with FastAPI and handles data with pandas and pydantic."
+    },
+    {
+      "ar": "يفهم أساسيات تعلم الآلة ويدرّب نموذج تصنيف بـ scikit-learn ويقيّمه.",
+      "en": "Understands the basics of machine learning; trains and evaluates a classifier with scikit-learn."
+    },
+    {
+      "ar": "يبني تطبيقات LLM حقيقية: RAG على مستندات عربية، و Agents تستخدم أدوات.",
+      "en": "Builds real LLM applications: RAG over Arabic documents, and agents that use tools."
+    },
+    {
+      "ar": "يقيس جودة تطبيق الـ AI ويحميه من الهلوسة والـ prompt injection ويضبط تكلفته.",
+      "en": "Measures an AI app's quality, guards it against hallucination and prompt injection, and controls its cost."
+    },
+    {
+      "ar": "ينشر تطبيقه على الإنترنت بـ Docker، ويملك portfolio من مشاريع منشورة على GitHub.",
+      "en": "Deploys the app with Docker, with a portfolio of published projects on GitHub."
+    }
+  ],
+  "why": [
+    {
+      "title": {
+        "ar": "مشاريع portfolio حقيقية",
+        "en": "Real portfolio projects"
+      },
+      "body": {
+        "ar": "16 مشروعاً تراكمياً على GitHub، آخرها تطبيق منشور على الإنترنت يمكن عرضه في مقابلة عمل.",
+        "en": "16 projects that build on each other on GitHub; the last is a deployed app you can show in a job interview."
+      }
+    },
+    {
+      "title": {
+        "ar": "العربية في قلب الكورس",
+        "en": "Arabic at the core"
+      },
+      "body": {
+        "ar": "تنظيف النص العربي، تصنيفه، والبحث فيه، و RAG على مستندات عربية. مشاكل لا تغطيها الكورسات الإنجليزية.",
+        "en": "Cleaning, classifying and searching Arabic text, and RAG over Arabic documents: problems English courses do not cover."
+      }
+    },
+    {
+      "title": {
+        "ar": "عادات المهندس من اليوم الأول",
+        "en": "Engineering habits from day one"
+      },
+      "body": {
+        "ar": "Git و type hints و pytest و CI ليست فصلاً إضافياً في الآخر، بل جزء من كل مشروع.",
+        "en": "Git, type hints, pytest and CI are not a chapter at the end; they are part of every project."
+      }
+    },
+    {
+      "title": {
+        "ar": "هندسة AI، لا مجرد استخدام",
+        "en": "AI engineering, not just using tools"
+      },
+      "body": {
+        "ar": "RAG، Agents، Evals، الأمان، والتكلفة. ما يحتاجه من يبني منتجاً، لا من يجرب أداة.",
+        "en": "RAG, agents, evals, security and cost: what you need to build a product, not to try a tool."
+      }
+    },
+    {
+      "title": {
+        "ar": "صادق في الحدود",
+        "en": "Honest about limits"
+      },
+      "body": {
+        "ar": "نشرح متى لا نستخدم الـ AI، وكيف نقيس إن كان التطبيق يعمل فعلاً قبل أن نقول إنه يعمل.",
+        "en": "When not to use AI, and how to measure whether an app works before saying it does."
+      }
+    },
+    {
+      "title": {
+        "ar": "من الصفر إلى النشر",
+        "en": "From zero to deployment"
+      },
+      "body": {
+        "ar": "مسار واحد متصل بدل كورسات متفرقة: لغة، ثم هندسة، ثم بيانات، ثم AI، ثم نشر.",
+        "en": "One connected path instead of scattered courses: the language, then engineering, then data, then AI, then deployment."
+      }
+    }
+  ],
+  "phases": [
+    {
+      "n": 1,
+      "title": {
+        "ar": "أساس بايثون الاحترافي",
+        "en": "Professional Python"
+      },
+      "outcome": {
+        "ar": "يكتب برامج بايثون منظمة، ويستخدم Git من اليوم الأول، ويعالج النص العربي.",
+        "en": "Writes organised Python programs, uses Git from day one, and handles Arabic text."
+      },
+      "chapters": ["01", "02", "03", "04"]
+    },
+    {
+      "n": 2,
+      "title": {
+        "ar": "هندسة البرمجيات",
+        "en": "Software engineering"
+      },
+      "outcome": {
+        "ar": "يصمم الكود بالكلاسات، ويتحقق من البيانات، ويكتب الاختبارات، ويبني API.",
+        "en": "Designs code with classes, validates data, writes tests, and builds an API."
+      },
+      "chapters": ["05", "06", "07", "08"]
+    },
+    {
+      "n": 3,
+      "title": {
+        "ar": "البيانات وتعلم الآلة",
+        "en": "Data and machine learning"
+      },
+      "outcome": {
+        "ar": "يحلل البيانات ويدرّب نموذج تعلم آلة ويقيّمه بأرقام صحيحة.",
+        "en": "Analyses data, trains a machine learning model, and evaluates it with sound numbers."
+      },
+      "chapters": ["09", "10"]
+    },
+    {
+      "n": 4,
+      "title": {
+        "ar": "هندسة تطبيقات الذكاء الاصطناعي",
+        "en": "AI engineering"
+      },
+      "outcome": {
+        "ar": "يبني تطبيقات LLM و RAG و Agents، ويقيسها، ويؤمّنها، وينشرها.",
+        "en": "Builds LLM, RAG and agent applications, measures them, secures them, and deploys them."
+      },
+      "chapters": ["11", "12", "13", "14", "15", "16"]
+    }
+  ],
+  "chapters": [
+    {
+      "n": "01",
+      "title": {
+        "ar": "بيئة المهندس",
+        "en": "The engineer's setup"
+      },
+      "goal": {
+        "ar": "يجهّز بيئة عمل كبيئة أي مهندس محترف، ويفهم كيف يعمل البرنامج، ويرفع أول كود على GitHub."
+      },
+      "project": {
+        "ar": "ملف المطوّر",
+        "en": "Developer profile repo"
+      }
+    },
+    {
+      "n": "02",
+      "title": {
+        "ar": "أساسيات اللغة بعمق",
+        "en": "Python core"
+      },
+      "goal": {
+        "ar": "يتقن أنواع البيانات والتحكم في سير البرنامج، ويتعامل مع النص العربي و Unicode بثقة."
+      },
+      "project": {
+        "ar": "مُطبِّع النص العربي",
+        "en": "Arabic text normalizer"
+      }
+    },
+    {
+      "n": "03",
+      "title": {
+        "ar": "هياكل البيانات والتفكير الخوارزمي",
+        "en": "Data structures"
+      },
+      "goal": {
+        "ar": "يختار هيكل البيانات المناسب، ويفهم تكلفة كل عملية، ويكتب حلولاً سريعة."
+      },
+      "project": {
+        "ar": "محرك بحث مصغّر",
+        "en": "Mini search engine"
+      }
+    },
+    {
+      "n": "04",
+      "title": {
+        "ar": "الدوال والـ modules والأخطاء",
+        "en": "Functions, modules, errors"
+      },
+      "goal": {
+        "ar": "ينظّم الكود في دوال و modules و package، ويتعامل مع الأخطاء والـ logging كمحترف."
+      },
+      "project": {
+        "ar": "حزمة أدوات النص العربي",
+        "en": "Arabic text toolkit package"
+      }
+    },
+    {
+      "n": "05",
+      "title": {
+        "ar": "البرمجة الكائنية والتصميم",
+        "en": "Objects and design"
+      },
+      "goal": {
+        "ar": "يصمم الكود بالكلاسات بشكل نظيف، ويعرف متى يستخدمها ومتى لا."
+      },
+      "project": {
+        "ar": "نظام الحجوزات",
+        "en": "Booking system"
+      }
+    },
+    {
+      "n": "06",
+      "title": {
+        "ar": "الملفات والبيانات والتحقق",
+        "en": "Files, data, validation"
+      },
+      "goal": {
+        "ar": "يقرأ البيانات من أي صيغة، ويتحقق من صحتها قبل أن يثق بها، ويحفظها بأمان."
+      },
+      "project": {
+        "ar": "معالج الفواتير",
+        "en": "Invoice processor"
+      }
+    },
+    {
+      "n": "07",
+      "title": {
+        "ar": "الاختبار وجودة الكود",
+        "en": "Testing and quality"
+      },
+      "goal": {
+        "ar": "يكتب اختبارات تحمي الكود، ويضبط أدوات الجودة، ويشغّلها تلقائياً مع كل رفع."
+      },
+      "project": {
+        "ar": "معالج الفواتير بجودة إنتاج",
+        "en": "Production-grade invoice processor"
+      }
+    },
+    {
+      "n": "08",
+      "title": {
+        "ar": "الـ APIs: الاستهلاك والبناء",
+        "en": "APIs and FastAPI"
+      },
+      "goal": {
+        "ar": "يتصل بأي خدمة على الإنترنت بشكل موثوق، ويبني API خاصاً به."
+      },
+      "project": {
+        "ar": "خدمة تجميع البيانات",
+        "en": "Data aggregator API"
+      }
+    },
+    {
+      "n": "09",
+      "title": {
+        "ar": "تحليل البيانات",
+        "en": "Data analysis"
+      },
+      "goal": {
+        "ar": "يحوّل بيانات خام إلى إجابات ورسوم واضحة بـ numpy و pandas."
+      },
+      "project": {
+        "ar": "تقرير تحليلي",
+        "en": "Analysis report"
+      }
+    },
+    {
+      "n": "10",
+      "title": {
+        "ar": "أساسيات تعلم الآلة",
+        "en": "Machine learning foundations"
+      },
+      "goal": {
+        "ar": "يفهم كيف تتعلم الآلة، ويدرّب نموذجاً ويقيّمه بصدق، ويعرف أين يخطئ."
+      },
+      "project": {
+        "ar": "مصنّف المراجعات العربية",
+        "en": "Arabic review classifier"
+      }
+    },
+    {
+      "n": "11",
+      "title": {
+        "ar": "النماذج اللغوية من الداخل",
+        "en": "How LLMs work"
+      },
+      "goal": {
+        "ar": "يفهم كيف يعمل النموذج اللغوي فهماً صحيحاً، ويختار النموذج المناسب لكل مهمة."
+      },
+      "project": {
+        "ar": "مقارن النماذج",
+        "en": "Model comparison report"
+      }
+    },
+    {
+      "n": "12",
+      "title": {
+        "ar": "بناء تطبيقات LLM",
+        "en": "Building with LLMs"
+      },
+      "goal": {
+        "ar": "يستدعي النماذج من الكود باحتراف: prompts قوية، مخرجات منظمة، streaming، وتحكم في التكلفة."
+      },
+      "project": {
+        "ar": "المساعد الذكي للفواتير",
+        "en": "Smart invoice assistant"
+      }
+    },
+    {
+      "n": "13",
+      "title": {
+        "ar": "الـ Embeddings و RAG",
+        "en": "Embeddings and RAG"
+      },
+      "goal": {
+        "ar": "يبني نظاماً يجيب عن الأسئلة من مستندات الشركة، مع مصادر، وبالعربية."
+      },
+      "project": {
+        "ar": "اسأل مستنداتك",
+        "en": "Ask your documents"
+      }
+    },
+    {
+      "n": "14",
+      "title": {
+        "ar": "الأدوات و Agents",
+        "en": "Tools and agents"
+      },
+      "goal": {
+        "ar": "يبني Agent يستخدم أدوات حقيقية لإنجاز مهام من عدة خطوات، ويعرف حدوده."
+      },
+      "project": {
+        "ar": "Agent المواعيد",
+        "en": "Booking agent"
+      }
+    },
+    {
+      "n": "15",
+      "title": {
+        "ar": "التقييم والأمان والمراقبة",
+        "en": "Evals, safety, observability"
+      },
+      "goal": {
+        "ar": "يقيس جودة تطبيق الـ AI بأرقام، ويحميه من الهجمات، ويراقبه بعد النشر."
+      },
+      "project": {
+        "ar": "لوحة جودة RAG",
+        "en": "RAG quality harness"
+      }
+    },
+    {
+      "n": "16",
+      "title": {
+        "ar": "النشر والمشروع النهائي",
+        "en": "Deployment and capstone"
+      },
+      "goal": {
+        "ar": "ينشر تطبيق AI كاملاً على الإنترنت، ويقدّمه كمشروع portfolio."
+      },
+      "project": {
+        "ar": "المشروع النهائي: تطبيق AI منشور",
+        "en": "Capstone: a deployed AI app"
+      }
+    }
+  ]
+}

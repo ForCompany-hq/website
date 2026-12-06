@@ -4,6 +4,7 @@ import { routing, type Locale } from "@/lib/i18n/routing";
 export const PAGES = {
   home: "/",
   academy: "/academy",
+  course: "/academy/python-ai-engineering",
   tech: "/tech",
   about: "/about",
   contact: "/contact",

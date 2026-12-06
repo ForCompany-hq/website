@@ -78,8 +78,8 @@
 }
 
 .more {
-  color: var(--ink-muted);
-  font-size: 14px;
+  justify-self: start;
+  font-weight: 600;
 }
 
 .seat {
@@ -99,4 +99,9 @@
 .seatBody {
   margin: 0;
   color: var(--ink-muted);
+}
+
+.code:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
 }

@@ -516,3 +516,10 @@
     transition: none;
   }
 }
+
+/* Arabic labels: no letter-spacing (it breaks the joined letters). */
+.label:lang(ar),
+.code:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}

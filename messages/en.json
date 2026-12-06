@@ -12,6 +12,10 @@
       "title": "FOR Academy — Learn AI by building real systems",
       "description": "Learn AI by building real systems, not just theory. Join the waitlist and we'll tell you when the first course is out."
     },
+    "course": {
+      "title": "Python and AI Engineering — FOR Academy",
+      "description": "The first FOR Academy course: from your first line of code to an AI app deployed on the internet. 16 chapters and 16 projects, taught in Arabic."
+    },
     "tech": {
       "title": "FOR Tech — AI and automation systems",
       "description": "FOR Tech: designing and building AI and automation systems for companies and institutions. In design; not taking projects yet."
@@ -248,7 +252,7 @@
       "subtitle": "From your first line of code to an AI app deployed on the internet.",
       "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
       "price": "A paid course; the first episodes are free.",
-      "more": "The full course outline: coming soon on its own page.",
+      "more": "See the course page and full syllabus",
       "seat": {
         "title": "Reserve your seat",
         "body": "No payment. Leave your email and we will tell you when the course opens."
@@ -372,12 +376,46 @@
     },
     "not": {
       "title": "What we do not do",
-      "body": "The site uses no cookies, tracking or advertising tools. Our hosting service (Vercel) may keep short-lived technical logs, such as IP addresses, to run and protect the site."
+      "body": "The site uses no cookies, tracking or advertising tools. Our hosting service (Vercel) may keep short-lived technical logs, such as IP addresses, to run and protect the site. The course introduction video from YouTube only loads when you press play; YouTube's privacy policy then applies."
     },
     "delete": {
       "title": "Deleting your data",
       "body": "Email us at {email} from the address you signed up with, and we will remove it from the list."
     },
     "updated": "Last updated: 6 December 2026."
+  },
+  "coursePage": {
+    "code": "COURSE 01",
+    "status": "In preparation",
+    "video": {
+      "title": "Course introduction",
+      "play": "Play the introduction",
+      "soon": "Introduction video coming soon",
+      "note": "The video is on YouTube and only loads when you press play."
+    },
+    "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
+    "price": "A paid course; its first episodes are free.",
+    "outcomes": {
+      "title": "What you will be able to do",
+      "intro": "Every skill here comes with a project you build yourself and publish on GitHub."
+    },
+    "path": {
+      "cta": "See the syllabus",
+      "title": "Syllabus",
+      "intro": "Four phases, each building on the one before. Every chapter ends with a project.",
+      "phase": "PHASE {n}",
+      "project": "Project",
+      "draft": "The syllabus is a draft ({v}) and may change before the course starts."
+    },
+    "why": {
+      "title": "What sets the course apart"
+    },
+    "who": {
+      "title": "Who it is for"
+    },
+    "seat": {
+      "title": "Reserve your seat",
+      "body": "No payment. Leave your email and we will tell you when the course opens and when the free episodes are out."
+    }
   }
 }

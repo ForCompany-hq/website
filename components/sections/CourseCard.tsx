@@ -1,4 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/lib/i18n/navigation";
+import { PAGES } from "@/lib/pages";
 import { WaitlistForm } from "./WaitlistForm";
 import { waitlistCopy } from "./Waitlist";
 import styles from "./CourseCard.module.css";
@@ -33,7 +35,9 @@ export async function CourseCard() {
             ))}
           </ul>
           <p className={styles.price}>{t("price")}</p>
-          <span className={styles.more}>{t("more")}</span>
+          <Link href={PAGES.course} className={`bar-link ${styles.more}`}>
+            {t("more")}
+          </Link>
         </article>
 
         <div id="waitlist" className={styles.seat}>

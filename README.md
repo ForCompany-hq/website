@@ -112,13 +112,15 @@ proxy.ts                 next-intl locale routing
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
 - **Motion:** all of it is decoration on a complete static page, and all of it is off under
   `prefers-reduced-motion`. Hero drawings: spec lines draw in, the bar drops into its slot and
-  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `IntroFilm`, a 30-second intro film that
-  fills the first screen, drawn in the browser (no video file): the logo draws as a spec, its bar
-  opens to fill the frame, then six scenes (the blank, the problem, the system, teaching, the
-  product, the company) each opened and closed by the bar. Silent, loops, pauses off screen, in a
-  background tab and with its button; rests on the last scene under reduced motion. Scenes are
-  stacked and painted from the start, so the film never delays the largest paint. Add `?film=render`
-  to the URL to get `window.__filmSeek(ms)` for rendering it to MP4 frame by frame.
+  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `IntroFilm`, an 18-second intro film that
+  fills the first screen, drawn in the browser (no video file). One continuous shot: the logo's
+  bar leaves its slot as a pen, marks an example problem (unanswered messages), draws the system
+  that answers them while a message runs through it, pulls back to show it as a lesson, folds it
+  into a product and returns to the logo; the last frame is the first. Every frame is a function
+  of time (`frame(t)`), sized in world units (`--u`, from container units). Silent, loops, follows
+  the mouse a little, pauses off screen, in a background tab and with its button; rests on the
+  first frame under reduced motion. `?film=render` exposes `window.__filmSeek(ms)` for rendering
+  it to MP4 frame by frame.
   Page arrival: a signal bar runs across
   the top (`template.tsx`). Scroll: `.reveal` and the Track line use CSS scroll-driven animations
   where supported. Home: the "FOR ___" sentence cycles its completions over the bar.

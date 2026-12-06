@@ -3,62 +3,42 @@ import { IntroFilm, type FilmCopy } from "./IntroFilm";
 import styles from "./IntroFilm.module.css";
 
 /**
- * Home opening: the intro film fills the first screen and tells who FOR is in
- * about thirty seconds, then loops. It is drawn in the browser from the brand
- * (no video file), so it stays sharp, light and in the page's language.
- * Screen readers get the heading and the film's script as text.
+ * Home opening: the intro film fills the first screen. One continuous shot of
+ * about eighteen seconds: the logo's bar leaves its slot as a pen, draws a real
+ * problem and the system that answers it, turns it into a lesson and a product,
+ * and returns to the logo. Drawn in the browser (no video file), so it stays
+ * sharp, light and in the page's language. Screen readers get the heading and
+ * the film's script as text.
  */
 export async function Hero() {
-  const t = await getTranslations("hero");
-  const locale = await getLocale();
   const f = await getTranslations("hero.film");
+  const locale = await getLocale();
 
   const copy: FilmCopy = {
     play: f("play"),
     pause: f("pause"),
-    logo: { line: f("logo.line") },
-    blank: {
-      lead: f("blank.lead"),
-      items: [f("blank.items.problem"), f("blank.items.people"), f("blank.items.students")],
+    company: f("company"),
+    units: f("units"),
+    example: f("example"),
+    messages: f.raw("messages") as string[],
+    nodes: {
+      classify: f("nodes.classify"),
+      draft: f("nodes.draft"),
+      review: f("nodes.review"),
+      reply: f("nodes.reply"),
     },
-    problem: { line: f("problem.line"), note: f("problem.note"), label: f("problem.label") },
-    system: {
-      line: f("system.line"),
-      note: f("system.note"),
-      tag: f("system.tag"),
-      parts: {
-        input: f("system.parts.input"),
-        model: f("system.parts.model"),
-        output: f("system.parts.output"),
-        frame: f("system.parts.frame"),
-      },
-    },
-    teach: {
-      line: f("teach.line"),
-      note: f("teach.note"),
-      tag: f("teach.tag"),
-      steps: [
-        f("teach.steps.why"),
-        f("teach.steps.how"),
-        f("teach.steps.build"),
-        f("teach.steps.limits"),
-      ],
-    },
-    product: {
-      line: f("product.line"),
-      note: f("product.note"),
-      tag: f("product.tag"),
-      label: f("product.label"),
-    },
-    end: { line: f("end.line"), units: f("end.units") },
-  };
-
-  const spec = {
-    cap: t("spec.cap"),
-    gap: t("spec.gap"),
-    slot: t("spec.slot"),
-    bar: t("spec.bar"),
-    baseline: t("spec.baseline"),
+    category: f("category"),
+    reply: f("reply"),
+    reviewed: f("reviewed"),
+    lesson: f("lesson"),
+    steps: f.raw("steps") as string[],
+    product: f("product"),
+    lines: [
+      { line: f("lines.problem"), tag: f("tags.problem") },
+      { line: f("lines.system"), tag: f("tags.system") },
+      { line: f("lines.teach"), tag: f("tags.teach") },
+      { line: f("lines.product"), tag: f("tags.product") },
+    ],
   };
 
   return (
@@ -74,28 +54,21 @@ export async function Hero() {
       <div className="visually-hidden">
         <h2>{f("transcript")}</h2>
         <ol>
-          <li>{copy.logo.line}</li>
+          {copy.lines.map((l) => (
+            <li key={l.line}>
+              {l.line} ({l.tag})
+            </li>
+          ))}
           <li>
-            {copy.blank.lead} {copy.blank.items.join(" ")}
+            {copy.example}: {copy.messages[0]} → {copy.nodes.classify} → {copy.nodes.draft} →{" "}
+            {copy.nodes.review}. {copy.nodes.reply}: {copy.reply}
           </li>
           <li>
-            {copy.problem.line} {copy.problem.note}
-          </li>
-          <li>
-            {copy.system.line} {copy.system.note} ({copy.system.tag})
-          </li>
-          <li>
-            {copy.teach.line} {copy.teach.note} ({copy.teach.tag})
-          </li>
-          <li>
-            {copy.product.line} {copy.product.note} ({copy.product.tag})
-          </li>
-          <li>
-            FOR: {copy.end.line} {copy.end.units}
+            FOR: {copy.company} {copy.units}
           </li>
         </ol>
       </div>
-      <IntroFilm copy={copy} spec={spec} drawing={t("drawing")} lang={locale} />
+      <IntroFilm copy={copy} dir={locale === "ar" ? "rtl" : "ltr"} />
     </section>
   );
 }

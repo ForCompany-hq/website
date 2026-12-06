@@ -1,9 +1,8 @@
 /*
- * Intro film. Every scene is stacked in the stage and opaque; the active one is
- * on top. Inactive scenes show their last frame (the base styles below), and the
- * active scene plays its entrance (the animations at the end of this file).
- * Scene times are local: each scene's animations start when it becomes active,
- * and --ms is the scene's length.
+ * Intro film: one continuous shot on a blueprint plane. The world is laid out in
+ * units; --u is pixels per unit, fitted to the film (1600 x 900 units in
+ * landscape, 760 x 1150 in portrait). IntroFilm.tsx moves the camera and draws
+ * every element for the time; these are the looks and the first frame.
  */
 .hero {
   position: relative;
@@ -14,6 +13,7 @@
   position: relative;
   height: max(600px, calc(100svh - 97px));
   overflow: hidden;
+  container-type: size;
 }
 
 @media (min-width: 900px) {
@@ -23,94 +23,353 @@
 }
 
 .stage {
+  --u: min(calc(100cqw / 1600), calc(100cqh / 900));
   position: absolute;
   inset: 0;
-}
-
-.scene {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-8) var(--gutter) 96px;
   overflow: hidden;
   background-color: var(--graphite);
   background-image:
     linear-gradient(rgba(242, 239, 231, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(242, 239, 231, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
+  background-position: 50% 42%;
 }
 
-.scene[data-active] {
-  z-index: 1;
-}
+@container (aspect-ratio < 1) {
+  .stage {
+    --u: min(calc(100cqw / 760), calc(100cqh / 1150));
+    background-position: 50% 38%;
+  }
 
-/* Layouts */
-.center {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-6);
-  max-width: 960px;
-  text-align: center;
-}
-
-.split {
-  display: grid;
-  gap: var(--space-10, 40px);
-  align-items: center;
-  width: min(var(--content-max), 100%);
-}
-
-@media (min-width: 900px) {
-  .split {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-16);
+  .world {
+    top: 38%;
+    transform: translate(0, calc(var(--u) * -60));
   }
 }
 
-.copy {
+/* The world's origin sits in the frame; the camera is its transform. */
+.world {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(0, calc(var(--u) * -40));
+  transform-origin: 0 0;
+}
+
+/* An element placed by its centre. */
+.item {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* ---------- The logo ---------- */
+.logo {
+  display: block;
+  width: calc(var(--u) * 640);
+  max-width: none;
+  height: auto;
+}
+
+.company {
   display: grid;
-  gap: var(--space-4);
-  justify-items: start;
+  justify-items: center;
+  gap: calc(var(--u) * 16);
+  width: calc(var(--u) * 700);
+  text-align: center;
 }
 
-/* Type */
-.line {
+.companyLine {
   margin: 0;
-  font: 700 clamp(32px, 4.6vw, 64px) / 1.08 var(--font-display);
-  letter-spacing: -0.035em;
   color: var(--ink);
+  font: 500 calc(var(--u) * 26) / 1.4 var(--font-display);
+  letter-spacing: -0.01em;
 }
 
-.line:lang(ar) {
-  line-height: 1.4;
+.companyLine:lang(ar) {
+  font-size: calc(var(--u) * 28);
   letter-spacing: 0;
 }
 
-.note {
+.units {
   margin: 0;
-  max-width: 44ch;
   color: var(--ink-muted);
-  font-size: clamp(16px, 1.4vw, 19px);
+  font: 500 calc(var(--u) * 15) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+/* The pen: the logo's bar, out of its slot. */
+.pen {
+  position: absolute;
+  z-index: 10;
+  translate: -50% -50%;
+  background: var(--signal);
+  transition: background-color 0.3s;
+}
+
+.pen[data-gold="true"] {
+  background: var(--academy-gold);
+}
+
+/* ---------- The problem ---------- */
+.example {
+  color: var(--signal-text);
+  font: 500 calc(var(--u) * 15) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.example:lang(ar) {
+  font: 500 calc(var(--u) * 18) / 1 var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.underline,
+.wire,
+.progressBar {
+  position: absolute;
+  translate: 0 -50%;
+  transform-origin: var(--origin-start) center;
+  scale: 0 1;
+}
+
+.underline {
+  height: calc(var(--u) * 2);
+  background: var(--signal);
+}
+
+.message {
+  width: calc(var(--u) * 340);
+  padding: calc(var(--u) * 14) calc(var(--u) * 18);
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--u) * 6);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 500 calc(var(--u) * 18) / 1.2 var(--font-text);
+  white-space: nowrap;
+  opacity: 0;
+  transition: border-color 0.3s;
+}
+
+.message:lang(ar) {
+  font-size: calc(var(--u) * 20);
+}
+
+.message[data-picked="true"] {
+  border-color: var(--signal);
+}
+
+/* ---------- The system ---------- */
+.wire {
+  height: calc(var(--u) * 2);
+  background: var(--cobalt);
+}
+
+.token {
+  position: absolute;
+  z-index: 1;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 16);
+  translate: -50% -50%;
+  border: calc(var(--u) * 2) solid var(--signal);
+  background: var(--graphite);
+  opacity: 0;
+}
+
+.node {
+  z-index: 2;
+  padding: calc(var(--u) * 20) calc(var(--u) * 10);
+  border: 1px solid var(--line-strong);
+  background: var(--graphite);
+  color: var(--ink);
+  font: 600 calc(var(--u) * 17) / 1.1 var(--font-text);
+  text-align: center;
+  opacity: 0;
+}
+
+.node:lang(ar) {
+  font-size: calc(var(--u) * 19);
+}
+
+.node[data-model] {
+  padding-block: calc(var(--u) * 30);
+  border: calc(var(--u) * 2) solid var(--cobalt);
+}
+
+.chip {
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  border: 1px dashed var(--cobalt-text);
+  color: var(--cobalt-text);
+  font: 500 calc(var(--u) * 14) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.chip:lang(ar) {
+  font: 500 calc(var(--u) * 16) / 1 var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.output {
+  z-index: 2;
+  display: grid;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 18) calc(var(--u) * 20);
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--u) * 6);
+  background: var(--surface-raised);
+  opacity: 0;
+}
+
+.outputLabel {
+  color: var(--ink-muted);
+  font: 500 calc(var(--u) * 13) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.outputLabel:lang(ar) {
+  font: 500 calc(var(--u) * 15) / 1 var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.reply {
+  min-height: 2.8em;
+  margin: 0;
+  color: var(--ink);
+  font: 500 calc(var(--u) * 18) / 1.4 var(--font-text);
+}
+
+.reply:lang(ar) {
+  font-size: calc(var(--u) * 19);
+}
+
+.reviewed {
+  justify-self: start;
+  padding: calc(var(--u) * 6) calc(var(--u) * 10);
+  background: var(--bone);
+  color: var(--graphite);
+  font: 600 calc(var(--u) * 14) / 1 var(--font-text);
+  opacity: 0;
+}
+
+/* ---------- The lesson ---------- */
+.frame {
+  position: absolute;
+  border: calc(var(--u) * 2) dashed var(--line-strong);
+  opacity: 0;
+}
+
+.progressBar {
+  z-index: 3;
+  height: calc(var(--u) * 10);
+  background: var(--academy-gold);
+}
+
+.lessonLabel {
+  color: var(--academy-text);
+  font: 500 calc(var(--u) * 22) / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.lessonLabel:lang(ar) {
+  font-family: var(--font-arabic);
+  font-size: calc(var(--u) * 24);
+  letter-spacing: 0;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 8);
+  color: var(--ink-muted);
+  font: 700 calc(var(--u) * 40) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transition: color 0.2s;
+}
+
+.step:lang(ar) {
+  letter-spacing: 0;
+}
+
+.step[data-now="true"] {
+  color: var(--ink);
+}
+
+.stepNo {
+  color: var(--academy-text);
+  font: 500 calc(var(--u) * 18) / 1 var(--font-mono);
+}
+
+/* ---------- The product ---------- */
+.product {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 10);
+  min-width: calc(var(--u) * 300);
+  min-height: calc(var(--u) * 110);
+  padding: calc(var(--u) * 26) calc(var(--u) * 32);
+  background: var(--bone);
+  color: var(--graphite);
+  font: 700 calc(var(--u) * 40) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+.product:lang(ar) {
+  letter-spacing: 0;
+}
+
+.ghost {
+  border: 1px solid var(--line-strong);
+  background: var(--graphite);
+}
+
+/* ---------- On-screen lines ---------- */
+.lines {
+  position: absolute;
+  z-index: 4;
+  inset-inline: var(--gutter);
+  bottom: 84px;
+}
+
+.line {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: min(900px, 100%);
+  visibility: hidden;
+  opacity: 0;
 }
 
 .tag {
-  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--ink-muted);
   font: 500 13px/1.4 var(--font-mono);
   letter-spacing: 0.06em;
+  opacity: 0;
 }
 
 .tag:lang(ar) {
-  font: 500 14px/1.4 var(--font-arabic);
+  font: 500 15px/1.4 var(--font-arabic);
   letter-spacing: 0;
 }
 
-/* A short bar before the unit's name, in the scene's accent. */
 .tag::before {
   content: "";
   width: 22px;
@@ -118,8 +377,20 @@
   background: var(--accent);
 }
 
-[data-accent="academy"] .tag {
+.line[data-accent="academy"] .tag {
   color: var(--academy-text);
+}
+
+.lineText {
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(28px, 4.4vw, 68px) / 1.06 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.lineText:lang(ar) {
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .words {
@@ -127,352 +398,17 @@
   display: inline-block;
 }
 
-/* The bar that wipes a line in: over the words, then off them. */
 .wipe {
   position: absolute;
-  z-index: 2;
   inset: 0.12em -0.04em;
   background: var(--accent);
-  transform: scaleX(0);
-  pointer-events: none;
+  scale: 0 1;
 }
 
-/* Transitions: the bar enters, opens to fill the frame, and the next scene opens out of it. */
-.coverIn,
-.coverOut {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-  transform: scale(0);
-  pointer-events: none;
-}
-
-.coverIn {
-  background: var(--wipe-in);
-  transform-origin: var(--origin-start) center;
-}
-
-.coverOut {
-  background: var(--wipe-out);
-  transform-origin: var(--origin-end) center;
-}
-
-/* 1. Logo */
-.mark {
-  position: relative;
-  width: min(680px, 86vw);
-}
-
-/* Sits exactly on the logo's bar; at the end of the scene it opens to fill the frame. */
-.barOpen {
-  position: absolute;
-  z-index: 5;
-  background: var(--signal);
-  opacity: 0;
-}
-
-.caption {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: clamp(17px, 1.6vw, 21px);
-}
-
-/* 2. The blank */
-.blankLead {
-  margin: 0;
-  color: var(--ink-muted);
-  font: 500 clamp(20px, 2.4vw, 30px) / 1.3 var(--font-display);
-}
-
-.blank {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  margin: 0;
-  padding-bottom: 0.32em;
-  font: 700 clamp(36px, 6.4vw, 92px) / 1.15 var(--font-display);
-  letter-spacing: -0.04em;
-  color: var(--ink);
-}
-
-.blank:lang(ar) {
-  line-height: 1.45;
-  letter-spacing: 0;
-}
-
-.blankItem {
-  grid-area: 1 / 1;
-  opacity: 0;
-}
-
-.blankItem:nth-child(3) {
-  opacity: 1;
-}
-
-/* The slot: FOR ___, filled. */
-.slot {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: clamp(7px, 0.9vw, 13px);
-  background: var(--signal);
-  transform-origin: var(--origin-start) center;
-}
-
-/* 3. The problem */
-.process {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: min(600px, 100%);
-  height: 170px;
-}
-
-.processLine {
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--line-strong);
-  transform-origin: var(--origin-start) center;
-}
-
-.node {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--ink-muted);
-  background: var(--graphite);
-}
-
-.node[data-problem] {
-  width: 60px;
-  height: 60px;
-  border: 2px solid var(--signal);
-}
-
-/* A ring that keeps marking the problem. */
-.node[data-problem]::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border: 1px solid var(--signal);
-  opacity: 0;
-}
-
-.nodeLabel {
-  position: absolute;
-  top: calc(100% + 14px);
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  white-space: nowrap;
-  color: var(--signal-text);
-  font: 500 13px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-}
-
-.nodeLabel:lang(ar) {
-  translate: 50% 0;
-  font: 500 16px/1 var(--font-arabic);
-  letter-spacing: 0;
-}
-
-/* 4. The system */
-.system {
-  position: relative;
-  width: min(640px, 100%);
-  padding: 48px clamp(14px, 2vw, 28px) 32px;
-  border: 1px dashed var(--cobalt);
-}
-
-.frameLabel {
-  position: absolute;
-  top: 14px;
-  inset-inline-start: 16px;
-  color: var(--cobalt-text);
-  font: 500 11px/1 var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-.frameLabel:lang(ar) {
-  font: 500 13px/1 var(--font-arabic);
-  letter-spacing: 0;
-}
-
-.flow {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.part {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  padding: 16px 18px;
-  border: 1px solid var(--line-strong);
-  background: var(--graphite);
-  color: var(--ink);
-  font: 500 clamp(11px, 1vw, 14px) / 1 var(--font-mono);
-  letter-spacing: 0.06em;
-}
-
-.part:lang(ar) {
-  font: 500 clamp(14px, 1.2vw, 17px) / 1.2 var(--font-arabic);
-  letter-spacing: 0;
-}
-
-.model {
-  padding: 28px 22px;
-  border-color: var(--cobalt);
-  font-weight: 700;
-}
-
-.link {
-  flex: 1;
-  min-width: 16px;
-  height: 1px;
-  background: var(--cobalt);
-  transform-origin: var(--origin-start) center;
-}
-
-/* Data moving through: the logo's bar, small. */
-.pulse {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  inset-inline-start: 0;
-  width: 18px;
-  height: 5px;
-  margin-top: -2.5px;
-  background: var(--signal);
-  opacity: 0;
-}
-
-/* 5. Teach */
-.lesson {
-  position: relative;
-  width: min(620px, 100%);
-}
-
-.stepsBar {
-  position: absolute;
-  top: -2px;
-  inset-inline: 0;
-  height: 5px;
-  background: var(--academy-gold);
-  transform-origin: var(--origin-start) center;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(8px, 1.4vw, 16px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  display: grid;
-  gap: 12px;
-  padding: 20px 4px 8px;
-  border-top: 1px solid var(--line-strong);
-  color: var(--ink);
-  font: 700 clamp(17px, 2.2vw, 30px) / 1.2 var(--font-display);
-}
-
-.stepNo {
-  color: var(--ink-muted);
-  font: 500 12px/1 var(--font-mono);
-}
-
-/* 6. Product */
-.stack {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  width: min(420px, 100%);
-}
-
-.build {
-  display: flex;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid var(--line-strong);
-  opacity: 0;
-}
-
-.build > span {
-  width: 44px;
-  height: 22px;
-  border: 1px solid var(--cobalt);
-}
-
-.build:nth-child(1) {
-  --merge: 60px;
-}
-
-.build:nth-child(3) {
-  --merge: -60px;
-}
-
-.product {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 22px 32px;
-  transform: translate(-50%, -50%);
-  background: var(--bone);
-  color: var(--graphite);
-  font: 700 clamp(22px, 2.2vw, 30px) / 1 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.product:lang(ar) {
-  letter-spacing: 0;
-}
-
-.productBar {
-  width: 26px;
-  height: 6px;
-  background: var(--signal);
-}
-
-/* 7. End */
-.endLogo {
-  width: auto;
-  height: clamp(52px, 8vw, 96px);
-}
-
-.endLine {
-  margin: 0;
-  max-width: 28ch;
-  color: var(--ink);
-  font: 600 clamp(20px, 2.4vw, 30px) / 1.35 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.endLine:lang(ar) {
-  letter-spacing: 0;
-}
-
-.units {
-  margin: 0;
-  color: var(--ink-muted);
-  font: 500 13px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-}
-
-/* Controls: one progress segment per scene, and pause. */
+/* ---------- Controls ---------- */
 .controls {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
   inset-inline: var(--gutter);
   bottom: 28px;
   display: flex;
@@ -484,32 +420,18 @@
   display: none;
 }
 
-.progress {
-  display: flex;
-  flex: 1;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.progress li {
+.timeline {
   flex: 1;
   height: 2px;
   background: var(--line);
 }
 
-.progress span {
+.timeline span {
   display: block;
   height: 100%;
   background: var(--ink);
-  transform: scaleX(0);
   transform-origin: var(--origin-start) center;
-}
-
-.progress li[data-state="done"] span,
-.still .progress span {
-  transform: none;
+  scale: 0 1;
 }
 
 .toggle {
@@ -542,354 +464,4 @@
 .icon[data-icon="play"] {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-/* Paused: everything holds its frame. */
-.film[data-paused] *,
-.film[data-paused] *::before,
-.film[data-paused] *::after {
-  animation-play-state: paused !important;
-}
-
-/* ---------- Entrances (active scene only) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .scene[data-active] .coverIn {
-    animation: cover-in 0.5s cubic-bezier(0.7, 0, 0.3, 1) both;
-  }
-
-  .scene[data-active] .coverOut {
-    animation: cover-out 0.5s calc(var(--ms) - 0.5s) cubic-bezier(0.7, 0, 0.3, 1) forwards;
-  }
-
-  .progress li[data-state="now"] span {
-    animation: fill var(--ms) linear forwards;
-  }
-
-  /* Lines: hidden until the bar is over them. */
-  .scene[data-active] .words {
-    animation: hide 0.01s 0.78s both;
-  }
-
-  .scene[data-active] .wipe {
-    animation: wipe 0.65s 0.45s both;
-  }
-
-  .scene[data-active] .tag {
-    animation: rise 0.5s 0.4s both;
-  }
-
-  .scene[data-active] .note {
-    animation: rise 0.6s 1.1s both;
-  }
-
-  /* 1. Logo: the spec draws itself (SpecMark); the caption follows; the bar opens. */
-  .scene[data-active] .caption {
-    animation: rise 0.6s 1.5s both;
-  }
-
-  .scene[data-active] .barOpen {
-    animation: open 0.55s calc(var(--ms) - 0.55s) cubic-bezier(0.7, 0, 0.3, 1) forwards;
-  }
-
-  /* 2. The blank fills three times. */
-  .scene[data-active] .blankLead {
-    animation: rise 0.5s 0.45s both;
-  }
-
-  .scene[data-active] .slot {
-    animation: draw 0.6s 0.4s cubic-bezier(0.3, 0, 0.1, 1) both;
-  }
-
-  .scene[data-active] .blankItem {
-    animation: cycle 1.25s calc(0.6s + var(--i) * 1.25s) both;
-  }
-
-  .scene[data-active] .blankItem:nth-child(3) {
-    animation: settle 0.4s calc(0.6s + 2 * 1.25s) both;
-  }
-
-  /* 3. A process, then the step that is the problem. */
-  .scene[data-active] .processLine {
-    animation: draw 0.8s 0.5s cubic-bezier(0.3, 0, 0.1, 1) both;
-  }
-
-  .scene[data-active] .node {
-    animation: pop 0.35s calc(0.7s + var(--i) * 0.12s) both;
-  }
-
-  .scene[data-active] .node[data-problem] {
-    animation: pop 0.45s 1.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  }
-
-  .scene[data-active] .node[data-problem]::after {
-    animation: ring 1.2s 2.2s ease-out infinite;
-  }
-
-  .scene[data-active] .nodeLabel {
-    animation: appear 0.3s 2s both;
-  }
-
-  /* 4. The system assembles, then data runs through it. */
-  .scene[data-active] .system {
-    animation: appear 0.4s 0.5s both;
-  }
-
-  .scene[data-active] .part {
-    animation: pop 0.35s 0.8s both;
-  }
-
-  .scene[data-active] .model {
-    animation-delay: 1.1s;
-  }
-
-  .scene[data-active] .part:last-of-type {
-    animation-delay: 1.4s;
-  }
-
-  .scene[data-active] .link {
-    animation: draw 0.35s 1s both;
-  }
-
-  .scene[data-active] .link ~ .link {
-    animation-delay: 1.3s;
-  }
-
-  .scene[data-active] .frameLabel {
-    animation: appear 0.3s 1.6s both;
-  }
-
-  .scene[data-active] .pulse {
-    animation: travel 1.3s 1.8s linear infinite;
-  }
-
-  /* 5. A lesson, step by step. */
-  .scene[data-active] .step {
-    animation: rise 0.45s calc(0.8s + var(--i) * 0.55s) both;
-  }
-
-  .scene[data-active] .stepsBar {
-    animation: steps-fill 2.2s 0.8s both;
-  }
-
-  /* 6. Three builds settle into one product. */
-  .scene[data-active] .build {
-    animation:
-      build-in 0.4s calc(0.5s + var(--i) * 0.18s) both,
-      merge 0.45s 1.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
-  }
-
-  .scene[data-active] .product {
-    animation: product-in 0.45s 2.15s cubic-bezier(0.3, 1.3, 0.5, 1) both;
-  }
-
-  /* 7. The company in one line, then a fade back to the start. */
-  .scene[data-active] .center:has(.endLine) {
-    animation:
-      rise 0.6s 0.45s both,
-      fade-out 0.5s calc(var(--ms) - 0.5s) forwards;
-  }
-}
-
-@keyframes cover-in {
-  0% {
-    transform: none;
-  }
-  45% {
-    transform: scaleY(0.012);
-  }
-  100% {
-    transform: scaleX(0) scaleY(0.012);
-  }
-}
-
-@keyframes cover-out {
-  0% {
-    transform: scaleX(0) scaleY(0.012);
-  }
-  55% {
-    transform: scaleY(0.012);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes open {
-  0% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 1;
-    transform: scale(90, 240);
-  }
-}
-
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes hide {
-  from {
-    color: transparent;
-  }
-}
-
-@keyframes wipe {
-  0% {
-    transform: scaleX(0);
-    transform-origin: var(--origin-start) center;
-  }
-  50% {
-    transform: scaleX(1);
-    transform-origin: var(--origin-start) center;
-  }
-  50.1% {
-    transform: scaleX(1);
-    transform-origin: var(--origin-end) center;
-  }
-  100% {
-    transform: scaleX(0);
-    transform-origin: var(--origin-end) center;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-@keyframes ring {
-  0% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-
-@keyframes cycle {
-  0% {
-    opacity: 0;
-    transform: translateY(0.25em);
-  }
-  15%,
-  82% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-0.25em);
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(0.25em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes travel {
-  0% {
-    inset-inline-start: 0;
-    opacity: 0;
-  }
-  10%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    inset-inline-start: calc(100% - 18px);
-    opacity: 0;
-  }
-}
-
-@keyframes steps-fill {
-  0% {
-    transform: scaleX(0);
-  }
-  18%,
-  25% {
-    transform: scaleX(0.25);
-  }
-  43%,
-  50% {
-    transform: scaleX(0.5);
-  }
-  68%,
-  75% {
-    transform: scaleX(0.75);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes build-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes merge {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(var(--merge, 0));
-  }
-}
-
-@keyframes product-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
-  }
-}
-
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
 }

@@ -36,7 +36,6 @@ export default async function AcademyPage({ params }: { params: PageParams }) {
             <a href="#waitlist" className={buttonClassName("primary")}>
               {t("hero.primary")}
             </a>
-            {/* TODO(ceo): YouTube channel link in lib/site.ts. */}
             <a href={site.social.youtube ?? "#"} className={buttonClassName("ghost")}>
               {t("hero.youtube")}
             </a>

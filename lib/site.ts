@@ -14,8 +14,8 @@ export const site = {
   email: "for.co.company@gmail.com" as string | null,
 
   social: {
-    // TODO(ceo): channel and account links. Until then the links point to "#".
-    youtube: null as string | null,
+    // TODO(ceo): Instagram and LinkedIn links. Until then they point to "#".
+    youtube: "https://www.youtube.com/channel/UCna5ELGtPi9N7ktboEvdMpw" as string | null,
     instagram: null as string | null,
     linkedin: null as string | null,
   },

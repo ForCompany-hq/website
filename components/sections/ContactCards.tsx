@@ -34,7 +34,7 @@ export async function ContactCards() {
 
         <div className={`reveal ${styles.card}`}>
           <h2 className={styles.title}>{t("social.title")}</h2>
-          {/* TODO(ceo): YouTube, Instagram and LinkedIn links in lib/site.ts. */}
+          {/* TODO(ceo): Instagram and LinkedIn links in lib/site.ts. */}
           <ul className={styles.list}>
             {SOCIAL.map((network) => (
               <li key={network}>

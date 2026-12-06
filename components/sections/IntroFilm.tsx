@@ -14,9 +14,10 @@ import styles from "./IntroFilm.module.css";
  * A light from above shows each floor's story: FOR Academy (students come in,
  * build a project, leave for the job market), then FOR Tech (a meeting with a
  * client, a system on the whiteboard, services leaving the floor). Then the whole
- * building lights up and folds into a large FOR, as wide as the building. It
- * plays once and stays there; scrolling then hands the large FOR over to the
- * logo in the site header (it shrinks and moves up into it).
+ * building lights up and folds back into the FOR logo, as wide as the building.
+ * The last frame is the first, so it loops. While the logo is on screen,
+ * scrolling hands it over to the logo in the site header (it shrinks and moves
+ * up into it) and the film holds still until the page is back at the top.
  *
  * It is a plan ("Plan v1"), not a record: nothing in it claims students or
  * clients that do not exist yet.
@@ -33,6 +34,8 @@ const LOGO_K = LOGO_W / 321.18;
 const LOGO_H = 100 * LOGO_K;
 const lx = (x: number) => -LOGO_W / 2 + x * LOGO_K;
 const ly = (y: number) => -LOGO_H / 2 + y * LOGO_K;
+/** Half the logo's height: the company line sits this far below its centre, plus a gap. */
+const COMPANY_Y = LOGO_H / 2;
 const SLOT = {
   x: lx(BAR.x + BAR.width / 2),
   y: ly(BAR.y + BAR.height / 2),
@@ -62,7 +65,7 @@ type Layout = {
   tech: number[];
   dock: (i: number) => [number, number];
   park: [number, number];
-  /** The logo's size at the end, as a multiple of its size at the start. */
+  /** The logo's size, as a multiple of LOGO_W (the CSS sets the same as --big). */
   big: number;
 };
 
@@ -89,7 +92,7 @@ const PORTRAIT: Layout = {
   tech: [-250, 170, 0.8],
   dock: (i) => [-250 + (i - 1) * 290, -300],
   park: [B.right, B.top - 8],
-  big: 1.12,
+  big: 1,
 };
 
 /* Academy floor. */
@@ -152,11 +155,9 @@ function camera(t: number, L: Layout) {
 
 /** The pen: centre x, centre y, width, height. `sx` is the slot's x, given pre-mirrored. */
 function penKeys(L: Layout, sx: number): Key[] {
-  const slot = [sx, SLOT.y, SLOT.w, SLOT.h];
-  const above = [sx, ly(0) - 60, SLOT.w, SLOT.h];
   const k = L.big;
-  const bigSlot = [sx * k, SLOT.y * k, SLOT.w * k, SLOT.h * k];
-  const bigAbove = [sx * k, ly(0) * k - 60, SLOT.w * k, SLOT.h * k];
+  const slot = [sx * k, SLOT.y * k, SLOT.w * k, SLOT.h * k];
+  const above = [sx * k, ly(0) * k - 60, SLOT.w * k, SLOT.h * k];
   const park = [L.park[0], L.park[1], 40, 12];
   const [g0, g1] = L.ground;
   return [
@@ -175,9 +176,9 @@ function penKeys(L: Layout, sx: number): Key[] {
     [12100, [BOARD[2] - 10, -118, 30, 10], "l"],
     [12500, park],
     [17900, park, "l"],
-    [18700, bigAbove],
-    [19000, bigSlot, "back"],
-    [T, bigSlot, "l"],
+    [18700, above],
+    [19000, slot, "back"],
+    [T, slot, "l"],
   ];
 }
 
@@ -196,7 +197,6 @@ function Figure({ dashed = false }: { dashed?: boolean }) {
 export type FilmCopy = {
   play: string;
   pause: string;
-  replay: string;
   company: string;
   units: string;
   plan: string[];
@@ -206,6 +206,8 @@ export type FilmCopy = {
 
 /** A length in world units: CSS sets --u (pixels per unit) from the film's size. */
 const U = (n: number) => `calc(var(--u) * ${Math.round(n * 100) / 100})`;
+/** A length scaled with the logo (--big), for the first frame before the script runs. */
+const UB = (n: number) => `calc(var(--u) * var(--big) * ${Math.round(n * 100) / 100})`;
 /** Position by transform, not left/top, so moving parts never shift layout. */
 const move = (x: number, y: number) => `translate(${U(x)}, ${U(y)})`;
 
@@ -222,7 +224,6 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
   const [userPaused, setUserPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [started, setStarted] = useState(false);
-  const [ended, setEnded] = useState(false);
   const reduced = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
   const render = useSyncExternalStore(noop, getRenderMode, () => false);
   const mounted = useSyncExternalStore(noop, yes, () => false);
@@ -283,11 +284,10 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
       const dim = 0.16 * present;
 
       /* The logo, its line, and the letters that become the building. */
-      const k = t < 9000 ? 1 : L.big;
+      const k = L.big;
       op("logo", 1 - seg(t, 1300, 1600) + seg(t, 18700, 19000));
-      css("logo", { scale: String(k) });
       op("company", t < 9000 ? 1 - seg(t, 1100, 1400) : seg(t, 19200, 19700));
-      place("company", 0, (LOGO_H / 2) * k + 68);
+      place("company", 0, COMPANY_Y * k + 68);
       const open = EASE.io(seg(t, 1500, 2400));
       const close = EASE.io(seg(t, 18100, 18900));
       const p = open * (1 - close);
@@ -413,7 +413,6 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
    * copy of the logo runs from the film's logo to the header's, and the header
    * logo shows again when it arrives. Scrolling back up reverses it.
    */
-  const endedRef = useRef(false);
   const handoff = useCallback(() => {
     const e = els.current;
     const film = root.current;
@@ -421,11 +420,12 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
     const logo = e.logo as HTMLElement | undefined;
     const site = document.querySelector<HTMLElement>("[data-site-logo] img");
     if (!film || !ghost || !logo || !site) return;
-    const active = endedRef.current && !reduced && !render;
+    const t = time.current;
+    const active = (t >= 19000 || t < 1300) && !reduced && !render;
     const p = active ? clamp(window.scrollY / (film.clientHeight * 0.55)) : 0;
     const q = EASE.io(p);
     const moving = active && p > 0 && p < 1;
-    document.documentElement.toggleAttribute("data-film-logo-away", active && p < 1);
+    document.documentElement.toggleAttribute("data-film-logo-away", moving);
     logo.style.visibility = moving || (active && p >= 1) ? "hidden" : "";
     if (e.pen) e.pen.style.visibility = logo.style.visibility;
     if (e.company) e.company.style.filter = active ? `opacity(${1 - clamp(p * 2.5)})` : "";
@@ -508,12 +508,10 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
     let last = performance.now();
     let id = 0;
     const tick = (now: number) => {
-      time.current = Math.min(time.current + Math.min(now - last, 100), T);
+      // While the logo is being handed to the header (page scrolled), hold still.
+      const holding = window.scrollY > 0 && (time.current >= 19000 || time.current < 1300);
+      if (!holding) time.current = (time.current + Math.min(now - last, 100)) % T;
       last = now;
-      if (time.current >= T && !endedRef.current) {
-        endedRef.current = true;
-        setEnded(true);
-      }
       const m = mouse.current;
       m.x += (m.tx - m.x) * 0.06;
       m.y += (m.ty - m.y) * 0.06;
@@ -537,14 +535,6 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
   }, [render, frame]);
 
   const toggle = () => {
-    if (ended) {
-      time.current = 0;
-      endedRef.current = false;
-      setEnded(false);
-      setUserPaused(false);
-      handoff();
-      return;
-    }
     if (resting) {
       time.current = 0;
       setStarted(true);
@@ -554,7 +544,7 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
     setUserPaused((p) => !p);
   };
 
-  const paused = (!running && !render) || ended;
+  const paused = !running && !render;
   const at = (x: number, y: number) => ({ left: 0, top: 0, transform: move(mx(x), y) });
   const area = ([l, tp, r, b]: Box) => ({
     left: 0,
@@ -751,7 +741,11 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
           <div
             ref={reg("company")}
             className={`${styles.item} ${styles.company}`}
-            style={at(0, 168)}
+            style={{
+              left: 0,
+              top: 0,
+              transform: `translate(0, calc(var(--u) * (var(--big) * ${COMPANY_Y} + 68)))`,
+            }}
           >
             <p className={styles.companyLine}>{copy.company}</p>
             <p className={styles.units}>{copy.units}</p>
@@ -775,9 +769,9 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
             style={{
               left: 0,
               top: 0,
-              transform: move(SLOT.x, SLOT.y),
-              width: U(SLOT.w),
-              height: U(SLOT.h),
+              transform: `translate(${UB(SLOT.x)}, ${UB(SLOT.y)})`,
+              width: UB(SLOT.w),
+              height: UB(SLOT.h),
             }}
           />
         </div>
@@ -807,9 +801,9 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
           type="button"
           className={styles.toggle}
           onClick={toggle}
-          aria-label={ended ? copy.replay : paused ? copy.play : copy.pause}
+          aria-label={paused ? copy.play : copy.pause}
         >
-          <span className={styles.icon} data-icon={ended ? "replay" : paused ? "play" : "pause"} />
+          <span className={styles.icon} data-icon={paused ? "play" : "pause"} />
         </button>
       </div>
     </div>

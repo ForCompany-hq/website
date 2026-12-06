@@ -15,7 +15,6 @@ export async function Hero() {
   const copy: FilmCopy = {
     play: f("play"),
     pause: f("pause"),
-    replay: f("replay"),
     company: f("company"),
     units: f("units"),
     plan: f.raw("plan") as string[],

@@ -118,13 +118,14 @@ proxy.ts                 next-intl locale routing
   on one floor at a time and on a panel beside the building that tells its story: FOR Academy
   (students come in, build a project, leave through the job-market door), then FOR Tech (a
   meeting with a client, a system drawn on the board, services leaving the floor). Then the whole
-  building lights up and folds into a large FOR, as wide as the building. It plays once and stays
-  there (the button replays it). After the end, scrolling hands the large FOR over to the header:
-  a fixed copy shrinks and moves up onto the header logo, which shows again when it arrives
-  (`data-film-logo-away` on `<html>` hides it meanwhile); scrolling back up reverses it. Every frame is a
+  building lights up and folds back into the FOR logo, as wide as the building; the last frame
+  is the first, so it loops. While the logo is on screen (start and end of the loop), scrolling
+  hands it over to the header: a fixed copy shrinks and moves up onto the header logo, which shows
+  again when it arrives (`data-film-logo-away` on `<html>` hides it meanwhile), and the film holds
+  still until the page is back at the top. Every frame is a
   function of time (`frame(t)`), sized in world units (`--u`, from container units). Moving parts
   are placed with `transform`, never `left`/`top`, so the film causes no layout shift. Silent,
-  follows the mouse a little, pauses off screen, in a background tab and with its button;
+  loops, follows the mouse a little, pauses off screen, in a background tab and with its button;
   rests on the first frame under reduced motion. `?film=render` exposes `window.__filmSeek(ms)`
   for rendering it to MP4 frame by frame.
   Page arrival: a signal bar runs across

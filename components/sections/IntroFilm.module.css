@@ -24,6 +24,7 @@
 
 .stage {
   --u: min(calc(100cqw / 1600), calc(100cqh / 900));
+  --big: 1.45; /* the logo's size; matches LANDSCAPE.big in IntroFilm.tsx */
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -38,6 +39,7 @@
 @container (aspect-ratio < 1) {
   .stage {
     --u: min(calc(100cqw / 760), calc(100cqh / 1150));
+    --big: 1; /* PORTRAIT.big */
     background-position: 50% 38%;
   }
 
@@ -67,7 +69,7 @@
 /* ---------- The logo ---------- */
 .logo {
   display: block;
-  width: calc(var(--u) * 640);
+  width: calc(var(--u) * 640 * var(--big));
   max-width: none;
   height: auto;
 }
@@ -518,13 +520,6 @@
 
 .icon[data-icon="pause"] {
   border-inline: 3px solid currentColor;
-}
-
-.icon[data-icon="replay"] {
-  width: 12px;
-  border: 2px solid currentColor;
-  border-block-start-color: transparent;
-  border-radius: 50%;
 }
 
 .icon[data-icon="play"] {

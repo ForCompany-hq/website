@@ -20,7 +20,9 @@ export function Navbar({ label, home, menu, lang, action, dark = false }: Navbar
   return (
     <header className={styles.nav} data-surface={dark ? "dark" : undefined}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.logo}>{home}</div>
+        <div className={styles.logo} data-site-logo>
+          {home}
+        </div>
         <nav aria-label={label} className={styles.menu}>
           {menu}
         </nav>

@@ -520,7 +520,27 @@
   border-inline: 3px solid currentColor;
 }
 
+.icon[data-icon="replay"] {
+  width: 12px;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+}
+
 .icon[data-icon="play"] {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* The large FOR on its way to the header logo (fixed, above the header). */
+.handoff {
+  position: fixed;
+  inset-block-start: 0;
+  left: 0;
+  z-index: 20;
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
 }

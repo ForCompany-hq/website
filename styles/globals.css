@@ -315,3 +315,8 @@ a {
     justify-self: end;
   }
 }
+
+/* Home intro film: the header logo waits while the film's large FOR is on its way to it. */
+html[data-film-logo-away] [data-site-logo] img {
+  opacity: 0;
+}

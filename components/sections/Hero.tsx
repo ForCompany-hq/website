@@ -3,12 +3,10 @@ import { IntroFilm, type FilmCopy } from "./IntroFilm";
 import styles from "./IntroFilm.module.css";
 
 /**
- * Home opening: the intro film fills the first screen. One continuous shot of
- * about eighteen seconds: the logo's bar leaves its slot as a pen, draws a real
- * problem and the system that answers it, turns it into a lesson and a product,
- * and returns to the logo. Drawn in the browser (no video file), so it stays
- * sharp, light and in the page's language. Screen readers get the heading and
- * the film's script as text.
+ * Home opening: the intro film fills the first screen. The FOR logo opens into a
+ * building drawn as a plan; a light from above shows each floor's story (FOR
+ * Academy, then FOR Tech), then the floors fold back into the logo. Drawn in the
+ * browser (no video file). Screen readers get the heading and the script as text.
  */
 export async function Hero() {
   const f = await getTranslations("hero.film");
@@ -19,26 +17,21 @@ export async function Hero() {
     pause: f("pause"),
     company: f("company"),
     units: f("units"),
-    example: f("example"),
-    messages: f.raw("messages") as string[],
-    nodes: {
-      classify: f("nodes.classify"),
-      draft: f("nodes.draft"),
-      review: f("nodes.review"),
-      reply: f("nodes.reply"),
+    plan: f.raw("plan") as string[],
+    academy: {
+      tag: f("academy.tag"),
+      title: f("academy.title"),
+      body: f("academy.body"),
+      steps: f.raw("academy.steps") as string[],
+      exit: f("academy.exit"),
     },
-    category: f("category"),
-    reply: f("reply"),
-    reviewed: f("reviewed"),
-    lesson: f("lesson"),
-    steps: f.raw("steps") as string[],
-    product: f("product"),
-    lines: [
-      { line: f("lines.problem"), tag: f("tags.problem") },
-      { line: f("lines.system"), tag: f("tags.system") },
-      { line: f("lines.teach"), tag: f("tags.teach") },
-      { line: f("lines.product"), tag: f("tags.product") },
-    ],
+    tech: {
+      tag: f("tech.tag"),
+      title: f("tech.title"),
+      body: f("tech.body"),
+      services: f.raw("tech.services") as string[],
+      client: f("tech.client"),
+    },
   };
 
   return (
@@ -54,14 +47,11 @@ export async function Hero() {
       <div className="visually-hidden">
         <h2>{f("transcript")}</h2>
         <ol>
-          {copy.lines.map((l) => (
-            <li key={l.line}>
-              {l.line} ({l.tag})
-            </li>
-          ))}
           <li>
-            {copy.example}: {copy.messages[0]} → {copy.nodes.classify} → {copy.nodes.draft} →{" "}
-            {copy.nodes.review}. {copy.nodes.reply}: {copy.reply}
+            {copy.academy.tag}: {copy.academy.title} {copy.academy.body}
+          </li>
+          <li>
+            {copy.tech.tag}: {copy.tech.title} {copy.tech.services.join("، ")}. {copy.tech.body}
           </li>
           <li>
             FOR: {copy.company} {copy.units}

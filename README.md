@@ -112,15 +112,18 @@ proxy.ts                 next-intl locale routing
 - **Dark bands:** `data-surface="dark"` flips a section to graphite with the brand's dark values.
 - **Motion:** all of it is decoration on a complete static page, and all of it is off under
   `prefers-reduced-motion`. Hero drawings: spec lines draw in, the bar drops into its slot and
-  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `IntroFilm`, an 18-second intro film that
-  fills the first screen, drawn in the browser (no video file). One continuous shot: the logo's
-  bar leaves its slot as a pen, marks an example problem (unanswered messages), draws the system
-  that answers them while a message runs through it, pulls back to show it as a lesson, folds it
-  into a product and returns to the logo; the last frame is the first. Every frame is a function
-  of time (`frame(t)`), sized in world units (`--u`, from container units). Silent, loops, follows
-  the mouse a little, pauses off screen, in a background tab and with its button; rests on the
-  first frame under reduced motion. `?film=render` exposes `window.__filmSeek(ms)` for rendering
-  it to MP4 frame by frame.
+  blinks (1.1s, `steps(1)`; the only place the bar blinks). Home hero: `IntroFilm`, a 21-second intro film that
+  fills the first screen, drawn in the browser (no video file). The FOR letters open into a
+  building drawn as a plan ("Plan v1"), with the logo's bar as the pen. A light from above falls
+  on one floor at a time and on a panel beside the building that tells its story: FOR Academy
+  (students come in, build a project, leave through the job-market door), then FOR Tech (a
+  meeting with a client, a system drawn on the board, services leaving the floor). Then the whole
+  building lights up and folds back into the logo; the last frame is the first. Every frame is a
+  function of time (`frame(t)`), sized in world units (`--u`, from container units). Moving parts
+  are placed with `transform`, never `left`/`top`, so the film causes no layout shift. Silent,
+  loops, follows the mouse a little, pauses off screen, in a background tab and with its button;
+  rests on the first frame under reduced motion. `?film=render` exposes `window.__filmSeek(ms)`
+  for rendering it to MP4 frame by frame.
   Page arrival: a signal bar runs across
   the top (`template.tsx`). Scroll: `.reveal` and the Track line use CSS scroll-driven animations
   where supported. Home: the "FOR ___" sentence cycles its completions over the bar.

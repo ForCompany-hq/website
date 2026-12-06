@@ -123,7 +123,12 @@
         "ar": "يكتب برامج بايثون منظمة، ويستخدم Git من اليوم الأول، ويعالج النص العربي.",
         "en": "Writes organised Python programs, uses Git from day one, and handles Arabic text."
       },
-      "chapters": ["01", "02", "03", "04"]
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
     },
     {
       "n": 2,
@@ -135,7 +140,12 @@
         "ar": "يصمم الكود بالكلاسات، ويتحقق من البيانات، ويكتب الاختبارات، ويبني API.",
         "en": "Designs code with classes, validates data, writes tests, and builds an API."
       },
-      "chapters": ["05", "06", "07", "08"]
+      "chapters": [
+        "05",
+        "06",
+        "07",
+        "08"
+      ]
     },
     {
       "n": 3,
@@ -147,7 +157,10 @@
         "ar": "يحلل البيانات ويدرّب نموذج تعلم آلة ويقيّمه بأرقام صحيحة.",
         "en": "Analyses data, trains a machine learning model, and evaluates it with sound numbers."
       },
-      "chapters": ["09", "10"]
+      "chapters": [
+        "09",
+        "10"
+      ]
     },
     {
       "n": 4,
@@ -159,7 +172,14 @@
         "ar": "يبني تطبيقات LLM و RAG و Agents، ويقيسها، ويؤمّنها، وينشرها.",
         "en": "Builds LLM, RAG and agent applications, measures them, secures them, and deploys them."
       },
-      "chapters": ["11", "12", "13", "14", "15", "16"]
+      "chapters": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ]
     }
   ],
   "chapters": [
@@ -175,7 +195,65 @@
       "project": {
         "ar": "ملف المطوّر",
         "en": "Developer profile repo"
-      }
+      },
+      "episodes": [
+        {
+          "code": "01-T1",
+          "kind": "theory",
+          "title": "ماذا سنبني في هذا الكورس",
+          "minutes": 7,
+          "youtubeId": null
+        },
+        {
+          "code": "01-T2",
+          "kind": "theory",
+          "title": "كيف يعمل البرنامج",
+          "minutes": 5,
+          "youtubeId": null
+        },
+        {
+          "code": "01-T3",
+          "kind": "theory",
+          "title": "الطرفية للمبرمج",
+          "minutes": 6,
+          "youtubeId": null
+        },
+        {
+          "code": "01-T4",
+          "kind": "theory",
+          "title": "Git و GitHub: لماذا وكيف",
+          "minutes": 5,
+          "youtubeId": null
+        },
+        {
+          "code": "01-P1",
+          "kind": "practice",
+          "title": "تثبيت Python و uv و VS Code",
+          "minutes": 12,
+          "youtubeId": null
+        },
+        {
+          "code": "01-P2",
+          "kind": "practice",
+          "title": "أول برنامج وأول خطأ",
+          "minutes": 9,
+          "youtubeId": null
+        },
+        {
+          "code": "01-P3",
+          "kind": "practice",
+          "title": "أول مستودع على GitHub",
+          "minutes": 10,
+          "youtubeId": null
+        },
+        {
+          "code": "01-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: ملف المطوّر",
+          "minutes": 4,
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "02",
@@ -189,7 +267,57 @@
       "project": {
         "ar": "مُطبِّع النص العربي",
         "en": "Arabic text normalizer"
-      }
+      },
+      "episodes": [
+        {
+          "code": "02-T1",
+          "kind": "theory",
+          "title": "المتغيرات وأنواع البيانات",
+          "youtubeId": null
+        },
+        {
+          "code": "02-T2",
+          "kind": "theory",
+          "title": "النصوص و Unicode",
+          "youtubeId": null
+        },
+        {
+          "code": "02-T3",
+          "kind": "theory",
+          "title": "الشروط والمنطق",
+          "youtubeId": null
+        },
+        {
+          "code": "02-T4",
+          "kind": "theory",
+          "title": "الحلقات",
+          "youtubeId": null
+        },
+        {
+          "code": "02-P1",
+          "kind": "practice",
+          "title": "تمارين النصوص",
+          "youtubeId": null
+        },
+        {
+          "code": "02-P2",
+          "kind": "practice",
+          "title": "تنظيف النص العربي",
+          "youtubeId": null
+        },
+        {
+          "code": "02-P3",
+          "kind": "practice",
+          "title": "تمارين المنطق والحلقات",
+          "youtubeId": null
+        },
+        {
+          "code": "02-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: مُطبِّع النص العربي",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "03",
@@ -203,7 +331,57 @@
       "project": {
         "ar": "محرك بحث مصغّر",
         "en": "Mini search engine"
-      }
+      },
+      "episodes": [
+        {
+          "code": "03-T1",
+          "kind": "theory",
+          "title": "القوائم و tuples",
+          "youtubeId": null
+        },
+        {
+          "code": "03-T2",
+          "kind": "theory",
+          "title": "القواميس و sets",
+          "youtubeId": null
+        },
+        {
+          "code": "03-T3",
+          "kind": "theory",
+          "title": "comprehensions و iterators",
+          "youtubeId": null
+        },
+        {
+          "code": "03-T4",
+          "kind": "theory",
+          "title": "التكلفة والسرعة (Big-O بالبديهة)",
+          "youtubeId": null
+        },
+        {
+          "code": "03-P1",
+          "kind": "practice",
+          "title": "الترتيب والبحث",
+          "youtubeId": null
+        },
+        {
+          "code": "03-P2",
+          "kind": "practice",
+          "title": "العدّ والتجميع",
+          "youtubeId": null
+        },
+        {
+          "code": "03-P3",
+          "kind": "practice",
+          "title": "مختبر الأداء",
+          "youtubeId": null
+        },
+        {
+          "code": "03-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: محرك بحث مصغّر",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "04",
@@ -217,7 +395,63 @@
       "project": {
         "ar": "حزمة أدوات النص العربي",
         "en": "Arabic text toolkit package"
-      }
+      },
+      "episodes": [
+        {
+          "code": "04-T1",
+          "kind": "theory",
+          "title": "الدوال",
+          "youtubeId": null
+        },
+        {
+          "code": "04-T2",
+          "kind": "theory",
+          "title": "type hints",
+          "youtubeId": null
+        },
+        {
+          "code": "04-T3",
+          "kind": "theory",
+          "title": "closures و decorators",
+          "youtubeId": null
+        },
+        {
+          "code": "04-T4",
+          "kind": "theory",
+          "title": "modules و packages",
+          "youtubeId": null
+        },
+        {
+          "code": "04-T5",
+          "kind": "theory",
+          "title": "الأخطاء والـ logging",
+          "youtubeId": null
+        },
+        {
+          "code": "04-P1",
+          "kind": "practice",
+          "title": "إعادة هيكلة مشروع",
+          "youtubeId": null
+        },
+        {
+          "code": "04-P2",
+          "kind": "practice",
+          "title": "بناء CLI حقيقي",
+          "youtubeId": null
+        },
+        {
+          "code": "04-P3",
+          "kind": "practice",
+          "title": "مختبر تتبّع الأخطاء",
+          "youtubeId": null
+        },
+        {
+          "code": "04-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: حزمة أدوات النص العربي",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "05",
@@ -231,7 +465,51 @@
       "project": {
         "ar": "نظام الحجوزات",
         "en": "Booking system"
-      }
+      },
+      "episodes": [
+        {
+          "code": "05-T1",
+          "kind": "theory",
+          "title": "الكلاسات والكائنات",
+          "youtubeId": null
+        },
+        {
+          "code": "05-T2",
+          "kind": "theory",
+          "title": "dataclasses",
+          "youtubeId": null
+        },
+        {
+          "code": "05-T3",
+          "kind": "theory",
+          "title": "الوراثة مقابل التركيب",
+          "youtubeId": null
+        },
+        {
+          "code": "05-T4",
+          "kind": "theory",
+          "title": "الـ dunder methods",
+          "youtubeId": null
+        },
+        {
+          "code": "05-P1",
+          "kind": "practice",
+          "title": "نمذجة نظام حقيقي",
+          "youtubeId": null
+        },
+        {
+          "code": "05-P2",
+          "kind": "practice",
+          "title": "قراءة كود مكتبة حقيقية",
+          "youtubeId": null
+        },
+        {
+          "code": "05-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: نظام الحجوزات",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "06",
@@ -245,7 +523,57 @@
       "project": {
         "ar": "معالج الفواتير",
         "en": "Invoice processor"
-      }
+      },
+      "episodes": [
+        {
+          "code": "06-T1",
+          "kind": "theory",
+          "title": "الملفات و pathlib",
+          "youtubeId": null
+        },
+        {
+          "code": "06-T2",
+          "kind": "theory",
+          "title": "CSV و JSON و PDF",
+          "youtubeId": null
+        },
+        {
+          "code": "06-T3",
+          "kind": "theory",
+          "title": "التحقق من البيانات بـ pydantic",
+          "youtubeId": null
+        },
+        {
+          "code": "06-T4",
+          "kind": "theory",
+          "title": "الإعدادات والأسرار",
+          "youtubeId": null
+        },
+        {
+          "code": "06-P1",
+          "kind": "practice",
+          "title": "ملف CSV فوضوي",
+          "youtubeId": null
+        },
+        {
+          "code": "06-P2",
+          "kind": "practice",
+          "title": "استخراج النص من PDF عربي",
+          "youtubeId": null
+        },
+        {
+          "code": "06-P3",
+          "kind": "practice",
+          "title": "حماية البرنامج بـ pydantic",
+          "youtubeId": null
+        },
+        {
+          "code": "06-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: معالج الفواتير",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "07",
@@ -259,7 +587,57 @@
       "project": {
         "ar": "معالج الفواتير بجودة إنتاج",
         "en": "Production-grade invoice processor"
-      }
+      },
+      "episodes": [
+        {
+          "code": "07-T1",
+          "kind": "theory",
+          "title": "لماذا نختبر",
+          "youtubeId": null
+        },
+        {
+          "code": "07-T2",
+          "kind": "theory",
+          "title": "pytest",
+          "youtubeId": null
+        },
+        {
+          "code": "07-T3",
+          "kind": "theory",
+          "title": "عزل الخدمات الخارجية (mocking)",
+          "youtubeId": null
+        },
+        {
+          "code": "07-T4",
+          "kind": "theory",
+          "title": "ruff و pyright",
+          "youtubeId": null
+        },
+        {
+          "code": "07-P1",
+          "kind": "practice",
+          "title": "اختبار مشروع موجود",
+          "youtubeId": null
+        },
+        {
+          "code": "07-P2",
+          "kind": "practice",
+          "title": "TDD عملياً",
+          "youtubeId": null
+        },
+        {
+          "code": "07-P3",
+          "kind": "practice",
+          "title": "CI بـ GitHub Actions",
+          "youtubeId": null
+        },
+        {
+          "code": "07-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: معالج الفواتير بجودة إنتاج",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "08",
@@ -273,7 +651,57 @@
       "project": {
         "ar": "خدمة تجميع البيانات",
         "en": "Data aggregator API"
-      }
+      },
+      "episodes": [
+        {
+          "code": "08-T1",
+          "kind": "theory",
+          "title": "HTTP كما يحتاجه المهندس",
+          "youtubeId": null
+        },
+        {
+          "code": "08-T2",
+          "kind": "theory",
+          "title": "المصادقة والحدود",
+          "youtubeId": null
+        },
+        {
+          "code": "08-T3",
+          "kind": "theory",
+          "title": "async و await",
+          "youtubeId": null
+        },
+        {
+          "code": "08-T4",
+          "kind": "theory",
+          "title": "بناء API بـ FastAPI",
+          "youtubeId": null
+        },
+        {
+          "code": "08-P1",
+          "kind": "practice",
+          "title": "عميل API موثوق",
+          "youtubeId": null
+        },
+        {
+          "code": "08-P2",
+          "kind": "practice",
+          "title": "جلب متوازٍ",
+          "youtubeId": null
+        },
+        {
+          "code": "08-P3",
+          "kind": "practice",
+          "title": "أول خدمة FastAPI",
+          "youtubeId": null
+        },
+        {
+          "code": "08-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: خدمة تجميع البيانات",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "09",
@@ -287,7 +715,51 @@
       "project": {
         "ar": "تقرير تحليلي",
         "en": "Analysis report"
-      }
+      },
+      "episodes": [
+        {
+          "code": "09-T1",
+          "kind": "theory",
+          "title": "numpy",
+          "youtubeId": null
+        },
+        {
+          "code": "09-T2",
+          "kind": "theory",
+          "title": "pandas: الأساسيات",
+          "youtubeId": null
+        },
+        {
+          "code": "09-T3",
+          "kind": "theory",
+          "title": "pandas: التجميع والدمج",
+          "youtubeId": null
+        },
+        {
+          "code": "09-T4",
+          "kind": "theory",
+          "title": "الرسوم البيانية",
+          "youtubeId": null
+        },
+        {
+          "code": "09-P1",
+          "kind": "practice",
+          "title": "تنظيف بيانات حقيقية",
+          "youtubeId": null
+        },
+        {
+          "code": "09-P2",
+          "kind": "practice",
+          "title": "الإجابة عن أسئلة عمل",
+          "youtubeId": null
+        },
+        {
+          "code": "09-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: تقرير تحليلي",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "10",
@@ -301,7 +773,63 @@
       "project": {
         "ar": "مصنّف المراجعات العربية",
         "en": "Arabic review classifier"
-      }
+      },
+      "episodes": [
+        {
+          "code": "10-T1",
+          "kind": "theory",
+          "title": "ما هو تعلم الآلة",
+          "youtubeId": null
+        },
+        {
+          "code": "10-T2",
+          "kind": "theory",
+          "title": "التدريب والاختبار والـ overfitting",
+          "youtubeId": null
+        },
+        {
+          "code": "10-T3",
+          "kind": "theory",
+          "title": "مقاييس التقييم",
+          "youtubeId": null
+        },
+        {
+          "code": "10-T4",
+          "kind": "theory",
+          "title": "النص كأرقام",
+          "youtubeId": null
+        },
+        {
+          "code": "10-T5",
+          "kind": "theory",
+          "title": "الشبكات العصبية بالبديهة",
+          "youtubeId": null
+        },
+        {
+          "code": "10-P1",
+          "kind": "practice",
+          "title": "أول نموذج بـ scikit-learn",
+          "youtubeId": null
+        },
+        {
+          "code": "10-P2",
+          "kind": "practice",
+          "title": "pipelines وضبط المعاملات",
+          "youtubeId": null
+        },
+        {
+          "code": "10-P3",
+          "kind": "practice",
+          "title": "تحليل الأخطاء",
+          "youtubeId": null
+        },
+        {
+          "code": "10-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: مصنّف المراجعات العربية",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "11",
@@ -315,7 +843,51 @@
       "project": {
         "ar": "مقارن النماذج",
         "en": "Model comparison report"
-      }
+      },
+      "episodes": [
+        {
+          "code": "11-T1",
+          "kind": "theory",
+          "title": "من تعلم الآلة إلى النماذج اللغوية",
+          "youtubeId": null
+        },
+        {
+          "code": "11-T2",
+          "kind": "theory",
+          "title": "الـ tokens والسياق",
+          "youtubeId": null
+        },
+        {
+          "code": "11-T3",
+          "kind": "theory",
+          "title": "كيف يختار النموذج الكلمة التالية",
+          "youtubeId": null
+        },
+        {
+          "code": "11-T4",
+          "kind": "theory",
+          "title": "اختيار النموذج",
+          "youtubeId": null
+        },
+        {
+          "code": "11-P1",
+          "kind": "practice",
+          "title": "مختبر الـ tokenizer",
+          "youtubeId": null
+        },
+        {
+          "code": "11-P2",
+          "kind": "practice",
+          "title": "تشغيل نموذج مفتوح محلياً",
+          "youtubeId": null
+        },
+        {
+          "code": "11-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: مقارن النماذج",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "12",
@@ -329,7 +901,57 @@
       "project": {
         "ar": "المساعد الذكي للفواتير",
         "en": "Smart invoice assistant"
-      }
+      },
+      "episodes": [
+        {
+          "code": "12-T1",
+          "kind": "theory",
+          "title": "هندسة الـ prompt",
+          "youtubeId": null
+        },
+        {
+          "code": "12-T2",
+          "kind": "theory",
+          "title": "المخرجات المنظمة",
+          "youtubeId": null
+        },
+        {
+          "code": "12-T3",
+          "kind": "theory",
+          "title": "المحادثة والذاكرة",
+          "youtubeId": null
+        },
+        {
+          "code": "12-T4",
+          "kind": "theory",
+          "title": "التكلفة والسرعة",
+          "youtubeId": null
+        },
+        {
+          "code": "12-P1",
+          "kind": "practice",
+          "title": "أول استدعاء من بايثون",
+          "youtubeId": null
+        },
+        {
+          "code": "12-P2",
+          "kind": "practice",
+          "title": "استخراج البيانات بـ pydantic",
+          "youtubeId": null
+        },
+        {
+          "code": "12-P3",
+          "kind": "practice",
+          "title": "محادثة بالـ streaming",
+          "youtubeId": null
+        },
+        {
+          "code": "12-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: المساعد الذكي للفواتير",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "13",
@@ -343,7 +965,63 @@
       "project": {
         "ar": "اسأل مستنداتك",
         "en": "Ask your documents"
-      }
+      },
+      "episodes": [
+        {
+          "code": "13-T1",
+          "kind": "theory",
+          "title": "الـ embeddings",
+          "youtubeId": null
+        },
+        {
+          "code": "13-T2",
+          "kind": "theory",
+          "title": "البحث المتجهي",
+          "youtubeId": null
+        },
+        {
+          "code": "13-T3",
+          "kind": "theory",
+          "title": "معمارية RAG",
+          "youtubeId": null
+        },
+        {
+          "code": "13-T4",
+          "kind": "theory",
+          "title": "تحديات RAG بالعربية",
+          "youtubeId": null
+        },
+        {
+          "code": "13-P1",
+          "kind": "practice",
+          "title": "بحث بالمعنى",
+          "youtubeId": null
+        },
+        {
+          "code": "13-P2",
+          "kind": "practice",
+          "title": "مختبر التقطيع",
+          "youtubeId": null
+        },
+        {
+          "code": "13-P3",
+          "kind": "practice",
+          "title": "RAG من البداية للنهاية",
+          "youtubeId": null
+        },
+        {
+          "code": "13-P4",
+          "kind": "practice",
+          "title": "البحث الهجين",
+          "youtubeId": null
+        },
+        {
+          "code": "13-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: اسأل مستنداتك",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "14",
@@ -357,7 +1035,57 @@
       "project": {
         "ar": "Agent المواعيد",
         "en": "Booking agent"
-      }
+      },
+      "episodes": [
+        {
+          "code": "14-T1",
+          "kind": "theory",
+          "title": "استدعاء الأدوات (tool calling)",
+          "youtubeId": null
+        },
+        {
+          "code": "14-T2",
+          "kind": "theory",
+          "title": "حلقة الـ Agent",
+          "youtubeId": null
+        },
+        {
+          "code": "14-T3",
+          "kind": "theory",
+          "title": "MCP: ربط النماذج بالأنظمة",
+          "youtubeId": null
+        },
+        {
+          "code": "14-T4",
+          "kind": "theory",
+          "title": "متى تفشل الـ Agents",
+          "youtubeId": null
+        },
+        {
+          "code": "14-P1",
+          "kind": "practice",
+          "title": "أول أداة",
+          "youtubeId": null
+        },
+        {
+          "code": "14-P2",
+          "kind": "practice",
+          "title": "Agent من الصفر",
+          "youtubeId": null
+        },
+        {
+          "code": "14-P3",
+          "kind": "practice",
+          "title": "بناء MCP server",
+          "youtubeId": null
+        },
+        {
+          "code": "14-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: Agent المواعيد",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "15",
@@ -371,7 +1099,51 @@
       "project": {
         "ar": "لوحة جودة RAG",
         "en": "RAG quality harness"
-      }
+      },
+      "episodes": [
+        {
+          "code": "15-T1",
+          "kind": "theory",
+          "title": "لماذا الـ Evals",
+          "youtubeId": null
+        },
+        {
+          "code": "15-T2",
+          "kind": "theory",
+          "title": "بناء مجموعة تقييم",
+          "youtubeId": null
+        },
+        {
+          "code": "15-T3",
+          "kind": "theory",
+          "title": "الأمان",
+          "youtubeId": null
+        },
+        {
+          "code": "15-T4",
+          "kind": "theory",
+          "title": "المراقبة بعد النشر",
+          "youtubeId": null
+        },
+        {
+          "code": "15-P1",
+          "kind": "practice",
+          "title": "تقييم نظام RAG",
+          "youtubeId": null
+        },
+        {
+          "code": "15-P2",
+          "kind": "practice",
+          "title": "اختراق الـ Agent",
+          "youtubeId": null
+        },
+        {
+          "code": "15-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: لوحة جودة RAG",
+          "youtubeId": null
+        }
+      ]
     },
     {
       "n": "16",
@@ -385,7 +1157,63 @@
       "project": {
         "ar": "المشروع النهائي: تطبيق AI منشور",
         "en": "Capstone: a deployed AI app"
-      }
+      },
+      "episodes": [
+        {
+          "code": "16-T1",
+          "kind": "theory",
+          "title": "من المشكلة إلى المواصفات",
+          "youtubeId": null
+        },
+        {
+          "code": "16-T2",
+          "kind": "theory",
+          "title": "Docker",
+          "youtubeId": null
+        },
+        {
+          "code": "16-T3",
+          "kind": "theory",
+          "title": "النشر",
+          "youtubeId": null
+        },
+        {
+          "code": "16-T4",
+          "kind": "theory",
+          "title": "واجهة سريعة لتطبيق AI",
+          "youtubeId": null
+        },
+        {
+          "code": "16-P1",
+          "kind": "practice",
+          "title": "Docker عملياً",
+          "youtubeId": null
+        },
+        {
+          "code": "16-P2",
+          "kind": "practice",
+          "title": "النشر خطوة بخطوة",
+          "youtubeId": null
+        },
+        {
+          "code": "16-P3",
+          "kind": "practice",
+          "title": "بناء المشروع النهائي",
+          "youtubeId": null
+        },
+        {
+          "code": "16-P4",
+          "kind": "practice",
+          "title": "العرض والـ portfolio",
+          "youtubeId": null
+        },
+        {
+          "code": "16-PR",
+          "kind": "project",
+          "title": "مشروع الشابتر: المشروع النهائي: تطبيق AI منشور",
+          "youtubeId": null
+        }
+      ]
     }
   ]
 }

@@ -21,7 +21,7 @@
   --p: 0.5;
   --rx: 0deg;
   --ry: 0deg;
-  margin-block-start: var(--space-10);
+  margin-block-start: var(--space-12);
   perspective: 1600px;
 }
 

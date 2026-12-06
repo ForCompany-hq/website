@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { CourseVideo } from "@/components/sections/CourseVideo";
+import { EpisodeList } from "@/components/sections/EpisodeList";
 import { PageHero } from "@/components/sections/PageHero";
 import { waitlistCopy } from "@/components/sections/Waitlist";
 import { WaitlistForm } from "@/components/sections/WaitlistForm";
 import { buttonClassName } from "@/components/ui/Button";
-import { course, introVideo, tr } from "@/lib/course";
+import { course, episodeCount, introVideo, isFree, tr } from "@/lib/course";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 import styles from "./page.module.css";
@@ -17,7 +18,25 @@ export async function generateMetadata({ params }: { params: PageParams }) {
 export default async function CoursePage({ params }: { params: PageParams }) {
   const locale = await setupPage(params);
   const t = await getTranslations("coursePage");
-  const facts = t.raw("facts") as string[];
+  const facts = [
+    t("facts.chapters", { n: course.chapters.length }),
+    t("facts.episodes", { n: episodeCount }),
+    t("facts.projects", { n: course.chapters.length }),
+    t("facts.language"),
+  ];
+  const how = ["watch", "unlock", "build"] as const;
+  const episodeCopy = {
+    free: t("episodes.free"),
+    locked: t("episodes.locked"),
+    soon: t("episodes.soon"),
+    play: t("episodes.play"),
+    minutes: t.raw("episodes.minutes") as string,
+    kinds: {
+      theory: t("episodes.kinds.theory"),
+      practice: t("episodes.kinds.practice"),
+      project: t("episodes.kinds.project"),
+    },
+  };
   const chapter = (n: string) => course.chapters.find((c) => c.n === n);
 
   return (
@@ -62,6 +81,26 @@ export default async function CoursePage({ params }: { params: PageParams }) {
             ))}
           </ul>
           <p className={styles.price}>{t("price")}</p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="how-title">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="how-title" className="section-title">
+              {t("how.title")}
+            </h2>
+            <p className="section-intro">{t("how.intro")}</p>
+          </div>
+          <ol className={styles.how}>
+            {how.map((k, i) => (
+              <li key={k}>
+                <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={styles.howTitle}>{t(`how.${k}.title`)}</h3>
+                <p>{t(`how.${k}.body`)}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -110,14 +149,28 @@ export default async function CoursePage({ params }: { params: PageParams }) {
                   {p.chapters.map((n) => {
                     const c = chapter(n);
                     if (!c) return null;
+                    const free = isFree(n);
                     return (
                       <li key={n} className={styles.chapter}>
-                        <span className={styles.num}>{n}</span>
-                        <span className={styles.chapterTitle}>{tr(c.title, locale)}</span>
-                        <span className={styles.project}>
-                          <span className={styles.projectLabel}>{t("path.project")}</span>
-                          {tr(c.project, locale)}
-                        </span>
+                        <details className={styles.details} open={free}>
+                          <summary className={styles.summary}>
+                            <span className={styles.num}>{n}</span>
+                            <span className={styles.chapterTitle}>{tr(c.title, locale)}</span>
+                            <span className={styles.chapterMeta}>
+                              {free ? (
+                                <span className={styles.freeTag}>{t("episodes.freeChapter")}</span>
+                              ) : null}
+                              <span>{t("episodes.count", { n: c.episodes.length })}</span>
+                            </span>
+                            <span className={styles.project}>
+                              <span className={styles.projectLabel}>{t("path.project")}</span>
+                              {tr(c.project, locale)}
+                            </span>
+                          </summary>
+                          <div className={styles.episodes}>
+                            <EpisodeList episodes={c.episodes} free={free} copy={episodeCopy} />
+                          </div>
+                        </details>
                       </li>
                     );
                   })}

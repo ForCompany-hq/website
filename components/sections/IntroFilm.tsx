@@ -334,14 +334,12 @@ export function IntroFilm({ copy, dir }: { copy: FilmCopy; dir: "ltr" | "rtl" })
             x = lerp(seat, OUTSIDE_X + i * 30, q);
             walking = q < 1;
           }
-          y += 24 * seg(t, 5300, 5500) * (1 - seg(t, 7150, 7300));
           o =
             seg(t, inAt, inAt + 200) *
             (1 - seg(t, outAt + 1400, outAt + 1700)) *
             Math.max(0.2, academyLit);
         } else {
           x = seat;
-          y += 24;
           o = allLit;
         }
         if (walking) y -= Math.abs(Math.sin(t / 110 + i)) * 4;

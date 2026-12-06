@@ -64,6 +64,8 @@ export default async function CoursePage({ params }: { params: PageParams }) {
         }
         aside={
           <CourseVideo
+            src={introVideo.src}
+            poster={introVideo.poster}
             youtubeId={introVideo.youtubeId}
             title={t("video.title")}
             play={t("video.play")}

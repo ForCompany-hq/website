@@ -1,20 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./CourseVideo.module.css";
 
 /**
- * The course introduction video. Nothing is loaded from YouTube until the
+ * The course introduction video: a file served by the website, or a YouTube
+ * video. Nothing is loaded from YouTube until the
  * visitor presses play (the privacy page says so); then the player loads from
  * youtube-nocookie.com. Without a video ID it shows a "coming soon" frame.
  */
 export function CourseVideo({
+  src,
+  poster,
   youtubeId,
   title,
   play,
   soon,
   note,
 }: {
+  src?: string | null;
+  poster?: string | null;
   youtubeId: string | null;
   title: string;
   play: string;
@@ -22,6 +27,34 @@ export function CourseVideo({
   note: string;
 }) {
   const [on, setOn] = useState(false);
+  const clip = useRef<HTMLVideoElement>(null);
+
+  // The roadmap has no sound: play it muted on a loop, unless the visitor asks for less motion.
+  useEffect(() => {
+    const v = clip.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.play().catch(() => {});
+  }, []);
+
+  // A file served by the website, in the browser's own player.
+  if (src && !youtubeId) {
+    return (
+      <div className={styles.frame} data-ready="">
+        <video
+          className={styles.player}
+          src={src}
+          poster={poster ?? undefined}
+          ref={clip}
+          muted
+          loop
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={title}
+        />
+      </div>
+    );
+  }
 
   if (youtubeId && on) {
     return (

@@ -33,7 +33,13 @@ export function tr(text: Text, locale: Locale): string {
 }
 
 /**
- * The course introduction video on the FOR YouTube channel.
- * TODO(ceo): set the video ID (the part after "watch?v=") once it is published.
+ * The course introduction video: the animated course roadmap, copied from
+ * academy-course (courses/01-python-for-ai/track/roadmap.mp4) into
+ * public/videos with fast start, and served by the website itself. It has
+ * no sound, so it plays muted on a loop. A YouTube ID, when set, replaces it.
  */
-export const introVideo: { youtubeId: string | null } = { youtubeId: null };
+export const introVideo: { src: string | null; poster: string | null; youtubeId: string | null } = {
+  src: "/videos/course-01-roadmap.mp4",
+  poster: "/videos/course-01-roadmap.jpg",
+  youtubeId: null,
+};

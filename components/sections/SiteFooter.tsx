@@ -50,7 +50,7 @@ export async function SiteFooter() {
 
         <div className={styles.col}>
           <h2 className={styles.heading}>{t("social")}</h2>
-          {/* TODO(ceo): Instagram and LinkedIn links in lib/site.ts. */}
+          {/* TODO(ceo): Instagram link in lib/site.ts. */}
           <ul className={styles.list}>
             {SOCIAL.map((network) => (
               <li key={network}>

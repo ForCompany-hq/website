@@ -14,9 +14,9 @@ export const site = {
   email: "for.co.company@gmail.com" as string | null,
 
   social: {
-    // TODO(ceo): Instagram and LinkedIn links. Until then they point to "#".
+    // TODO(ceo): Instagram link. Until it exists it points to "#".
     youtube: "https://www.youtube.com/channel/UCna5ELGtPi9N7ktboEvdMpw" as string | null,
     instagram: null as string | null,
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/company/for-company-co/" as string | null,
   },
 } as const;

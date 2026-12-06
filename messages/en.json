@@ -137,7 +137,7 @@
     "hero": {
       "title": "Learn AI by building real systems.",
       "lead": "Not just theory. Every lesson ends with something that works.",
-      "primary": "Join the waitlist",
+      "primary": "Reserve your seat",
       "youtube": "Watch on YouTube",
       "drawing": "The FOR logo as a technical drawing, with the Academy's gold bar in its slot."
     },
@@ -219,6 +219,39 @@
           "q": "Do I need to be a programmer?",
           "a": "The Academy is for university students, graduates and anyone developing their skills. The first course's level comes with its announcement."
         }
+      }
+    },
+    "map": {
+      "label": "THE TRACK · PROPOSED",
+      "title": "The AI Engineer track",
+      "intro": "Several courses, one level each. We start with the first; each level opens the next.",
+      "first": {
+        "code": "COURSE 01",
+        "name": "Python and AI Engineering",
+        "status": "In preparation"
+      },
+      "locked": {
+        "code": "COURSE {n}",
+        "status": "Announced later",
+        "aria": "Locked, announced later"
+      },
+      "goal": {
+        "label": "WHERE IT LEADS",
+        "name": "AI Engineer"
+      },
+      "note": "The track is still being planned; the number and names of courses may change."
+    },
+    "course": {
+      "code": "COURSE 01",
+      "status": "In preparation",
+      "title": "Python and AI Engineering",
+      "subtitle": "From your first line of code to an AI app deployed on the internet.",
+      "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
+      "price": "A paid course; the first episodes are free.",
+      "more": "The full course outline: coming soon on its own page.",
+      "seat": {
+        "title": "Reserve your seat",
+        "body": "No payment. Leave your email and we will tell you when the course opens."
       }
     }
   },

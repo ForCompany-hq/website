@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { AcademySpec } from "@/components/sections/AcademySpec";
 import { Audience } from "@/components/sections/Audience";
+import { CourseCard } from "@/components/sections/CourseCard";
 import { Faq } from "@/components/sections/Faq";
 import { PageHero } from "@/components/sections/PageHero";
 import { SpecDrawing } from "@/components/sections/SpecDrawing";
 import { Track } from "@/components/sections/Track";
-import { Waitlist } from "@/components/sections/Waitlist";
+import { TrackMap } from "@/components/sections/TrackMap";
 import { buttonClassName } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { pageMetadata } from "@/lib/metadata";
@@ -43,6 +44,8 @@ export default async function AcademyPage({ params }: { params: PageParams }) {
         }
         aside={<SpecDrawing label={t("hero.drawing")} />}
       />
+      <TrackMap />
+      <CourseCard />
       <section id="lesson" className="section" aria-labelledby="lesson-title">
         <div className="container">
           <div className="section-head">
@@ -62,7 +65,6 @@ export default async function AcademyPage({ params }: { params: PageParams }) {
       </section>
       <AcademySpec />
       <Audience />
-      <Waitlist />
       <Faq />
     </>
   );

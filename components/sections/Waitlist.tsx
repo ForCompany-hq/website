@@ -29,23 +29,26 @@ export async function Waitlist() {
             <Link href={PAGES.privacy}>{t("privacyLink")}</Link>
           </p>
         </div>
-        <WaitlistForm
-          locale={locale}
-          copy={{
-            label: t("label"),
-            placeholder: t("placeholder"),
-            submit: t("submit"),
-            submitting: t("submitting"),
-            success: t("success"),
-            successPrefix: t("successPrefix"),
-            invalid: t("invalid"),
-            error: t("error"),
-            errorPrefix: t("errorPrefix"),
-            privacy: t("privacy"),
-            honeypot: t("honeypot"),
-          }}
-        />
+        <WaitlistForm locale={locale} copy={await waitlistCopy()} />
       </div>
     </section>
   );
+}
+
+/** The form's text, shared by every place the waitlist form appears. */
+export async function waitlistCopy() {
+  const t = await getTranslations("waitlist");
+  return {
+    label: t("label"),
+    placeholder: t("placeholder"),
+    submit: t("submit"),
+    submitting: t("submitting"),
+    success: t("success"),
+    successPrefix: t("successPrefix"),
+    invalid: t("invalid"),
+    error: t("error"),
+    errorPrefix: t("errorPrefix"),
+    privacy: t("privacy"),
+    honeypot: t("honeypot"),
+  };
 }

@@ -1,0 +1,90 @@
+.hero {
+  padding-block: var(--space-12) var(--space-16);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+}
+
+.badge img {
+  height: 28px;
+  width: auto;
+}
+
+.title {
+  max-width: 18ch;
+  font: 700 clamp(30px, 5vw, 54px) / 1.05 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.title:lang(ar) {
+  font-size: clamp(26px, 4.2vw, 42px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.lead {
+  max-width: 46ch;
+  color: var(--ink-muted);
+  font-size: 17px;
+}
+
+.lead:lang(ar) {
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.aside {
+  min-width: 0;
+}
+
+/* Text enters from below on arrival; the drawing animates itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .text > * {
+    animation: rise 0.6s cubic-bezier(0.3, 0, 0.1, 1) both;
+  }
+
+  .text > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .text > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .text > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-16) var(--space-24);
+  }
+
+  .grid[data-aside] {
+    grid-template-columns: 6fr 5fr;
+    gap: var(--space-16);
+  }
+}

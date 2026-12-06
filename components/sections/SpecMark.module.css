@@ -1,0 +1,161 @@
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Strokes scale with the drawing (no non-scaling-stroke: it breaks pathLength dashes). */
+.lines line {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.2;
+}
+
+@media (min-width: 768px) {
+  .lines line {
+    stroke-width: 0.7;
+  }
+}
+
+.guides line,
+.guides rect {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Annotation type: user units, so it scales with the drawing. Larger on phones. */
+.text {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 768px) {
+  .text {
+    font-size: 9px;
+  }
+}
+
+/* Arabic labels: Plex Arabic, no tracking (it breaks the letter joins). */
+.text:lang(ar) {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .text:lang(ar) {
+    font-size: 11px;
+  }
+}
+
+.text:lang(ar) .start {
+  text-anchor: start;
+}
+
+/* .text is also set on the bar label inside .barDim. */
+.barDim text {
+  stroke: none;
+}
+
+.barDim {
+  transition: opacity 0.4s;
+}
+
+.svg[data-quiet] .barDim {
+  opacity: 0;
+}
+
+.glyphs {
+  fill: var(--ink);
+}
+
+/* The bar takes the section's accent: signal for FOR, gold for the Academy. */
+.bar {
+  fill: var(--accent);
+}
+
+/* An empty slot is drawn stronger, so the missing bar reads as intended. */
+.svg[data-state="empty"] .guides rect {
+  stroke: var(--ink-muted);
+}
+
+/*
+ * Sequence (about 1.3s), the approved motion logo "Spec + the blank opens": spec
+ * lines draw, labels and slot appear, the glyphs fill in, the bar drops into its
+ * slot, then blinks: 1.1s, steps(1), the only loop on the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .lines line {
+    stroke-dasharray: 1;
+    animation: draw 0.5s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+
+  .lines line:nth-child(n + 2) {
+    animation-delay: 0.15s;
+  }
+
+  .lines line:nth-child(n + 5) {
+    animation-delay: 0.3s;
+  }
+
+  .guides,
+  .text,
+  .barDim text {
+    animation: appear 0.3s 0.35s both;
+  }
+
+  /* .text is also set on the bar label inside .barDim. */
+  .barDim text {
+    stroke: none;
+  }
+
+  .barDim {
+    transition: opacity 0.4s;
+  }
+
+  .svg[data-quiet] .barDim {
+    opacity: 0;
+  }
+
+  .glyphs {
+    animation: appear 0.4s 0.5s both;
+  }
+
+  .bar {
+    animation:
+      drop 0.4s 0.9s cubic-bezier(0.3, 0, 0.1, 1) both,
+      blink 1.1s 3s steps(1) infinite;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

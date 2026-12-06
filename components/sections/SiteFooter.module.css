@@ -1,0 +1,84 @@
+.footer {
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.mark {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-4);
+  padding-block-end: var(--space-12);
+  border-block-end: 1px solid var(--line);
+}
+
+.home {
+  justify-self: start;
+  border-radius: var(--radius-sm);
+}
+
+/* The wordmark large, always reading left to right. */
+.logo {
+  width: min(60vw, 280px);
+  height: auto;
+}
+
+.tagline {
+  color: var(--ink-muted);
+  font: 600 clamp(17px, 1.6vw, 20px) / 1.4 var(--font-display);
+}
+
+.heading {
+  margin-block-end: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+}
+
+.list a,
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+.list a:hover,
+.email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 2fr repeat(4, 1fr);
+    gap: var(--space-12) var(--space-8);
+  }
+
+  .mark {
+    grid-column: 1;
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+}

@@ -1,0 +1,109 @@
+.title {
+  margin-block-end: var(--space-8);
+}
+
+/*
+ * Title block: one outer rule, cells divided by hairlines drawn as the grid gap
+ * over the line colour, so no cell needs its own borders.
+ */
+.spec {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--line-strong);
+}
+
+.cell {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-6);
+  background: var(--surface);
+}
+
+.key {
+  color: var(--ink-muted);
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.key:lang(ar) {
+  font: 600 14px/1.4 var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.value {
+  margin: 0;
+  font: 600 16px/1.5 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.value:lang(ar) {
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.cell[data-field="for"] .value {
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.cell[data-field="for"] .value:lang(ar) {
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(19px, 1.8vw, 22px);
+}
+
+.bar {
+  flex: none;
+  width: 0.54em;
+  height: 0.13em;
+  background: var(--academy-gold);
+  align-self: flex-end;
+  margin-block-end: 0.32em;
+}
+
+.note {
+  display: block;
+  margin-block-start: var(--space-2);
+  color: var(--ink-muted);
+  font: 400 15px/1.6 var(--font-text);
+  letter-spacing: 0;
+}
+
+@media (min-width: 640px) {
+  .spec {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cell[data-field="for"],
+  .cell[data-field="course"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .spec {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cell {
+    padding: var(--space-8);
+  }
+
+  .cell[data-field="for"],
+  .cell[data-field="course"] {
+    grid-column: span 2;
+    min-height: 0;
+  }
+}

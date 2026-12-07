@@ -623,7 +623,8 @@
     "side": {
       "title": "Reserve your seat in the first course.",
       "body": "Five short questions, one minute. We build the course on your answers, not on guesses.",
-      "course": "Course 01 · Python and AI Engineering"
+      "course": "Course 01 · Python and AI Engineering",
+      "exit": "Back to the site"
     },
     "steps": {
       "field": "Field",

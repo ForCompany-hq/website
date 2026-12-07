@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { PAGES } from "@/lib/pages";
@@ -33,7 +34,8 @@ const STEPS = [...QUESTION_KEYS, "problem", "email"] as const;
 type Step = (typeof STEPS)[number];
 
 export type JoinCopy = {
-  side: { title: string; body: string; course: string };
+  side: { title: string; body: string; course: string; exit: string; home: string };
+  lang: { locale: Locale; text: string; label: string };
   steps: Record<Step, string>;
   questions: Record<
     Question,
@@ -407,7 +409,23 @@ export function JoinFlow({ locale, copy }: { locale: Locale; copy: JoinCopy }) {
 function Side({ copy, step }: { copy: JoinCopy; step: number }) {
   return (
     <aside className={`blueprint ${styles.side}`} data-surface="dark" data-accent="academy">
-      <Logo unit="academy" ink="bone" height={34} className={styles.logo} />
+      {/* The site header steps aside on this page: the way out and the language live here. */}
+      <div className={styles.top}>
+        <Link href={PAGES.home} aria-label={copy.side.home} className={styles.home}>
+          <Logo unit="academy" ink="bone" height={34} alt="" className={styles.logo} />
+        </Link>
+        <div className={styles.tools}>
+          <LanguageSwitch
+            locale={copy.lang.locale}
+            text={copy.lang.text}
+            label={copy.lang.label}
+            className={styles.lang}
+          />
+          <Link href={PAGES.course} className={styles.exit}>
+            {copy.side.exit}
+          </Link>
+        </div>
+      </div>
       <div className={styles.sideText}>
         <p className={styles.course}>{copy.side.course}</p>
         <h1 className={styles.title}>{copy.side.title}</h1>

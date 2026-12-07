@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { JoinFlow, type JoinCopy } from "@/components/sections/JoinFlow";
+import { routing, type Locale } from "@/lib/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 import { QUESTIONS, QUESTION_KEYS } from "@/lib/waitlist/validate";
@@ -12,6 +13,8 @@ export async function generateMetadata({ params }: { params: PageParams }) {
 export default async function JoinPage({ params }: { params: PageParams }) {
   const locale = await setupPage(params);
   const t = await getTranslations("join");
+  const nav = await getTranslations("nav");
+  const other: Locale = routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
   type Key = Parameters<typeof t>[0];
 
   const questions = Object.fromEntries(
@@ -29,7 +32,14 @@ export default async function JoinPage({ params }: { params: PageParams }) {
   ) as JoinCopy["questions"];
 
   const copy: JoinCopy = {
-    side: { title: t("side.title"), body: t("side.body"), course: t("side.course") },
+    side: {
+      title: t("side.title"),
+      body: t("side.body"),
+      course: t("side.course"),
+      exit: t("side.exit"),
+      home: nav("home"),
+    },
+    lang: { locale: other, text: nav("switchText"), label: nav("switchLabel") },
     steps: {
       field: t("steps.field"),
       stage: t("steps.stage"),

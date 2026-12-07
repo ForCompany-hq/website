@@ -586,3 +586,9 @@ main section[data-in="go"] li.reveal::before {
 html[data-film-logo-away] [data-site-logo] img {
   opacity: 0;
 }
+
+/* The signup page is a focused flow: the site header steps aside (its panel has the way out). */
+body:has(.join-page) > header,
+body:has(.join-page) header:first-of-type {
+  display: none;
+}

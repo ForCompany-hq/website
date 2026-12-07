@@ -1,13 +1,13 @@
 /* The page under the header: the side panel with the logo, the question beside it. */
 .shell {
   display: grid;
-  min-height: calc(100svh - 97px);
+  min-height: 100svh;
 }
 
 @media (min-width: 960px) {
   .shell {
     grid-template-columns: minmax(320px, 5fr) 7fr;
-    min-height: calc(100svh - 77px);
+    min-height: 100svh;
   }
 }
 
@@ -22,6 +22,54 @@
 .logo {
   height: 28px;
   width: auto;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.home {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.lang {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: 600 14px/1 var(--font-mono);
+  text-decoration: none;
+}
+
+.lang:hover {
+  border-color: var(--ink);
+}
+
+.exit {
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.exit:hover {
+  color: var(--ink);
 }
 
 .sideText {
@@ -106,10 +154,10 @@
 @media (min-width: 960px) {
   .side {
     position: sticky;
-    inset-block-start: 77px;
+    inset-block-start: 0;
     align-self: start;
     align-content: space-between;
-    height: calc(100svh - 77px);
+    height: 100svh;
     padding: var(--space-12) var(--space-12);
   }
 

@@ -548,6 +548,13 @@
         "practice": "Practice",
         "project": "Project"
       }
+    },
+    "trailer": {
+      "label": "Trailer for the Python and AI Engineering course",
+      "sound": "Play with sound",
+      "mute": "Mute",
+      "replay": "Watch again",
+      "skip": "Course details"
     }
   },
   "join": {

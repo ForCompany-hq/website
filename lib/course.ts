@@ -43,3 +43,9 @@ export const introVideo: { src: string | null; poster: string | null; youtubeId:
   poster: "/videos/course-01-roadmap.jpg",
   youtubeId: null,
 };
+
+/** The course trailer, played as the opening of the course page (picture and sound as delivered). */
+export const trailer = {
+  src: "/videos/course-01-trailer.mp4",
+  poster: "/videos/course-01-trailer.jpg",
+} as const;

@@ -75,32 +75,19 @@
       "pause": "Pause the intro film",
       "company": "An engineering-driven technology company for applied intelligence.",
       "units": "FOR Academy · FOR Tech",
-      "plan": [
-        "FOR",
-        "Plan v1",
-        "2026"
-      ],
+      "plan": ["FOR", "Plan v1", "2026"],
       "academy": {
         "tag": "FOR Academy · starting now",
         "title": "Students come in with a question and leave with a project that works.",
         "body": "For university students, graduates, and anyone growing their skills.",
-        "steps": [
-          "Why",
-          "How",
-          "Build",
-          "Limits"
-        ],
+        "steps": ["Why", "How", "Build", "Limits"],
         "exit": "Job market"
       },
       "tech": {
         "tag": "FOR Tech · Soon",
         "title": "We sit with the client, understand the problem, and build the solution.",
         "body": "For small and medium-sized companies and startups.",
-        "services": [
-          "Business automation",
-          "Smart assistants",
-          "Custom solutions"
-        ],
+        "services": ["Business automation", "Smart assistants", "Custom solutions"],
         "client": "Client"
       }
     }
@@ -272,12 +259,7 @@
       "status": "In preparation",
       "title": "Python and AI Engineering",
       "subtitle": "From your first line of code to an AI app deployed on the internet.",
-      "facts": [
-        "16 chapters",
-        "4 phases",
-        "16 projects",
-        "Taught in Arabic"
-      ],
+      "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
       "price": "A paid course; the first episodes are free.",
       "more": "See the course page and full syllabus",
       "seat": {
@@ -662,12 +644,7 @@
           "title": "We act and follow up",
           "body": "We review your request, reply, and keep you posted at every step until it is done.",
           "stagesLabel": "Your request's stages",
-          "stages": [
-            "Received",
-            "In review",
-            "Answered",
-            "Done"
-          ]
+          "stages": ["Received", "In review", "Answered", "Done"]
         }
       },
       "destinations": {

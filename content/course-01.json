@@ -123,12 +123,7 @@
         "ar": "يكتب برامج بايثون منظمة، ويستخدم Git من اليوم الأول، ويعالج النص العربي.",
         "en": "Writes organised Python programs, uses Git from day one, and handles Arabic text."
       },
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ]
+      "chapters": ["01", "02", "03", "04"]
     },
     {
       "n": 2,
@@ -140,12 +135,7 @@
         "ar": "يصمم الكود بالكلاسات، ويتحقق من البيانات، ويكتب الاختبارات، ويبني API.",
         "en": "Designs code with classes, validates data, writes tests, and builds an API."
       },
-      "chapters": [
-        "05",
-        "06",
-        "07",
-        "08"
-      ]
+      "chapters": ["05", "06", "07", "08"]
     },
     {
       "n": 3,
@@ -157,10 +147,7 @@
         "ar": "يحلل البيانات ويدرّب نموذج تعلم آلة ويقيّمه بأرقام صحيحة.",
         "en": "Analyses data, trains a machine learning model, and evaluates it with sound numbers."
       },
-      "chapters": [
-        "09",
-        "10"
-      ]
+      "chapters": ["09", "10"]
     },
     {
       "n": 4,
@@ -172,14 +159,7 @@
         "ar": "يبني تطبيقات LLM و RAG و Agents، ويقيسها، ويؤمّنها، وينشرها.",
         "en": "Builds LLM, RAG and agent applications, measures them, secures them, and deploys them."
       },
-      "chapters": [
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16"
-      ]
+      "chapters": ["11", "12", "13", "14", "15", "16"]
     }
   ],
   "chapters": [

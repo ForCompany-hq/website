@@ -48,9 +48,7 @@ export default async function CoursePage({ params }: { params: PageParams }) {
           sound: t("trailer.sound"),
           mute: t("trailer.mute"),
           replay: t("trailer.replay"),
-          skip: t("trailer.skip"),
         }}
-        next="course-title"
       />
       <PageHero
         id="course-title"

@@ -1,29 +1,22 @@
 /*
  * The first screen of the course page: the trailer runs edge to edge, with no
- * frame, border or corners, as if the page itself were playing it. Its
- * background is the site's graphite, and the strip below takes the exact colour
- * the browser shows at the video's edge, so they meet without a seam. Two quiet controls sit in a strip of the same colour below.
+ * frame, border or corners, as if the page itself were playing it. The one
+ * control is a small speaker in the top corner, over the picture.
  */
 .trailer {
-  --strip: 72px;
-  display: grid;
-  /* The video's own background; replaced in the browser by the colour it
-     actually renders at the video's edge (see CourseTrailer.tsx). */
-  background: var(--edge, #131311);
-}
-
-.stage {
-  width: 100%;
+  position: relative;
   aspect-ratio: 16 / 9;
+  width: 100%;
   overflow: hidden;
+  background: #131311;
 }
 
-/* Wide screens: the trailer and its strip take exactly the first screen;
-   where the screen is wider than 16:9, it fills it and trims the top and bottom
-   edges a little rather than showing bars. */
+/* Wide screens: the trailer is exactly the first screen; where the screen is
+   wider than 16:9, it fills it and trims the top and bottom edges a little
+   rather than showing bars. On phones it is as wide as the screen. */
 @media (min-width: 900px) {
-  .stage {
-    max-height: calc(100svh - var(--header-h, 76px) - var(--strip));
+  .trailer {
+    max-height: calc(100svh - var(--header-h, 76px));
   }
 }
 
@@ -35,72 +28,63 @@
   pointer-events: none;
 }
 
-.controls {
-  display: flex;
-  min-height: var(--strip);
-  padding: var(--space-3) var(--gutter);
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3) var(--space-6);
-}
-
 .sound {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-5, 20px);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--academy-gold);
-  color: var(--graphite);
-  font: 600 15px var(--font-text);
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgb(242 239 231 / 0.22);
+  border-radius: 50%;
+  background: rgb(18 19 17 / 0.55);
+  color: var(--bone);
   cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
-.sound:lang(ar) {
-  font-family: var(--font-arabic);
+@media (min-width: 900px) {
+  .sound {
+    inset-block-start: var(--space-6);
+    inset-inline-end: var(--space-6);
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .sound:hover {
-  filter: brightness(1.06);
+  border-color: rgb(242 239 231 / 0.5);
+  background: rgb(18 19 17 / 0.8);
 }
 
-.sound:focus-visible,
-.skip:focus-visible {
+.sound:focus-visible {
   outline: 2px solid var(--bone);
   outline-offset: 3px;
 }
 
-/* A speaker: a small block and a wedge. */
-.icon {
-  position: relative;
-  width: 16px;
-  height: 14px;
-  background: currentColor;
-  clip-path: polygon(0 30%, 30% 30%, 70% 0, 70% 100%, 30% 70%, 0 70%);
+/* A larger touch area than the circle it draws. */
+.sound::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
-.skip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  color: #c9c5ba;
-  font-size: 15px;
-  text-decoration: none;
+.sound svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.skip:hover {
-  color: var(--bone);
-}
-
-.down {
-  width: 8px;
-  height: 8px;
-  margin-block-start: -4px;
-  border-inline-end: 1.5px solid currentColor;
-  border-block-end: 1.5px solid currentColor;
-  transform: rotate(45deg);
+.speaker {
+  fill: currentColor;
+  stroke: none;
 }

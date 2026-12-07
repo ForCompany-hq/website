@@ -54,26 +54,26 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .words {
-    animation: cycle 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+    animation: cycle 4.5s cubic-bezier(0.8, 0, 0.1, 1) infinite;
   }
 
   .bar {
-    animation: blank 3s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+    animation: blank 1.5s cubic-bezier(0.8, 0, 0.1, 1) infinite;
   }
 }
 
 /* Three words, then a copy of the first so the loop is seamless. */
 @keyframes cycle {
   0%,
-  28% {
+  29% {
     transform: translateY(0);
   }
   33%,
-  61% {
+  62% {
     transform: translateY(calc(-1 * var(--lh)));
   }
   66%,
-  94% {
+  95% {
     transform: translateY(calc(-2 * var(--lh)));
   }
   100% {
@@ -84,10 +84,10 @@
 /* Between words the bar stretches open, then closes back to its seat. */
 @keyframes blank {
   0%,
-  80% {
+  84% {
     transform: scaleX(1);
   }
-  90% {
+  92% {
     transform: scaleX(3);
   }
   100% {

@@ -8,7 +8,7 @@ export function TextBlocks({ id, blocks }: { id: string; blocks: TextBlock[] }) 
     <section id={id} className="section">
       <div className={`container ${styles.grid}`}>
         {blocks.map((block) => (
-          <div key={block.key} className={`reveal ${styles.block}`}>
+          <div key={block.key} className={`reveal scroll-rise ${styles.block}`}>
             <h2 className="section-title">{block.title}</h2>
             <p className={styles.body}>{block.body}</p>
           </div>

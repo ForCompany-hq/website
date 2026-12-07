@@ -56,25 +56,25 @@
 /* Text enters from below on arrival; the drawing animates itself. */
 @media (prefers-reduced-motion: no-preference) {
   .text > * {
-    animation: rise 0.6s cubic-bezier(0.3, 0, 0.1, 1) both;
+    animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .text > :nth-child(2) {
-    animation-delay: 0.06s;
+    animation-delay: 0.07s;
   }
 
   .text > :nth-child(3) {
-    animation-delay: 0.12s;
+    animation-delay: 0.14s;
   }
 
   .text > :nth-child(4) {
-    animation-delay: 0.18s;
+    animation-delay: 0.21s;
   }
 }
 
 @keyframes rise {
   from {
-    transform: translateY(16px);
+    transform: translateY(44px);
   }
 }
 

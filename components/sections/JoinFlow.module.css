@@ -1,0 +1,414 @@
+/* The page under the header: the side panel with the logo, the question beside it. */
+.shell {
+  display: grid;
+  min-height: calc(100svh - 97px);
+}
+
+@media (min-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(320px, 5fr) 7fr;
+    min-height: calc(100svh - 77px);
+  }
+}
+
+/* --- Side --- */
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--gutter);
+}
+
+.logo {
+  height: 28px;
+  width: auto;
+}
+
+.sideText {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.course {
+  color: var(--academy-text);
+  font: 600 13px/1.5 var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.course:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.title {
+  font: 700 clamp(26px, 3vw, 40px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.body {
+  max-width: 40ch;
+  color: var(--ink-muted);
+}
+
+/* On phones the panel is a short band: logo and course only. */
+.body,
+.steps {
+  display: none;
+}
+
+.steps {
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 32px auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-muted);
+  font-weight: 500;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.steps li[data-state] {
+  color: var(--ink);
+}
+
+/* Each step is the logo's bar: a dash for what is ahead, gold once reached. */
+.stepBar {
+  height: 6px;
+  background: var(--line-strong);
+  transform-origin: var(--origin-start, left);
+  transform: scaleX(0.55);
+  transition:
+    transform var(--dur) var(--ease-snap),
+    background-color var(--dur) var(--ease-out);
+}
+
+.steps li[data-state] .stepBar {
+  background: var(--academy-gold);
+  transform: none;
+}
+
+.stepNumber {
+  font: 500 12px/1 var(--font-mono);
+}
+
+@media (min-width: 960px) {
+  .side {
+    position: sticky;
+    inset-block-start: 77px;
+    align-self: start;
+    align-content: space-between;
+    height: calc(100svh - 77px);
+    padding: var(--space-12) var(--space-12);
+  }
+
+  .logo {
+    height: 34px;
+  }
+
+  .body {
+    display: block;
+  }
+
+  .steps {
+    display: grid;
+  }
+}
+
+/* --- The question --- */
+.main {
+  display: grid;
+  align-content: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--gutter) var(--space-16);
+  background: var(--surface);
+}
+
+.main > * {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.count {
+  color: var(--ink-muted);
+  font: 500 13px/1 var(--font-mono);
+}
+
+.track {
+  display: block;
+  height: 3px;
+  background: var(--line);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--academy-gold);
+  transform-origin: var(--origin-start, left);
+  transition: transform 0.45s var(--ease-snap);
+}
+
+.step {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Once the script runs, one question at a time. */
+.main[data-ready] .step:not([data-current]),
+.main:not([data-ready]) .progress {
+  display: none;
+}
+
+.main:not([data-ready]) .step + .step {
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--line);
+}
+
+.question {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+  padding: 0;
+  font: 700 clamp(26px, 3.4vw, 38px) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.question:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.number {
+  color: var(--ink-muted);
+  font: 500 13px/1 var(--font-mono);
+}
+
+.hint {
+  max-width: 52ch;
+  color: var(--ink-muted);
+}
+
+.options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.key {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: 600 12px/1 var(--font-mono);
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+/* Number keys only mean something with a keyboard. */
+@media (hover: none) {
+  .key {
+    display: none;
+  }
+}
+
+.option:active {
+  transform: scale(0.985);
+}
+
+.option:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.option:has(input:checked) .key {
+  border-color: var(--academy-gold);
+  background: var(--academy-gold);
+  color: var(--graphite);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typed answers: a single line, like writing on the baseline. */
+.other,
+.line,
+.text {
+  width: 100%;
+  border: 0;
+  border-block-end: 2px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 22px/1.5 var(--font-text);
+  padding: var(--space-2) 0;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.other {
+  font-size: 18px;
+}
+
+.text {
+  min-height: 120px;
+  resize: vertical;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.other:focus-visible,
+.line:focus-visible,
+.text:focus-visible {
+  outline: none;
+  border-color: var(--academy-gold);
+}
+
+.other::placeholder,
+.line::placeholder,
+.text::placeholder {
+  color: var(--ink-muted);
+}
+
+.meta {
+  justify-self: end;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.error {
+  min-height: 1.5em;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.back {
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.keys {
+  display: none;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+@media (hover: hover) and (min-width: 960px) {
+  .keys {
+    display: inline;
+  }
+}
+
+/* Each new question slides in: up when going forward, down when going back. */
+@media (prefers-reduced-motion: no-preference) {
+  .main[data-ready] .step[data-current] {
+    animation: step-in 0.42s var(--ease-snap) both;
+  }
+
+  .main[data-dir="-1"] .step[data-current] {
+    animation-name: step-back;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .fill,
+  .stepBar {
+    transition: none;
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes step-back {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}

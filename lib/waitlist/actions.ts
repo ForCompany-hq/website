@@ -8,6 +8,8 @@ import {
   isChoice,
   isValidEmail,
   normalizeEmail,
+  OTHER,
+  OTHER_MAX_LENGTH,
   PROBLEM_MAX_LENGTH,
   QUESTION_KEYS,
   type WaitlistState,
@@ -41,6 +43,13 @@ export async function joinWaitlist(
     return { status: "invalid", missing };
   }
 
+  // The person's own words, kept only for an answer of "other".
+  const own = (key: string, answer: string) => {
+    const value = formData.get(`${key}_other`);
+    if (answer !== OTHER || typeof value !== "string") return null;
+    return value.trim().replace(/\s+/g, " ").slice(0, OTHER_MAX_LENGTH) || null;
+  };
+
   const rawProblem = formData.get("problem");
   const problem =
     typeof rawProblem === "string" ? rawProblem.trim().slice(0, PROBLEM_MAX_LENGTH) : "";
@@ -55,6 +64,9 @@ export async function joinWaitlist(
     stage,
     goal,
     problem: problem || null,
+    field_other: own("field", field),
+    stage_other: own("stage", stage),
+    goal_other: own("goal", goal),
   });
   return { status: ok ? "success" : "error" };
 }

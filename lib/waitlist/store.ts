@@ -8,6 +8,9 @@ export type WaitlistEntry = {
   stage: (typeof STAGES)[number];
   goal: (typeof GOALS)[number];
   problem: string | null;
+  field_other: string | null;
+  stage_other: string | null;
+  goal_other: string | null;
 };
 
 /**

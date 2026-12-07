@@ -20,7 +20,7 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "@/lib/waitlist/validate";
-import styles from "./JoinForm.module.css";
+import styles from "./Form.module.css";
 
 export type ContactCopy = {
   name: string;

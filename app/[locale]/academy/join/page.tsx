@@ -1,46 +1,64 @@
 import { getTranslations } from "next-intl/server";
-import { JoinForm, type JoinCopy } from "@/components/sections/JoinForm";
-import { PageHero } from "@/components/sections/PageHero";
-import { Logo } from "@/components/ui/Logo";
+import { JoinFlow, type JoinCopy } from "@/components/sections/JoinFlow";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
-import { QUESTIONS, QUESTION_KEYS, type Question } from "@/lib/waitlist/validate";
+import { QUESTIONS, QUESTION_KEYS } from "@/lib/waitlist/validate";
 
 export async function generateMetadata({ params }: { params: PageParams }) {
   return pageMetadata(await metadataLocale(params), "join");
 }
 
-/** Reserve a seat: one short page, every "Reserve your seat" button leads here. */
+/** Reserve a seat: every "Reserve your seat" button leads here. One question per screen. */
 export default async function JoinPage({ params }: { params: PageParams }) {
   const locale = await setupPage(params);
   const t = await getTranslations("join");
+  type Key = Parameters<typeof t>[0];
 
   const questions = Object.fromEntries(
     QUESTION_KEYS.map((q) => [
       q,
       {
         legend: t(`form.${q}.legend`),
+        otherPlaceholder: t(`form.${q}.otherPlaceholder` as Key),
         options: QUESTIONS[q].map((value) => ({
           value,
-          label: t(`form.${q}.options.${value}` as Parameters<typeof t>[0]),
+          label: t(`form.${q}.options.${value}` as Key),
         })),
       },
     ]),
-  ) as JoinCopy["questions"] & Record<Question, unknown>;
+  ) as JoinCopy["questions"];
 
   const copy: JoinCopy = {
+    side: { title: t("side.title"), body: t("side.body"), course: t("side.course") },
+    steps: {
+      field: t("steps.field"),
+      stage: t("steps.stage"),
+      goal: t("steps.goal"),
+      problem: t("steps.problem"),
+      email: t("steps.email"),
+    },
+    questions,
+    required: t("form.required"),
+    otherRequired: t("form.otherRequired"),
+    problem: {
+      legend: t("form.problem.legend"),
+      hint: t("form.problem.hint"),
+      label: t("form.problem.label"),
+      placeholder: t("form.problem.placeholder"),
+      count: t.raw("form.problem.count") as string,
+    },
     email: {
+      legend: t("form.email.legend"),
       label: t("form.email.label"),
       placeholder: t("form.email.placeholder"),
       invalid: t("form.email.invalid"),
     },
-    questions,
-    required: t("form.required"),
-    problem: {
-      label: t("form.problem.label"),
-      hint: t("form.problem.hint"),
-      placeholder: t("form.problem.placeholder"),
-      count: t.raw("form.problem.count") as string,
+    nav: {
+      next: t("form.nav.next"),
+      back: t("form.nav.back"),
+      skip: t("form.nav.skip"),
+      progress: t.raw("form.nav.progress") as string,
+      keys: t("form.nav.keys"),
     },
     submit: t("form.submit"),
     submitting: t("form.submitting"),
@@ -57,19 +75,8 @@ export default async function JoinPage({ params }: { params: PageParams }) {
   };
 
   return (
-    <>
-      <PageHero
-        id="join-title"
-        accent="academy"
-        badge={<Logo unit="academy" ink="bone" height={28} />}
-        title={t("hero.title")}
-        lead={t("hero.lead")}
-      />
-      <section id="form" className="section" data-accent="academy" aria-labelledby="join-title">
-        <div className="container">
-          <JoinForm locale={locale} copy={copy} />
-        </div>
-      </section>
-    </>
+    <section id="join" className={"join-page"} aria-label={t("side.title")}>
+      <JoinFlow locale={locale} copy={copy} />
+    </section>
   );
 }

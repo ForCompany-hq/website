@@ -546,15 +546,12 @@
     }
   },
   "join": {
-    "hero": {
-      "title": "Reserve your seat in the first course.",
-      "lead": "One minute. We ask your field, your stage and where you want to get to, so we build the course for real people, not guesses."
-    },
     "form": {
       "email": {
         "label": "Email",
         "placeholder": "name@example.com",
-        "invalid": "Enter a valid email, like name@example.com."
+        "invalid": "Enter a valid email, like name@example.com.",
+        "legend": "Where should we tell you when the course starts?"
       },
       "field": {
         "legend": "What do you study?",
@@ -564,9 +561,10 @@
           "information_systems": "Information systems",
           "engineering": "Another engineering field",
           "science": "Another science field",
-          "other": "A non-science field",
-          "not_university": "Not at university"
-        }
+          "not_university": "Not at university",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Your field of study"
       },
       "stage": {
         "legend": "Where are you now?",
@@ -576,8 +574,10 @@
           "years_5_plus": "Year 5 or later",
           "graduate": "Graduate",
           "employed": "Working",
-          "self_learning": "Learning on my own"
-        }
+          "self_learning": "Learning on my own",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Where you are now"
       },
       "goal": {
         "legend": "Where do you want to get to?",
@@ -586,13 +586,16 @@
           "own_project": "My own project or company",
           "current_work": "Using AI in my current job",
           "research": "Graduate study or research",
-          "understand": "Understanding how it works"
-        }
+          "understand": "Understanding how it works",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Where you want to get to"
       },
       "required": "Pick one.",
       "problem": {
-        "label": "Is there a real problem you want to solve with AI? (optional)",
-        "hint": "Tell us in a couple of lines. It could become a project in the course.",
+        "legend": "Is there a real problem you want to solve with AI?",
+        "hint": "Optional. Tell us in a couple of lines; it could become a project in the course.",
+        "label": "The problem",
         "placeholder": "For example: a tool that summarises my lectures and writes practice questions.",
         "count": "{n} of {max}"
       },
@@ -607,7 +610,27 @@
       "successPrefix": "Saved:",
       "error": "We couldn't sign you up just now. Try again in a moment.",
       "errorPrefix": "Error:",
-      "honeypot": "Leave this field empty"
+      "honeypot": "Leave this field empty",
+      "otherRequired": "Write your answer.",
+      "nav": {
+        "next": "Next",
+        "back": "Back",
+        "skip": "Skip",
+        "progress": "{n} of {total}",
+        "keys": "or press Enter"
+      }
+    },
+    "side": {
+      "title": "Reserve your seat in the first course.",
+      "body": "Five short questions, one minute. We build the course on your answers, not on guesses.",
+      "course": "Course 01 · Python and AI Engineering"
+    },
+    "steps": {
+      "field": "Field",
+      "stage": "Stage",
+      "goal": "Goal",
+      "problem": "Problem",
+      "email": "Email"
     }
   }
 }

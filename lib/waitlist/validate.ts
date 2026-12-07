@@ -24,8 +24,8 @@ export const FIELDS = [
   "information_systems",
   "engineering",
   "science",
-  "other",
   "not_university",
+  "other",
 ] as const;
 
 export const STAGES = [
@@ -35,15 +35,27 @@ export const STAGES = [
   "graduate",
   "employed",
   "self_learning",
+  "other",
 ] as const;
 
-export const GOALS = ["ai_job", "own_project", "current_work", "research", "understand"] as const;
+export const GOALS = [
+  "ai_job",
+  "own_project",
+  "current_work",
+  "research",
+  "understand",
+  "other",
+] as const;
 
 export const QUESTIONS = { field: FIELDS, stage: STAGES, goal: GOALS } as const;
 export type Question = keyof typeof QUESTIONS;
 export const QUESTION_KEYS = Object.keys(QUESTIONS) as Question[];
 
 export const PROBLEM_MAX_LENGTH = 600;
+
+/** "Other" on any question opens a short line for the person's own words. */
+export const OTHER = "other";
+export const OTHER_MAX_LENGTH = 100;
 
 export function isChoice<Q extends Question>(
   question: Q,

@@ -204,7 +204,25 @@ a {
 /*
  * Motion. Everything here is decoration on top of a complete static page, and all
  * of it is off under prefers-reduced-motion. The logo bar blinks only in heroes.
+ *
+ * One vocabulary for the whole site: three durations and two curves. Only
+ * transform and opacity move (the compositor does the work, so nothing stutters),
+ * and looping animations stop while they are off screen ([data-offscreen]).
  */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.3, 0, 0.1, 1);
+  --dur-fast: 0.16s;
+  --dur: 0.32s;
+  --dur-slow: 0.6s;
+}
+
+/* Off screen, looping animations hold still: no paint, no battery. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
 
 /* Page arrival: the bar runs across the top edge (the blank opens), then fades. */
 .page-bar {
@@ -221,16 +239,70 @@ a {
 
 @media (prefers-reduced-motion: no-preference) {
   .page-bar {
-    animation: page-bar 0.9s cubic-bezier(0.3, 0, 0.1, 1) both;
+    animation: page-bar 0.9s var(--ease-draw) both;
   }
+}
 
-  /* Scroll reveals, where the browser supports scroll-driven animations. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+/*
+ * Every section moves as it arrives (SectionMotion sets the attributes): its
+ * parts rise into place one after another, then lists follow item by item.
+ * Hidden only once the script runs and only below the first screen, so no
+ * content waits on JavaScript and the first paint is never held back.
+ */
+html[data-motion] main section:not([data-in]) :is(.container > *, .container > * > *, .reveal) {
+  opacity: 0;
+}
+
+main section[data-in="go"] :is(.container > *, .reveal) {
+  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--k, 0) * 90ms);
+  /* An arrival always finishes, even if the section has already scrolled away. */
+  animation-play-state: running !important;
+}
+
+/* Lists and grids inside a section: each item a beat after the one before. */
+main section[data-in="go"] .container > :is(ul, ol, dl) > :is(li, div),
+main section[data-in="go"] .container > * > :is(ul, ol, dl, div) > :is(li, div) {
+  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(180ms + var(--n, 0) * 70ms);
+  animation-play-state: running !important;
+}
+
+.container > :nth-child(2) {
+  --k: 1;
+}
+.container > :nth-child(3) {
+  --k: 2;
+}
+.container > :nth-child(4) {
+  --k: 3;
+}
+.container > :nth-child(n + 5) {
+  --k: 4;
+}
+:is(ul, ol, dl, div) > :nth-child(2) {
+  --n: 1;
+}
+:is(ul, ol, dl, div) > :nth-child(3) {
+  --n: 2;
+}
+:is(ul, ol, dl, div) > :nth-child(4) {
+  --n: 3;
+}
+:is(ul, ol, dl, div) > :nth-child(5) {
+  --n: 4;
+}
+:is(ul, ol, dl, div) > :nth-child(6) {
+  --n: 5;
+}
+:is(ul, ol, dl, div) > :nth-child(n + 7) {
+  --n: 6;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }
 
@@ -246,13 +318,6 @@ a {
   100% {
     transform: scaleX(1);
     opacity: 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
   }
 }
 

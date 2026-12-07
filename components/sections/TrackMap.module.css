@@ -50,6 +50,10 @@
     transform: rotateX(var(--rx)) rotateY(var(--ry))
       translateX(calc((0.5 - var(--p)) * 7% * var(--dir)));
     transform-style: preserve-3d;
+  }
+
+  /* Promote the map to its own layer only while the pointer moves it. */
+  [data-tilting] > .wide {
     will-change: transform;
   }
 }
@@ -448,6 +452,7 @@
 [data-in] .station {
   animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(0.5s + var(--i) * 0.22s);
+  animation-play-state: running !important;
 }
 
 @keyframes rise {

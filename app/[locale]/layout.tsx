@@ -10,6 +10,7 @@ import { directionOf, routing } from "@/lib/i18n/routing";
 import { site } from "@/lib/site";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
+import { SectionMotion } from "@/components/ui/SectionMotion";
 
 type Params = Promise<{ locale: string }>;
 
@@ -73,6 +74,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter />
+          <SectionMotion />
         </NextIntlClientProvider>
       </body>
     </html>

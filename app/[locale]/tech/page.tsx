@@ -10,6 +10,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
 import styles from "./page.module.css";
 import { Logo } from "@/components/ui/Logo";
+import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 
@@ -30,10 +31,10 @@ export default async function TechPage({ params }: { params: PageParams }) {
         badge={
           <div className={styles.badge}>
             <Logo unit="tech" ink="bone" height={28} />
-            <span className={styles.soon}>
+            <PauseOffscreen className={styles.soon}>
               <span className={styles.slot} aria-hidden="true" />
               {t("hero.soon")}
-            </span>
+            </PauseOffscreen>
           </div>
         }
         title={t("hero.title")}

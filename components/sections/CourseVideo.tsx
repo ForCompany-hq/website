@@ -29,11 +29,20 @@ export function CourseVideo({
   const [on, setOn] = useState(false);
   const clip = useRef<HTMLVideoElement>(null);
 
-  // The roadmap has no sound: play it muted on a loop, unless the visitor asks for less motion.
+  // The roadmap has no sound: play it muted on a loop while it is on screen,
+  // unless the visitor asks for less motion. Off screen it pauses (no decoding).
   useEffect(() => {
     const v = clip.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.play().catch(() => {});
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.25 },
+    );
+    seen.observe(v);
+    return () => seen.disconnect();
   }, []);
 
   // A file served by the website, in the browser's own player.

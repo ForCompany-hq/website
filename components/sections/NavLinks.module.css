@@ -1,9 +1,22 @@
+/* Phones: one row; if a narrow screen cannot hold it, the row scrolls sideways. */
 .links {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0 var(--space-4);
-  font: 500 15px/1.2 var(--font-text);
+  gap: 0 var(--space-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font: 500 14px/1.2 var(--font-text);
+  white-space: nowrap;
+}
+
+.links::-webkit-scrollbar {
+  display: none;
+}
+
+/* More links past the end edge: the row fades out there. */
+.links[data-more] {
+  mask-image: linear-gradient(to var(--origin-end, right), #000 calc(100% - 32px), transparent);
 }
 
 .links a {
@@ -49,6 +62,8 @@
   .links {
     justify-content: center;
     gap: var(--space-6);
+    overflow: visible;
+    font-size: 15px;
   }
 
   .links a {

@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
 import { arrow, card, wire, type Pt } from "@/lib/diagram";
 import { PAGES } from "@/lib/pages";
@@ -195,7 +196,8 @@ const DESTINATIONS = [
   { key: "support", href: `${PAGES.contact}#write` },
 ] as const;
 
-export async function StartSteps() {
+/** `more`: on the home page, a link on to the full "how we work" page. */
+export async function StartSteps({ more = false }: { more?: boolean } = {}) {
   const t = await getTranslations("how.start");
   const rtl = (await getLocale()) === "ar";
   const steps = ["choose", "send", "follow"] as const;
@@ -244,6 +246,13 @@ export async function StartSteps() {
             </li>
           ))}
         </ol>
+        {more ? (
+          <p className={styles.more}>
+            <Link href={PAGES.how} className={buttonClassName("secondary")}>
+              {t("more")}
+            </Link>
+          </p>
+        ) : null}
       </div>
     </section>
   );

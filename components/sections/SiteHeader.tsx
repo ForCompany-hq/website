@@ -28,6 +28,7 @@ export async function SiteHeader() {
           items={[
             { href: PAGES.academy, label: t("academy") },
             { href: PAGES.tech, label: t("tech") },
+            { href: PAGES.how, label: t("how") },
             { href: PAGES.about, label: t("about") },
             { href: PAGES.contact, label: t("contact") },
           ]}

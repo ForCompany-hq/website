@@ -7,6 +7,7 @@ export const PAGES = {
   course: "/academy/python-ai-engineering",
   join: "/academy/join",
   tech: "/tech",
+  how: "/how-we-work",
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",

@@ -469,3 +469,8 @@
   color: var(--ink-muted);
   font-size: 14px;
 }
+
+.more {
+  margin: var(--space-12) 0 0;
+  text-align: center;
+}

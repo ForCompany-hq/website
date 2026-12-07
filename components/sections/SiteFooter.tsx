@@ -28,6 +28,9 @@ export async function SiteFooter() {
               <Link href={PAGES.about}>{nav("about")}</Link>
             </li>
             <li>
+              <Link href={PAGES.how}>{nav("how")}</Link>
+            </li>
+            <li>
               <Link href={PAGES.contact}>{nav("contact")}</Link>
             </li>
             <li>

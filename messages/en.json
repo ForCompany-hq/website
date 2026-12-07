@@ -20,6 +20,10 @@
       "title": "FOR Tech — AI and automation for companies",
       "description": "FOR Tech: business automation, smart assistants on company data, and custom AI solutions. Coming soon."
     },
+    "how": {
+      "title": "How we work — FOR",
+      "description": "How to start with FOR in three steps, an example of a smart system we design, and the FOR Tech method for delivering software projects."
+    },
     "about": {
       "title": "About FOR",
       "description": "FOR is a preposition, not an acronym. An engineering-driven company for applied intelligence, and what we believe."
@@ -47,6 +51,7 @@
     "home": "FOR, home",
     "academy": "FOR Academy",
     "tech": "FOR Tech",
+    "how": "How we work",
     "about": "About",
     "contact": "Contact",
     "cta": "Academy waitlist",
@@ -678,7 +683,8 @@
           "name": "A question or support",
           "unit": "FOR"
         }
-      }
+      },
+      "more": "How we work, in detail"
     },
     "system": {
       "eyebrow": "FOR Tech · example",

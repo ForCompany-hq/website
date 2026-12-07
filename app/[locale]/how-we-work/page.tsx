@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { MethodFlow, StartSteps, SystemFlow } from "@/components/sections/HowFlow";
 import { PageHero } from "@/components/sections/PageHero";
 import { FlowPlay } from "@/components/ui/FlowPlay";
-import { setupPage, type PageParams } from "@/lib/page-setup";
+import { pageMetadata } from "@/lib/metadata";
+import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 
-// A sample for the founders to review: not linked, not in the sitemap, not indexed.
-export const metadata: Metadata = {
-  title: { absolute: "FOR — How we work (sample)" },
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({ params }: { params: PageParams }) {
+  return pageMetadata(await metadataLocale(params), "how");
+}
 
 export default async function HowWeWorkPage({ params }: { params: PageParams }) {
   await setupPage(params);

@@ -36,7 +36,9 @@
 
 .menu {
   grid-area: links;
-  flex: 1 1 auto;
+  /* Phones: a row of its own, scrolling sideways if the links do not fit. */
+  flex: 1 1 100%;
+  min-width: 0;
 }
 
 /* Phones: logo and button on the first line, links and language below. */

@@ -1,0 +1,136 @@
+/* Phones: the line runs down the inline-start edge. */
+.track {
+  position: relative;
+  display: grid;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--line-strong);
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-block: 0 var(--space-12);
+  padding-inline-start: var(--space-8);
+}
+
+.step:last-child {
+  padding-block-end: 0;
+}
+
+/* Each station is a short bar sitting on the line, like the logo's. */
+.station {
+  position: absolute;
+  inset-block-start: 0.55em;
+  inset-inline-start: 0;
+  width: 20px;
+  height: 6px;
+  background: var(--ink);
+}
+
+.step[data-now] .station {
+  width: 32px;
+  background: var(--academy-gold);
+}
+
+.name {
+  font: 700 clamp(20px, 2vw, 24px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.name:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.body {
+  max-width: 30ch;
+  color: var(--ink-muted);
+}
+
+.now {
+  color: var(--academy-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* From 900px: the line runs across, one column per station. */
+@media (min-width: 900px) {
+  .track {
+    grid-template-columns: repeat(var(--steps, 4), 1fr);
+  }
+
+  .track::before {
+    inset-block: 0 auto;
+    inset-inline: 0;
+    width: auto;
+    height: 2px;
+    transform-origin: var(--origin-start, left);
+  }
+
+  .step {
+    padding: var(--space-8) 0 0;
+    padding-inline-end: var(--space-6);
+  }
+
+  .station {
+    inset-block-start: -4px;
+    width: 32px;
+    height: 10px;
+  }
+
+  .step[data-now] .station {
+    width: 54px;
+  }
+}
+
+/* The line draws across as the track scrolls in; the stations land after it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track::before {
+      animation: line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    .station {
+      animation: station linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 35%;
+    }
+
+    .step:nth-child(2) .station {
+      animation-range: entry 40% cover 38%;
+    }
+
+    .step:nth-child(3) .station {
+      animation-range: entry 50% cover 41%;
+    }
+
+    .step:nth-child(4) .station {
+      animation-range: entry 60% cover 44%;
+    }
+  }
+}
+
+@keyframes line {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes station {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}

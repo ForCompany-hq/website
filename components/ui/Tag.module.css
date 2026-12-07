@@ -1,0 +1,36 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font: 500 13px/1.6 var(--font-text);
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 8px;
+  height: 3px;
+  background: var(--line-strong);
+}
+
+.academy::before {
+  background: var(--academy-gold);
+}
+
+.tech::before {
+  background: var(--signal);
+}
+
+.now {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.now::before {
+  background: var(--on-accent);
+}

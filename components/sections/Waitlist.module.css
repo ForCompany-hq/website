@@ -1,0 +1,35 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.header {
+  margin-block-end: 0;
+}
+
+.privacy {
+  margin-block-start: var(--space-4);
+  font-size: 14px;
+}
+
+.privacy a {
+  color: var(--ink-muted, inherit);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.header h2 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+}
+
+.cta {
+  align-self: center;
+}

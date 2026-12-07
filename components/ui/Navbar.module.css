@@ -1,0 +1,79 @@
+/*
+ * Phones: two rows. Logo and the waitlist button on top; links and the
+ * language switch below. From 900px: one row.
+ */
+.nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.logo {
+  grid-area: logo;
+  margin-inline-end: auto;
+  display: inline-flex;
+}
+
+.logo a {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.logo img {
+  height: 24px;
+  width: auto;
+}
+
+.menu {
+  grid-area: links;
+  /* Phones: a row of its own, scrolling sideways if the links do not fit. */
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+/* Phones: logo and button on the first line, links and language below. */
+.action {
+  grid-area: action;
+  order: 1;
+}
+
+.menu {
+  order: 2;
+}
+
+.lang {
+  grid-area: lang;
+  order: 3;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "logo links lang action";
+    gap: var(--space-6);
+    padding-block: var(--space-4);
+  }
+
+  .logo img {
+    height: 28px;
+  }
+
+  .logo {
+    margin-inline-end: 0;
+  }
+
+  .lang {
+    justify-self: end;
+  }
+}

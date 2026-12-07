@@ -1,0 +1,359 @@
+/* ---------- Section heads ---------- */
+
+.titleBlock {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--cobalt-text);
+  font: 500 13px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.eyebrow:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* ---------- 1. How to start with us ---------- */
+
+.start {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .start {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+}
+
+.startStep {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+/* The way on to the next step: below on phones, beside on wide screens (toward the reading direction). */
+.startStep:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-1 * var(--space-8) / 2 - 5px);
+  left: calc(50% - 6px);
+  width: 10px;
+  height: 10px;
+  border-bottom: 1.5px solid var(--cobalt);
+  border-right: 1.5px solid var(--cobalt);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 900px) {
+  .startStep:not(:last-child)::after {
+    top: calc(50% - 5px);
+    bottom: auto;
+    left: auto;
+    right: calc(-1 * var(--space-12) / 2 - 5px);
+    transform: rotate(-45deg);
+  }
+
+  :global(html[dir="rtl"]) .startStep:not(:last-child)::after {
+    right: auto;
+    left: calc(-1 * var(--space-12) / 2 - 5px);
+    transform: rotate(135deg);
+  }
+}
+
+/* The stages a request goes through, as a small track. */
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+
+.stages li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  counter-increment: stage;
+}
+
+.stages li::before {
+  content: counter(stage);
+  color: var(--cobalt-text);
+  font: 500 12px var(--font-mono);
+}
+
+.stages li:last-child {
+  border-color: var(--cobalt);
+}
+
+.startNum {
+  color: var(--cobalt-text);
+  font: 500 14px var(--font-mono);
+}
+
+.startTitle {
+  margin: 0;
+  font: 700 22px / 1.3 var(--font-display);
+}
+
+.startTitle:lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+.startBody {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+
+.choice:hover {
+  border-color: var(--cobalt);
+  background: rgba(53, 80, 255, 0.05);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choiceUnit {
+  color: var(--ink-muted);
+  font: 500 12px var(--font-mono);
+  white-space: nowrap;
+}
+
+/* ---------- Diagrams ---------- */
+
+.figure {
+  position: relative;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  background-image: radial-gradient(rgba(18, 19, 17, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (min-width: 900px) {
+  .figure {
+    padding: var(--space-8);
+  }
+
+  .figure[data-flow="steps"] {
+    padding-block-start: var(--space-8);
+  }
+}
+
+.figure[data-flow="steps"] {
+  padding-block-start: var(--space-6);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wide {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .wide {
+    display: block;
+  }
+
+  .tall {
+    display: none;
+  }
+}
+
+/* On a phone the tall diagram keeps to a readable width. */
+.tall {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.route {
+  fill: none;
+  stroke: none;
+}
+
+.card,
+.wire,
+.soft {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card {
+  fill: var(--bone);
+  stroke: rgba(18, 19, 17, 0.3);
+  stroke-width: 1.25;
+  transition:
+    fill 0.45s ease-out,
+    stroke 0.45s ease-out;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.6;
+}
+
+.soft {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.title,
+.body,
+.num,
+.wireLabel {
+  pointer-events: none;
+}
+
+.title {
+  fill: var(--graphite);
+  font: 600 16px var(--font-display);
+}
+
+.body {
+  fill: #5b5a53;
+  font: 400 13.5px var(--font-text);
+}
+
+.num {
+  fill: var(--cobalt);
+  font: 500 14px var(--font-mono);
+}
+
+.wireLabel {
+  fill: var(--cobalt);
+  font: 500 13px var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--surface-raised);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+
+.title:lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+.body:lang(ar),
+.wireLabel:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.wireLabel:lang(ar) {
+  font-size: 13.5px;
+}
+
+.tall .title {
+  font-size: 15px;
+}
+
+.tall .body {
+  font-size: 13px;
+}
+
+/* ---------- Drawing in (FlowPlay) ---------- */
+
+.figure[data-flow-ready] path[data-o] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.figure[data-flow-ready] .card:not([data-on]) {
+  fill: transparent;
+}
+
+.figure[data-flow-ready] text {
+  opacity: 0;
+  transform: translateY(4px);
+  transform-box: fill-box;
+  transition:
+    opacity 0.35s var(--ease-snap, ease-out),
+    transform 0.45s var(--ease-snap, ease-out);
+}
+
+.figure[data-flow-ready] text[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A card a request has reached. */
+.figure .card[data-lit] {
+  fill: #e9ebfb;
+  stroke: var(--cobalt);
+  transition-duration: 0.15s;
+}
+
+.figure :global(.flow-packet) {
+  fill: var(--cobalt);
+}
+
+.figure :global(.flow-halo) {
+  fill: rgba(53, 80, 255, 0.2);
+}
+
+.note {
+  margin-block-start: var(--space-4);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.more {
+  margin: var(--space-12) 0 0;
+  text-align: center;
+}

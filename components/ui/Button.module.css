@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: 600 15px/1.2 var(--font-text);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* A press you can feel: the button gives a little under the finger or click. */
+.button:active:not([disabled]) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button[disabled],
+.button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--graphite));
+}
+
+.secondary {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+}
+
+.secondary:hover {
+  background: color-mix(in srgb, var(--surface-inverse) 85%, var(--surface));
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.ghost:hover {
+  border-color: var(--ink);
+}
+
+.sm {
+  min-height: 36px;
+  padding: var(--space-2) var(--space-4);
+  font-size: 14px;
+}

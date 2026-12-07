@@ -1,0 +1,594 @@
+/*
+ * Global styles. Tokens come from tokens.css (a copy of hq/brand/for-tokens.css).
+ * Component styles live next to each component as CSS Modules.
+ * Use logical properties (inline/block) only, so one stylesheet serves RTL and LTR.
+ */
+
+:root {
+  /* next/font gives each family a hashed name; point the brand families at them. */
+  --font-display: var(--font-inter-tight), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-text: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --content-max: 1240px;
+  --gutter: clamp(var(--space-4), 4vw, var(--space-8));
+  --section-space: var(--space-12);
+
+  /* The company page: signal leads. FOR Academy sections switch to gold with data-accent. */
+  --accent: var(--signal);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-space: var(--space-16);
+  }
+}
+
+/* A band that flips to graphite: the brand's dark values, applied locally. */
+[data-surface="dark"] {
+  --surface: var(--graphite);
+  --surface-raised: #1c1d1a;
+  --surface-inverse: var(--bone);
+  --ink: #ece9e1;
+  --ink-muted: #a3a094;
+  --ink-inverse: var(--graphite);
+  --line: #34362f;
+  --line-strong: #6e6b62;
+  --signal-text: #ff7a55;
+  --academy-text: #e8b653;
+  --focus: var(--bone);
+  --success: #7cc79a;
+  --danger: #ff8a7a;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Start and end edges for transform-origin, which has no logical keyword. */
+:root {
+  --origin-start: left;
+  --origin-end: right;
+  /* Sign of a move that comes in from the start edge. */
+  --from-start: -1;
+}
+
+html[dir="rtl"] {
+  --origin-start: right;
+  --origin-end: left;
+  --from-start: 1;
+}
+
+[data-accent="academy"] {
+  --accent: var(--academy-gold);
+}
+
+[data-accent="signal"] {
+  --accent: var(--signal);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keep anchored sections clear of the sticky header. */
+  scroll-padding-block-start: 96px;
+}
+
+@media (min-width: 900px) {
+  html {
+    scroll-padding-block-start: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+/*
+ * Arabic pages: every family resolves to IBM Plex Sans Arabic first (Latin falls
+ * through to Inter). Components reset negative tracking with :lang(ar).
+ * Arabic body runs one size larger and looser (ar-body).
+ */
+html[lang="ar"] {
+  --font-display: var(--font-arabic);
+  --font-text: var(--font-arabic);
+}
+
+html[lang="ar"] body {
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Anchored sections land with a little air above them. */
+[id] {
+  scroll-margin-block-start: var(--space-4);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section + .section:not([data-surface]) {
+  border-block-start: 1px solid var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--graphite);
+  color: var(--bone);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Blueprint grid: bone at 5% on graphite. */
+.blueprint {
+  background-color: var(--graphite);
+  background-image:
+    linear-gradient(rgba(242, 239, 231, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 239, 231, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/*
+ * Motion. Everything here is decoration on top of a complete static page, and all
+ * of it is off under prefers-reduced-motion. The logo bar blinks only in heroes.
+ *
+ * One vocabulary for the whole site: three durations and two curves. Only
+ * transform and opacity move (the compositor does the work, so nothing stutters),
+ * and looping animations stop while they are off screen ([data-offscreen]).
+ */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.3, 0, 0.1, 1);
+  /* Arrivals: quick off the mark, settles firmly. */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.16s;
+  --dur: 0.32s;
+  --dur-slow: 0.5s;
+}
+
+/* Off screen, looping animations hold still: no paint, no battery. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after,
+[data-covered] *,
+[data-covered] *::before,
+[data-covered] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Page arrival: the bar runs across the top edge (the blank opens), then fades. */
+.page-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 20;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start, left);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-bar {
+    animation: page-bar 0.9s var(--ease-draw) both;
+  }
+}
+
+/*
+ * Sections hand over to each other (SectionStack): each holds still at its end
+ * while the next slides over it and it sinks into the graphite stage behind.
+ * Sticky only once the script has measured the offsets.
+ */
+html[data-stack] main {
+  background: var(--graphite);
+}
+
+html[data-motion] main > section {
+  position: relative;
+}
+
+html[data-stack] main > section[data-hold] {
+  position: sticky;
+}
+
+:where(html[data-stack] main > section) {
+  background-color: var(--surface);
+}
+
+/* The darkening: a graphite veil over the held section (opacity only). */
+@property --cover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+html[data-stack] main > section[data-hold]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--graphite);
+  opacity: var(--cover);
+  pointer-events: none;
+}
+
+/*
+ * Arrivals (SectionMotion sets data-in). Each kind of thing has its own move,
+ * all from one vocabulary, so the site never repeats one effect everywhere:
+ * - the section's top edge is drawn across as a line (the blank opens),
+ * - its title rises out from behind that line,
+ * - text simply fades in after it,
+ * - list bars draw themselves, numbers count up (SectionMotion),
+ * - cards travel up with the scroll itself, each a beat after the last.
+ * Hidden only once the script runs and only below the first screen, so no
+ * content waits on JavaScript and the first paint is never held back.
+ */
+html[data-motion] main section:not([data-in]) :is(.container > *, .container > * > *, .reveal) {
+  opacity: 0;
+}
+
+/* Default: a short, firm rise, one part after another. */
+main section[data-in="go"] :is(.container > *, .container > * > *, .reveal) {
+  animation: rise var(--dur-slow) var(--ease-snap) backwards;
+  animation-delay: calc(120ms + var(--k, 0) * 60ms + var(--n, 0) * 50ms);
+  /* An arrival always finishes, even if the section has already scrolled away. */
+  animation-play-state: running !important;
+}
+
+/* The line: drawn along the section's top edge, then it hands over to the hairline. */
+html[data-motion] main > section::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start, left);
+  pointer-events: none;
+}
+
+main > section[data-in="go"]::before {
+  animation: line 0.7s var(--ease-draw) both;
+  animation-play-state: running !important;
+}
+
+/* The title rises out from behind the line. */
+main section[data-in="go"] .section-title {
+  animation: unmask 0.55s var(--ease-snap) backwards;
+  animation-delay: 0.08s;
+}
+
+/* Statements and answers slide in from the start edge. */
+main section[data-in="go"] li.reveal,
+main section[data-in="go"] .container > * > details {
+  animation: slide-in var(--dur-slow) var(--ease-snap) backwards;
+  animation-delay: calc(150ms + var(--n, 0) * 70ms);
+}
+
+/* Spec cells open like the blank: wiped in from the start edge. */
+main section[data-in="go"] .container > dl > div {
+  animation: wipe 0.5s var(--ease-draw) backwards;
+  animation-delay: calc(150ms + var(--n, 0) * 70ms);
+}
+
+html[dir="rtl"] main section[data-in="go"] .container > dl > div {
+  animation-name: wipe-rtl;
+}
+
+/*
+ * The section already on the first screen under the hero arrives with the
+ * page itself (CSS only: no wait for the script).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  main > section:nth-child(3):not([data-in="go"]) :is(.container > *, .container > * > *, .reveal) {
+    animation: rise var(--dur-slow) var(--ease-snap) backwards;
+    animation-delay: calc(300ms + var(--k, 0) * 60ms + var(--n, 0) * 50ms);
+  }
+}
+
+/* List bars draw themselves, one after another. */
+html[data-motion] main section li.reveal::before {
+  transform-origin: var(--origin-start, left);
+}
+
+main section[data-in="go"] li.reveal::before {
+  animation: bar 0.35s var(--ease-draw) backwards;
+  animation-delay: calc(250ms + var(--n, 0) * 70ms);
+  animation-play-state: running !important;
+}
+
+/* Cards travel up with the scroll, each a beat behind the one before. */
+@supports (animation-timeline: view()) {
+  html[data-motion] main section[data-in="go"] .scroll-rise {
+    opacity: 1;
+    animation-name: travel !important;
+    animation-duration: auto !important;
+    animation-timing-function: linear !important;
+    animation-fill-mode: both !important;
+    animation-delay: 0s !important;
+    /* Tied to the scroll, so the off-screen pause must not hold it back. */
+    animation-play-state: running !important;
+    animation-timeline: view() !important;
+    animation-range: entry calc(var(--lag, 0) * 12%) cover calc(25% + var(--lag, 0) * 6%) !important;
+  }
+
+  /* Side by side, each card trails the one before; stacked on a phone, none. */
+  @media (min-width: 900px) {
+    .scroll-rise {
+      --lag: var(--n, 0);
+    }
+  }
+
+  /* Their row is already in place: the cards themselves do the arriving. */
+  html[data-motion] main section .container > :has(> .scroll-rise) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+.container > :nth-child(2) {
+  --k: 1;
+}
+.container > :nth-child(3) {
+  --k: 2;
+}
+.container > :nth-child(4) {
+  --k: 3;
+}
+.container > :nth-child(n + 5) {
+  --k: 4;
+}
+:is(ul, ol, dl, div) > :nth-child(2) {
+  --n: 1;
+}
+:is(ul, ol, dl, div) > :nth-child(3) {
+  --n: 2;
+}
+:is(ul, ol, dl, div) > :nth-child(4) {
+  --n: 3;
+}
+:is(ul, ol, dl, div) > :nth-child(5) {
+  --n: 4;
+}
+:is(ul, ol, dl, div) > :nth-child(6) {
+  --n: 5;
+}
+:is(ul, ol, dl, div) > :nth-child(n + 7) {
+  --n: 6;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--from-start, -1) * 56px));
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes line {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes unmask {
+  from {
+    clip-path: inset(100% -0.2em -0.4em -0.2em);
+    transform: translateY(0.7em);
+  }
+  to {
+    clip-path: inset(-0.4em -0.2em -0.4em -0.2em);
+    transform: none;
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes travel {
+  from {
+    opacity: 0;
+    transform: translateY(96px);
+  }
+}
+
+@keyframes page-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* A text link that carries the bar: it extends on hover. */
+.bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar-link::after {
+  content: "";
+  width: 20px;
+  height: 3px;
+  background: currentColor;
+  transition: width 0.3s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.bar-link:hover::after {
+  width: 44px;
+}
+
+/* Section titles shared by every page. */
+.section-title {
+  font: 700 clamp(26px, 3.4vw, 38px) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-title:lang(ar) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.section-intro {
+  max-width: 44ch;
+  color: var(--ink-muted);
+  font-size: 17px;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-end: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: var(--space-16);
+    margin-block-end: var(--space-16);
+  }
+
+  .section-head .section-intro {
+    justify-self: end;
+  }
+}
+
+/* Home intro film: the header logo waits while the film's large FOR is on its way to it. */
+html[data-film-logo-away] [data-site-logo] img {
+  opacity: 0;
+}
+
+/* The signup page is a focused flow: the site header steps aside (its panel has the way out). */
+body:has(.join-page) > header,
+body:has(.join-page) header:first-of-type {
+  display: none;
+}

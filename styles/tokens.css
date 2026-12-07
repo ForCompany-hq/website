@@ -1,0 +1,77 @@
+/* FOR — design tokens as CSS variables, generated from project/tokens.json. Load with components/bundle.css. */
+:root{
+  --graphite:#121311;
+  --bone:#F2EFE7;
+  --signal:#FF4B1F;
+  --academy-gold:#E2A93B;
+  --cobalt:#3550FF;
+  --slate:#2A2C28;
+  --stone:#8B887E;
+  --mist:#D9D5CA;
+  --surface:#F2EFE7;
+  --surface-raised:#FAF8F3;
+  --surface-inverse:#121311;
+  --ink:#121311;
+  --ink-muted:#5E5B53;
+  --ink-inverse:#F2EFE7;
+  --line:#D9D5CA;
+  --line-strong:#8B887E;
+  --accent:var(--signal);
+  --on-accent:#121311;
+  --signal-text:#B8330E;
+  --academy-text:#80570A;
+  --cobalt-text:#3550FF;
+  --focus:#121311;
+  --success:#24683F;
+  --danger:#A3261B;
+  --font-display:"Inter Tight", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-text:"Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic:"IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+  --font-serif:"Instrument Serif", Georgia, serif;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-24:96px;
+  --radius-0:0px;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-pill:999px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --surface:#121311;
+  --surface-raised:#1C1D1A;
+  --surface-inverse:#F2EFE7;
+  --ink:#ECE9E1;
+  --ink-muted:#A3A094;
+  --ink-inverse:#121311;
+  --line:#34362F;
+  --line-strong:#6E6B62;
+  --signal-text:#FF7A55;
+  --academy-text:#E8B653;
+  --cobalt-text:#8A98FF;
+  --focus:#F2EFE7;
+  --success:#7CC79A;
+  --danger:#FF8A7A;
+}}
+:root[data-theme="dark"]{
+  --surface:#121311;
+  --surface-raised:#1C1D1A;
+  --surface-inverse:#F2EFE7;
+  --ink:#ECE9E1;
+  --ink-muted:#A3A094;
+  --ink-inverse:#121311;
+  --line:#34362F;
+  --line-strong:#6E6B62;
+  --signal-text:#FF7A55;
+  --academy-text:#E8B653;
+  --cobalt-text:#8A98FF;
+  --focus:#F2EFE7;
+  --success:#7CC79A;
+  --danger:#FF8A7A;
+}

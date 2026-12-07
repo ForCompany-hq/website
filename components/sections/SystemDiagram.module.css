@@ -1,0 +1,109 @@
+.grid {
+  display: grid;
+  /* minmax(0, …): the drawing must not widen the column past a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.figure {
+  margin: 0;
+}
+
+.layer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--cobalt);
+  border-radius: var(--radius-sm);
+}
+
+.layer[data-depth="0"] {
+  padding: var(--space-4);
+}
+
+.label {
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.model {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 140px);
+  min-height: 56px;
+  margin-block: var(--space-4);
+  background: var(--bone);
+  color: var(--graphite);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-16);
+  }
+
+  .layer {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+}
+
+/* As it scrolls in, the layers close in on the model, outside first. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .layer,
+    .model {
+      animation: settle linear both;
+      animation-timeline: view();
+    }
+
+    .layer[data-depth="0"] {
+      animation-range: entry 0% cover 30%;
+    }
+
+    .layer[data-depth="1"] {
+      animation-range: entry 10% cover 34%;
+    }
+
+    .layer[data-depth="2"] {
+      animation-range: entry 20% cover 38%;
+    }
+
+    .layer[data-depth="3"] {
+      animation-range: entry 30% cover 42%;
+    }
+
+    .model {
+      animation-name: model;
+      animation-range: entry 40% cover 46%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    border-color: transparent;
+    padding-inline: var(--space-12);
+  }
+}
+
+@keyframes model {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* The layers start scaled out before they settle; keep that inside the section. */
+.section {
+  overflow-x: clip;
+}

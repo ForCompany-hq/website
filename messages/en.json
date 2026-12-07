@@ -1,0 +1,704 @@
+{
+  "meta": {
+    "title": "FOR — Applied intelligence, properly engineered",
+    "description": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, and teach how they're built. Starting with FOR Academy."
+  },
+  "pages": {
+    "home": {
+      "title": "FOR — Applied intelligence, properly engineered",
+      "description": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, and teach how they're built. Starting with FOR Academy."
+    },
+    "academy": {
+      "title": "FOR Academy — Learn AI by building real systems",
+      "description": "Learn AI by building real systems, not just theory. Join the waitlist and we'll tell you when the first course is out."
+    },
+    "course": {
+      "title": "Python and AI Engineering — FOR Academy",
+      "description": "The first FOR Academy course: from your first line of code to an AI app deployed on the internet. 16 chapters and 16 projects, taught in Arabic."
+    },
+    "tech": {
+      "title": "FOR Tech — AI and automation for companies",
+      "description": "FOR Tech: business automation, smart assistants on company data, and custom AI solutions. Coming soon."
+    },
+    "how": {
+      "title": "How we work — FOR",
+      "description": "How to start with FOR in three steps, and the FOR Tech method for delivering software projects."
+    },
+    "about": {
+      "title": "About FOR",
+      "description": "FOR is a preposition, not an acronym. An engineering-driven company for applied intelligence, and what we believe."
+    },
+    "contact": {
+      "title": "Contact FOR",
+      "description": "Contact FOR: email, social accounts, and the Academy waitlist."
+    },
+    "privacy": {
+      "title": "Privacy at FOR",
+      "description": "What the FOR website stores about you, why, where, and how to have it deleted."
+    },
+    "join": {
+      "title": "Reserve your seat — FOR Academy",
+      "description": "Join the waitlist for the first FOR Academy course: your email, field, stage and where you want to get to. One minute."
+    }
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "now": "Starting now",
+    "later": "Soon"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "FOR, home",
+    "academy": "FOR Academy",
+    "tech": "FOR Tech",
+    "how": "How we work",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Academy waitlist",
+    "switchText": "ع",
+    "switchLabel": "العربية",
+    "switchLang": "ar"
+  },
+  "hero": {
+    "drawing": "The FOR logo as a technical drawing: cap height 1.00, a gap of 0.10, and the bar, 0.54 wide, on the baseline.",
+    "spec": {
+      "cap": "CAP 1.00",
+      "gap": "GAP 0.10",
+      "slot": "FOR ___",
+      "bar": "BAR 0.54",
+      "baseline": "BASELINE"
+    },
+    "film": {
+      "title": "FOR is an engineering-driven technology company for applied intelligence",
+      "transcript": "Transcript of the intro film",
+      "play": "Play the intro film",
+      "pause": "Pause the intro film",
+      "company": "An engineering-driven technology company for applied intelligence.",
+      "units": "FOR Academy · FOR Tech",
+      "plan": ["FOR", "Plan v1", "2026"],
+      "academy": {
+        "tag": "FOR Academy · starting now",
+        "title": "Students come in with a question and leave with a project that works.",
+        "body": "For university students, graduates, and anyone growing their skills.",
+        "steps": ["Why", "How", "Build", "Limits"],
+        "exit": "Job market"
+      },
+      "tech": {
+        "tag": "FOR Tech · Soon",
+        "title": "We sit with the client, understand the problem, and build the solution.",
+        "body": "For small and medium-sized companies and startups.",
+        "services": ["Business automation", "Smart assistants", "Custom solutions"],
+        "client": "Client"
+      }
+    }
+  },
+  "completion": {
+    "lead": "Everything we build is for",
+    "items": {
+      "problem": "a real problem.",
+      "people": "the people who depend on it.",
+      "students": "students who want to build."
+    }
+  },
+  "approach": {
+    "title": "How FOR works",
+    "intro": "One way of working, from the first question to the thing that runs.",
+    "now": "We start here",
+    "steps": {
+      "problem": {
+        "name": "Problem",
+        "body": "We start from a real problem, not from a tool."
+      },
+      "system": {
+        "name": "System",
+        "body": "We build a system that solves it, with the care of real infrastructure: understood and tested."
+      },
+      "lesson": {
+        "name": "Lesson",
+        "body": "We teach how it was built, including where it fails."
+      },
+      "product": {
+        "name": "Product",
+        "body": "What repeats becomes a product."
+      }
+    }
+  },
+  "units": {
+    "title": "Two units. One way of working.",
+    "academy": {
+      "body": "Practical teaching for building AI and automation systems, in Arabic.",
+      "link": "Visit the Academy"
+    },
+    "tech": {
+      "body": "Business automation, smart assistants on company data, and custom AI solutions.",
+      "note": "Coming soon.",
+      "link": "About FOR Tech"
+    }
+  },
+  "beliefs": {
+    "title": "What we believe",
+    "items": {
+      "component": "AI is a component, not a product. It needs engineering around it to be useful.",
+      "model": "The hard part is rarely the model. It is data, workflow, integration and trust.",
+      "drudgery": "Automation should remove drudgery, not judgment.",
+      "fundamentals": "The field changes fast; fundamentals change slowly. We invest in fundamentals.",
+      "limits": "We say what a system can't do as clearly as what it can."
+    },
+    "link": "More about FOR"
+  },
+  "academy": {
+    "hero": {
+      "title": "Learn AI by building real systems.",
+      "lead": "Not just theory. Every lesson ends with something that works.",
+      "primary": "Reserve your seat",
+      "youtube": "Watch on YouTube",
+      "drawing": "The FOR logo as a technical drawing, with the Academy's gold bar in its slot."
+    },
+    "lesson": {
+      "title": "How a lesson runs",
+      "intro": "The same order in every lesson, from the question to something that runs.",
+      "steps": {
+        "why": {
+          "name": "Why",
+          "body": "What the problem is, and why it needs solving."
+        },
+        "how": {
+          "name": "How",
+          "body": "The idea and the tools, from the ground up."
+        },
+        "build": {
+          "name": "Build",
+          "body": "We build it together until it runs."
+        },
+        "limits": {
+          "name": "Where it fails",
+          "body": "Honestly: the limits of the tool and the system."
+        }
+      }
+    },
+    "specTitle": "At a glance",
+    "specLabel": "FOR Academy at a glance",
+    "fields": {
+      "for": {
+        "key": "For",
+        "value": "University students, graduates, and anyone developing their own skills."
+      },
+      "course": {
+        "key": "First course",
+        "value": "Python and AI Engineering.",
+        "note": "16 chapters, 128 episodes and 16 projects. In preparation; the date will be announced here."
+      },
+      "output": {
+        "key": "Output",
+        "value": "Every lesson ends with something that runs."
+      },
+      "order": {
+        "key": "Order",
+        "value": "Why before how. Then the parts connect into a system."
+      },
+      "honesty": {
+        "key": "Honesty",
+        "value": "Where tools work, and where they fail."
+      },
+      "language": {
+        "key": "Language",
+        "value": "Arabic. Technical terms stay in English, as you'll meet them at work."
+      }
+    },
+    "audience": {
+      "title": "Who it's for",
+      "items": {
+        "student": "If you're a university student who wants to build real AI systems, not just read about them, this is for you.",
+        "graduate": "If you've graduated and want to turn what you learned into something that works, this is for you.",
+        "growth": "If you want to grow your skills and understand how these systems are built from the ground up, this is for you."
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "when": {
+          "q": "When does the first course start?",
+          "a": "No date yet. Join the waitlist and you'll hear first."
+        },
+        "price": {
+          "q": "Is it free or paid?",
+          "a": "Paid, with its first episodes free. We will state the price clearly before the course opens."
+        },
+        "language": {
+          "q": "In what language?",
+          "a": "Arabic. Technical terms stay in English, as you'll meet them at work."
+        },
+        "who": {
+          "q": "Do I need to be a programmer?",
+          "a": "No. The first course starts from zero and needs no prior experience; maths is kept to a minimum and explained when needed."
+        }
+      }
+    },
+    "map": {
+      "label": "THE TRACK · PROPOSED",
+      "title": "The AI Engineer track",
+      "intro": "Several courses, one level each. We start with the first; each level opens the next.",
+      "first": {
+        "code": "COURSE 01",
+        "name": "Python and AI Engineering",
+        "status": "In preparation"
+      },
+      "locked": {
+        "code": "COURSE {n}",
+        "status": "Announced later",
+        "aria": "Locked, announced later"
+      },
+      "goal": {
+        "label": "WHERE IT LEADS",
+        "name": "AI Engineer"
+      },
+      "note": "The track is still being planned; the number and names of courses may change."
+    },
+    "course": {
+      "code": "COURSE 01",
+      "status": "In preparation",
+      "title": "Python and AI Engineering",
+      "subtitle": "From your first line of code to an AI app deployed on the internet.",
+      "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
+      "price": "A paid course; the first episodes are free.",
+      "more": "See the course page and full syllabus",
+      "seat": {
+        "title": "Reserve your seat",
+        "body": "No payment. Leave your email and we will tell you when the course opens."
+      }
+    }
+  },
+  "waitlist": {
+    "title": "The first course is in the works.",
+    "body": "Reserve your seat and we'll tell you when it's out. One minute: your email, your field, and where you want to get to.",
+    "label": "Email",
+    "placeholder": "name@example.com",
+    "submit": "Notify me",
+    "submitting": "Sending…",
+    "success": "Done. We'll let you know.",
+    "successPrefix": "Saved:",
+    "invalid": "Enter a valid email, like name@example.com.",
+    "error": "We couldn't save your email just now. Try again in a moment.",
+    "errorPrefix": "Error:",
+    "privacy": "We store only your email, the page language and the time, and only use them to tell you about the Academy.",
+    "honeypot": "Leave this field empty",
+    "privacyLink": "How we handle your email",
+    "cta": "Reserve your seat"
+  },
+  "tech": {
+    "hero": {
+      "soon": "Coming soon",
+      "title": "AI and automation, inside your work.",
+      "lead": "FOR Tech builds systems that work for companies: automation for repeated work, smart assistants that know the company's data, and solutions designed around the problem.",
+      "cta": "Tell us about your problem",
+      "drawing": "The FOR logo as a technical drawing, with the bar's slot waiting: FOR Tech is coming soon."
+    },
+    "areas": {
+      "title": "What we build",
+      "intro": "For small and medium-sized companies and startups.",
+      "items": {
+        "automation": {
+          "name": "Business automation",
+          "body": "Tasks that repeat every day get done on their own, and tools that work apart get connected.",
+          "examples": [
+            "Processing invoices and orders",
+            "Reports prepared automatically",
+            "Connecting tools and systems"
+          ]
+        },
+        "assistants": {
+          "name": "Smart assistants on company data",
+          "body": "An assistant that answers from the company's documents and data, cites its source, and works within clear permissions.",
+          "examples": [
+            "Searching documents and policies",
+            "Answering team or customer questions",
+            "Summarising and extracting information"
+          ]
+        },
+        "custom": {
+          "name": "Custom solutions",
+          "body": "A problem unlike any other? We understand it first, then design and build the solution.",
+          "examples": [
+            "An assessment: is AI the answer at all",
+            "A prototype before full investment",
+            "A complete system running in your environment"
+          ]
+        }
+      }
+    },
+    "steps": {
+      "title": "How we work",
+      "intro": "From a real problem to a system that works, in clear steps.",
+      "items": {
+        "understand": {
+          "name": "Understand the problem",
+          "body": "We start from the work itself: what repeats, where time is lost, and what it costs."
+        },
+        "decide": {
+          "name": "Choose the right solution",
+          "body": "Sometimes simple automation is enough, without AI. We say so plainly before we build."
+        },
+        "build": {
+          "name": "Build and connect",
+          "body": "We build the system, connect it to your tools and data, and test it on real cases."
+        },
+        "deliver": {
+          "name": "Deliver and measure",
+          "body": "We hand over a documented system, with a clear way to measure that it actually works."
+        }
+      }
+    },
+    "diagram": {
+      "title": "The model is the small part.",
+      "body": "AI is a component, not a product. Most of the work is around it: the data it reads, the workflow it lives in, the systems it connects to, and the trust people can put in it.",
+      "trust": "Trust",
+      "integration": "Integration",
+      "workflow": "Workflow",
+      "data": "Data",
+      "model": "Model"
+    },
+    "status": {
+      "title": "FOR Tech is coming soon.",
+      "body": "We are preparing the unit now. If you have repeated work you want automated, or data you want to ask questions of, send us a short description of the problem.",
+      "link": "Write to us"
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "FOR is a preposition, not an acronym.",
+      "lead": "Everything we build is for someone, and for a real problem. That's the name, and it's the rule we work by."
+    },
+    "what": {
+      "title": "What we do",
+      "body": "FOR is an engineering-driven technology company for applied intelligence. We turn real problems into working intelligent systems, teach how they are built, and turn the solutions that repeat into products."
+    },
+    "stage": {
+      "title": "Where we are",
+      "body": "FOR is at its foundation stage. FOR Academy is in preparation, and FOR Tech is coming soon. There are no clients or results to show yet, and we won't invent any."
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For anything about FOR, the Academy, or a future FOR Tech project.",
+    "email": {
+      "title": "Email",
+      "pending": "Coming soon"
+    },
+    "academy": {
+      "title": "Waiting for the first course?",
+      "body": "Reserve your seat in the first course and we'll tell you when it's out.",
+      "link": "Reserve your seat"
+    },
+    "social": {
+      "title": "Follow"
+    },
+    "form": {
+      "title": "Write to us here",
+      "intro": "Your message comes straight to our inbox, and we reply to your email.",
+      "name": "Name",
+      "email": "Your email",
+      "emailPlaceholder": "name@example.com",
+      "topic": "What is it about?",
+      "topics": {
+        "academy": "FOR Academy",
+        "tech": "A project for your company (FOR Tech)",
+        "partnership": "Partnership",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Write what you'd like to say…",
+      "count": "{n} of {max}",
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email, like name@example.com.",
+      "submit": "Send message",
+      "submitting": "Sending…",
+      "privacy": "We use your name, email and message only to reply to you.",
+      "success": {
+        "title": "Your message is in.",
+        "body": "We'll reply to your email soon."
+      },
+      "successPrefix": "Sent:",
+      "error": "We couldn't send your message just now. Try again shortly, or email us at {email}.",
+      "errorPrefix": "Error:",
+      "honeypot": "Leave this field empty"
+    }
+  },
+  "footer": {
+    "tagline": "Applied intelligence, properly engineered.",
+    "contact": "Contact",
+    "email": "Email",
+    "emailPending": "Coming soon",
+    "social": "Follow",
+    "youtube": "YouTube",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "logo": "FOR",
+    "copyright": "© 2026 FOR",
+    "company": "Company",
+    "units": "Units",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "What we store about you, why, and how to have it deleted.",
+    "store": {
+      "title": "What we store",
+      "body": "When you join the FOR Academy waitlist we store: your email, your field of study, your stage of study or work, your goal, and a description of a problem you want to solve if you write one, plus the language of the page and the time. When you write to us from the contact page we store your name, email, the topic and your message. We do not ask for your phone number."
+    },
+    "use": {
+      "title": "Why",
+      "body": "To tell you when the first FOR Academy course starts and to send Academy news, to understand who is signing up and what they need so we can shape the course, and to reply to your messages. We do not sell your data or share it with anyone for marketing."
+    },
+    "where": {
+      "title": "Where",
+      "body": "The data is kept in a Supabase database in Frankfurt, Germany. It cannot be read or changed from a browser; only the website's server writes to it. Contact-page messages are also sent to our inbox through the email service Resend."
+    },
+    "not": {
+      "title": "What we do not do",
+      "body": "The site uses no cookies, tracking or advertising tools. Our hosting service (Vercel) may keep short-lived technical logs, such as IP addresses, to run and protect the site. Course videos from YouTube only load when you press play; YouTube's privacy policy then applies."
+    },
+    "delete": {
+      "title": "Deleting your data",
+      "body": "Email us at {email} from the address you used, and we will delete your data."
+    },
+    "updated": "Last updated: 7 December 2026."
+  },
+  "coursePage": {
+    "code": "COURSE 01",
+    "status": "In preparation",
+    "facts": {
+      "chapters": "{n} chapters",
+      "episodes": "{n} episodes",
+      "projects": "{n} projects",
+      "language": "Taught in Arabic"
+    },
+    "price": "A paid course; its first episodes are free.",
+    "outcomes": {
+      "title": "What you will be able to do",
+      "intro": "Every skill here comes with a project you build yourself and publish on GitHub."
+    },
+    "path": {
+      "cta": "See the syllabus",
+      "title": "Syllabus",
+      "intro": "Four phases, each building on the one before. Open any chapter to see its episodes.",
+      "phase": "PHASE {n}",
+      "project": "Project",
+      "draft": "The syllabus is a draft ({v}) and may change before the course starts. How many episodes are free is not decided yet."
+    },
+    "why": {
+      "title": "What sets the course apart"
+    },
+    "who": {
+      "title": "Who it is for"
+    },
+    "seat": {
+      "title": "Reserve your seat",
+      "body": "No payment. Leave your email and we will tell you when the course opens and when the free episodes are out."
+    },
+    "how": {
+      "title": "How you follow the course",
+      "intro": "You watch every episode here on the course page, chapter by chapter.",
+      "watch": {
+        "title": "Start with the free episodes",
+        "body": "The first episodes are open to everyone on this page. Watch them and decide if the course is for you."
+      },
+      "unlock": {
+        "title": "Join and every episode opens",
+        "body": "Once you join, the rest of the episodes open on the same page, in the same order."
+      },
+      "build": {
+        "title": "Build the projects",
+        "body": "Every chapter ends with a project you build yourself and publish on GitHub. By the end you have a real portfolio."
+      }
+    },
+    "episodes": {
+      "free": "Free",
+      "freeChapter": "Free",
+      "locked": "Members",
+      "soon": "soon",
+      "play": "Play",
+      "minutes": "≈ {n} min",
+      "count": "{n} episodes",
+      "kinds": {
+        "theory": "Theory",
+        "practice": "Practice",
+        "project": "Project"
+      }
+    },
+    "trailer": {
+      "label": "Trailer for the Python and AI Engineering course",
+      "sound": "Play with sound",
+      "mute": "Mute",
+      "replay": "Watch again"
+    }
+  },
+  "join": {
+    "form": {
+      "email": {
+        "label": "Email",
+        "placeholder": "name@example.com",
+        "invalid": "Enter a valid email, like name@example.com.",
+        "legend": "Where should we tell you when the course starts?"
+      },
+      "field": {
+        "legend": "What do you study?",
+        "options": {
+          "computer_engineering": "Computer engineering",
+          "computer_science": "Computer science",
+          "information_systems": "Information systems",
+          "engineering": "Another engineering field",
+          "science": "Another science field",
+          "not_university": "Not at university",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Your field of study"
+      },
+      "stage": {
+        "legend": "Where are you now?",
+        "options": {
+          "years_1_2": "Year 1 or 2",
+          "years_3_4": "Year 3 or 4",
+          "years_5_plus": "Year 5 or later",
+          "graduate": "Graduate",
+          "employed": "Working",
+          "self_learning": "Learning on my own",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Where you are now"
+      },
+      "goal": {
+        "legend": "Where do you want to get to?",
+        "options": {
+          "ai_job": "A job as an AI engineer",
+          "own_project": "My own project or company",
+          "current_work": "Using AI in my current job",
+          "research": "Graduate study or research",
+          "understand": "Understanding how it works",
+          "other": "Other"
+        },
+        "otherPlaceholder": "Where you want to get to"
+      },
+      "required": "Pick one.",
+      "problem": {
+        "legend": "Is there a real problem you want to solve with AI?",
+        "hint": "Optional. Tell us in a couple of lines; it could become a project in the course.",
+        "label": "The problem",
+        "placeholder": "For example: a tool that summarises my lectures and writes practice questions.",
+        "count": "{n} of {max}"
+      },
+      "submit": "Reserve my seat",
+      "submitting": "Sending…",
+      "privacy": "We store your email, your answers, the page language and the time, and only use them to tell you about the course and to shape it. We don't ask for your name or phone number.",
+      "success": {
+        "title": "Your seat is on the list.",
+        "body": "We'll email you when the course starts. Thanks for your answers: we'll build on them.",
+        "link": "Back to the course page"
+      },
+      "successPrefix": "Saved:",
+      "error": "We couldn't sign you up just now. Try again in a moment.",
+      "errorPrefix": "Error:",
+      "honeypot": "Leave this field empty",
+      "otherRequired": "Write your answer.",
+      "nav": {
+        "next": "Next",
+        "back": "Back",
+        "skip": "Skip",
+        "progress": "{n} of {total}",
+        "keys": "or press Enter"
+      }
+    },
+    "side": {
+      "title": "Reserve your seat in the first course.",
+      "body": "Five short questions, one minute. We build the course on your answers, not on guesses.",
+      "course": "Course 01 · Python and AI Engineering",
+      "exit": "Back to the site"
+    },
+    "steps": {
+      "field": "Field",
+      "stage": "Stage",
+      "goal": "Goal",
+      "problem": "Problem",
+      "email": "Email"
+    }
+  },
+  "how": {
+    "hero": {
+      "title": "How we work",
+      "lead": "Three steps to start with us, and an engineering method in every project."
+    },
+    "start": {
+      "eyebrow": "For visitors",
+      "title": "How do I start?",
+      "intro": "Three steps, from the first click until your request is done.",
+      "steps": {
+        "choose": {
+          "title": "Choose where to go",
+          "body": "Tell us what you need, so your request reaches the right team."
+        },
+        "send": {
+          "title": "Send your details",
+          "body": "Through a short form on the site. We only ask what we need to understand your request.",
+          "link": "Open the contact form"
+        },
+        "follow": {
+          "title": "We act and follow up",
+          "body": "We review your request, reply, and keep you posted at every step until it is done.",
+          "stagesLabel": "Your request's stages",
+          "stages": ["Received", "In review", "Answered", "Done"]
+        }
+      },
+      "destinations": {
+        "tech": {
+          "name": "Request a technical project",
+          "unit": "FOR Tech"
+        },
+        "academy": {
+          "name": "Join a course",
+          "unit": "FOR Academy"
+        },
+        "support": {
+          "name": "A question or support",
+          "unit": "FOR"
+        }
+      },
+      "more": "How we work, in detail"
+    },
+    "method": {
+      "eyebrow": "The FOR Tech method",
+      "title": "How we deliver your software project",
+      "intro": "These are the phases inside every project we build for a client. They are separate from the steps to get in touch above.",
+      "loop": "Then round again, with what we learned",
+      "label": "FOR Tech project phases: understand, plan, design, build, test, deliver, follow up, then round again with what we learned.",
+      "phases": [
+        {
+          "name": "Understand",
+          "body": "the problem, the user"
+        },
+        {
+          "name": "Plan",
+          "body": "needs, priorities"
+        },
+        {
+          "name": "Design",
+          "body": "the system first"
+        },
+        {
+          "name": "Build",
+          "body": "in small stages"
+        },
+        {
+          "name": "Test",
+          "body": "with real cases"
+        },
+        {
+          "name": "Deliver",
+          "body": "running for real"
+        },
+        {
+          "name": "Follow up",
+          "body": "measure, improve"
+        }
+      ]
+    }
+  }
+}

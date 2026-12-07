@@ -1,0 +1,55 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Each belief opens on the bar: a statement that completes "FOR ___". */
+.item {
+  max-width: 36ch;
+  font: 600 clamp(19px, 2vw, 24px) / 1.35 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.item::before {
+  content: "";
+  display: block;
+  width: 27px;
+  height: 6px;
+  margin-block-end: var(--space-4);
+  background: var(--ink);
+}
+
+.item:lang(ar) {
+  max-width: 40ch;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 4fr 8fr;
+    gap: var(--space-16);
+  }
+
+  .head {
+    position: sticky;
+    inset-block-start: 112px;
+    align-self: start;
+  }
+
+  .list {
+    gap: var(--space-8);
+  }
+}

@@ -1,0 +1,100 @@
+.section {
+  overflow: hidden;
+}
+
+.sentence {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.lead {
+  color: var(--ink-muted);
+  font: 600 clamp(18px, 2vw, 22px) / 1.4 var(--font-display);
+}
+
+.slot {
+  --lh: 1.15em;
+  position: relative;
+  display: block;
+  height: var(--lh);
+  padding-block-end: 0.3em;
+  box-sizing: content-box;
+  overflow: hidden;
+  font: 700 clamp(20px, 5.6vw, 72px) / 1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.slot:lang(ar),
+:lang(ar) .slot {
+  --lh: 1.6em;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.words {
+  display: grid;
+}
+
+.word {
+  display: block;
+  height: var(--lh);
+  white-space: nowrap;
+}
+
+/* The blank: the logo's bar, on the baseline under the word. */
+.bar {
+  position: absolute;
+  inset-block-end: 0.12em;
+  inset-inline-start: 0;
+  width: 1.2em;
+  height: 0.13em;
+  background: var(--signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words {
+    animation: cycle 4.5s cubic-bezier(0.8, 0, 0.1, 1) infinite;
+  }
+
+  .bar {
+    animation: blank 1.5s cubic-bezier(0.8, 0, 0.1, 1) infinite;
+  }
+}
+
+/* Three words, then a copy of the first so the loop is seamless. */
+@keyframes cycle {
+  0%,
+  29% {
+    transform: translateY(0);
+  }
+  33%,
+  62% {
+    transform: translateY(calc(-1 * var(--lh)));
+  }
+  66%,
+  95% {
+    transform: translateY(calc(-2 * var(--lh)));
+  }
+  100% {
+    transform: translateY(calc(-3 * var(--lh)));
+  }
+}
+
+/* Between words the bar stretches open, then closes back to its seat. */
+@keyframes blank {
+  0%,
+  84% {
+    transform: scaleX(1);
+  }
+  92% {
+    transform: scaleX(3);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.bar {
+  transform-origin: var(--origin-start, left);
+}

@@ -1,0 +1,129 @@
+/* Paper for the drawings: bone with a faint cobalt grid, like an engineer's pad. */
+.figure {
+  position: relative;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--bone);
+  background-image:
+    linear-gradient(rgba(53, 80, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 80, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+@media (min-width: 900px) {
+  .figure {
+    padding: var(--space-8) var(--space-8);
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wide {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .wide {
+    display: block;
+  }
+
+  .tall {
+    display: none;
+  }
+}
+
+.ink,
+.accent,
+.soft {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink {
+  stroke: var(--cobalt);
+  stroke-width: 2.4;
+}
+
+.soft {
+  stroke: var(--cobalt);
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+
+/* The one signal stroke of a drawing. Never text: only a line. */
+.accent {
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+
+.title,
+.body,
+.tag,
+.num {
+  fill: var(--graphite);
+}
+
+.title {
+  font: 600 19px var(--font-display);
+}
+
+.body {
+  fill: #55554f;
+  font: 400 15px var(--font-text);
+}
+
+.tag,
+.num {
+  fill: var(--cobalt);
+  font: 500 13px var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.num {
+  font-size: 15px;
+}
+
+.title:lang(ar),
+.body:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.title:lang(ar) {
+  font-weight: 600;
+}
+
+.tall .title {
+  font-size: 17px;
+}
+
+.tall .body {
+  font-size: 14px;
+}
+
+.tall .tag {
+  font-size: 12px;
+}
+
+/* While SketchDraw runs, strokes start undrawn and words wait for their shape. */
+.figure[data-sketch-ready] path {
+  stroke-dasharray: 1 1;
+}
+
+.figure[data-sketch-ready] text {
+  transition: opacity 0.25s var(--ease-snap, ease-out);
+}
+
+/* Arabic in a label: Latin stays in the mono face, Arabic falls to Plex, letters joined. */
+.tag:lang(ar) {
+  font-family: var(--font-jetbrains-mono), var(--font-plex-arabic), sans-serif;
+  letter-spacing: 0;
+}

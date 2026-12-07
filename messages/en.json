@@ -633,5 +633,96 @@
       "problem": "Problem",
       "email": "Email"
     }
+  },
+  "how": {
+    "hero": {
+      "title": "How we work",
+      "lead": "We don't start with code. We start with the problem, go through every step a serious engineering team goes through, and draw the solution before we build it."
+    },
+    "steps": {
+      "title": "Seven steps, from a problem to a working system",
+      "intro": "Every project goes through the same steps, and each one ends with something the client can see.",
+      "loop": "Round again, with what we learned",
+      "label": "The seven steps: understand, plan, design, build, test, deliver, follow up and improve.",
+      "items": [
+        {
+          "name": "Understand",
+          "body": "the problem, the user"
+        },
+        {
+          "name": "Plan",
+          "body": "needs, priorities"
+        },
+        {
+          "name": "Design",
+          "body": "the system first"
+        },
+        {
+          "name": "Build",
+          "body": "in small stages"
+        },
+        {
+          "name": "Test",
+          "body": "with real cases"
+        },
+        {
+          "name": "Deliver",
+          "body": "running for real"
+        },
+        {
+          "name": "Follow up",
+          "body": "measure, improve"
+        }
+      ]
+    },
+    "design": {
+      "title": "Design the system",
+      "intro": "Before the first line of code we draw the whole system: where a request comes in, who decides, where the data lives, and when a person steps in. A drawing shows a problem while it is still cheap to fix.",
+      "note": "An illustrative example of a system that takes client requests and routes them. Not a delivered client project.",
+      "label": "Example: a client sends a request, the orchestrator understands it and routes it to the right agent and then the team, the status is kept in the database, and the reply reaches the client.",
+      "system": {
+        "client": {
+          "name": "Client",
+          "body": "website · WhatsApp"
+        },
+        "orchestrator": {
+          "name": "Orchestrator",
+          "tag": "routes every request",
+          "items": [
+            "Understands the request",
+            "Sends it to the right place",
+            "Tracks its status"
+          ]
+        },
+        "agents": [
+          {
+            "name": "Sales agent",
+            "body": "offers, projects",
+            "team": "Sales"
+          },
+          {
+            "name": "Training agent",
+            "body": "courses, sign-ups",
+            "team": "Training"
+          },
+          {
+            "name": "Hiring agent",
+            "body": "jobs, applications",
+            "team": "Hiring"
+          },
+          {
+            "name": "Support agent",
+            "body": "questions, issues",
+            "team": "Support"
+          }
+        ],
+        "teamWord": "team",
+        "database": {
+          "name": "Database",
+          "body": "clients · requests · status"
+        },
+        "reply": "Reply and updates"
+      }
+    }
   }
 }

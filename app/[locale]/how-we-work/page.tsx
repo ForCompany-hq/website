@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHero } from "@/components/sections/PageHero";
-import { StepsSketch, SystemSketch, type StepCopy, type SystemCopy } from "@/components/sections/HowSketch";
+import {
+  StepsSketch,
+  SystemSketch,
+  type StepCopy,
+  type SystemCopy,
+} from "@/components/sections/HowSketch";
 import { SketchDraw } from "@/components/ui/SketchDraw";
 import { setupPage, type PageParams } from "@/lib/page-setup";
 
@@ -29,7 +34,13 @@ export default async function HowWeWorkPage({ params }: { params: PageParams }) 
             </h2>
             <p className="section-intro">{t("steps.intro")}</p>
           </div>
-          <StepsSketch steps={steps} active={2} loop={t("steps.loop")} rtl={rtl} label={t("steps.label")} />
+          <StepsSketch
+            steps={steps}
+            active={2}
+            loop={t("steps.loop")}
+            rtl={rtl}
+            label={t("steps.label")}
+          />
         </div>
       </section>
       <section id="design" className="section" aria-labelledby="design-title">

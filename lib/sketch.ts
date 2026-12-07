@@ -84,13 +84,22 @@ function sketch(pts: Pt[], rand: () => number, closed: boolean, amp = 1.6, over 
     const { p, n } = at(pts, acc, s, closed);
     // The overshoot drifts outward, so the ends of a box do not meet exactly.
     const tail = closed && s > total ? (s - total) * 0.05 : 0;
-    const off = amp * Math.sin(phase + (waves * Math.PI * 2 * s) / total) + (rand() - 0.5) * amp * 0.5 + tail;
+    const off =
+      amp * Math.sin(phase + (waves * Math.PI * 2 * s) / total) + (rand() - 0.5) * amp * 0.5 + tail;
     out.push([p[0] + n[0] * off, p[1] + n[1] * off]);
   }
   return smooth(out);
 }
 
-function arc(cx: number, cy: number, rx: number, ry: number, from: number, to: number, steps = 8): Pt[] {
+function arc(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  from: number,
+  to: number,
+  steps = 8,
+): Pt[] {
   const pts: Pt[] = [];
   for (let i = 0; i <= steps; i++) {
     const a = from + ((to - from) * i) / steps;
@@ -100,7 +109,14 @@ function arc(cx: number, cy: number, rx: number, ry: number, from: number, to: n
 }
 
 /** A rounded box, drawn from its top start corner around and slightly past it. */
-export function box(x: number, y: number, w: number, h: number, rand: () => number, r = 16): string {
+export function box(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  rand: () => number,
+  r = 16,
+): string {
   const P = Math.PI;
   const pts: Pt[] = [
     ...arc(x + r, y + r, r, r, P, 1.5 * P, 4),

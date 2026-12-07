@@ -113,17 +113,131 @@
   font-size: 12px;
 }
 
-/* While SketchDraw runs, strokes start undrawn and words wait for their shape. */
-.figure[data-sketch-ready] path {
-  stroke-dasharray: 1 1;
-}
-
-.figure[data-sketch-ready] text {
-  transition: opacity 0.25s var(--ease-snap, ease-out);
-}
-
 /* Arabic in a label: Latin stays in the mono face, Arabic falls to Plex, letters joined. */
 .tag:lang(ar) {
   font-family: var(--font-jetbrains-mono), var(--font-plex-arabic), sans-serif;
+  letter-spacing: 0;
+}
+
+/* Routes are where requests travel: never drawn. */
+.route {
+  fill: none;
+  stroke: none;
+}
+
+/* Live drawing: strokes wait for the pen, words for their shape. */
+.figure[data-sketch-ready] path[data-o] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.figure[data-sketch-ready] text {
+  opacity: 0;
+  transform: translateY(5px);
+  transform-box: fill-box;
+  transition:
+    opacity 0.35s var(--ease-snap, ease-out),
+    transform 0.45s var(--ease-snap, ease-out);
+}
+
+.figure[data-sketch-ready] text[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A shape a request has reached: a wash of ink inside it. */
+.ink,
+.accent {
+  transition: fill 0.5s ease-out;
+}
+
+.figure path[data-lit] {
+  fill: rgba(53, 80, 255, 0.1);
+  transition-duration: 0.15s;
+}
+
+.figure :global(.sketch-nib) {
+  fill: var(--graphite);
+}
+
+.figure :global(.sketch-packet) {
+  fill: var(--cobalt);
+}
+
+.figure :global(.sketch-halo) {
+  fill: rgba(53, 80, 255, 0.18);
+}
+
+/* The request running through the system now, in the corner of the paper. */
+.ticker {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: 6px 12px;
+  border: 1px solid rgba(53, 80, 255, 0.25);
+  border-radius: 999px;
+  background: var(--bone);
+  color: var(--graphite);
+  font: 500 12px var(--font-mono);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.ticker:lang(ar) {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+}
+
+.figure[data-live] .ticker {
+  opacity: 1;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  animation: live-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.liveWord {
+  color: var(--cobalt-text);
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.request {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.18s ease-out;
+}
+
+.request[data-swap] {
+  opacity: 0;
+}
+
+@media (max-width: 899px) {
+  .figure:has(.ticker) {
+    padding-block-start: calc(var(--space-6) + 40px);
+  }
+}
+
+.liveWord:lang(ar) {
+  font-family: var(--font-arabic);
+  font-size: 12px;
   letter-spacing: 0;
 }

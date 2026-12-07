@@ -698,22 +698,26 @@
           {
             "name": "Sales agent",
             "body": "offers, projects",
-            "team": "Sales"
+            "team": "Sales",
+            "request": "A quote for a project"
           },
           {
             "name": "Training agent",
             "body": "courses, sign-ups",
-            "team": "Training"
+            "team": "Training",
+            "request": "When does the course start?"
           },
           {
             "name": "Hiring agent",
             "body": "jobs, applications",
-            "team": "Hiring"
+            "team": "Hiring",
+            "request": "A new job application"
           },
           {
             "name": "Support agent",
             "body": "questions, issues",
-            "team": "Support"
+            "team": "Support",
+            "request": "Can't sign in"
           }
         ],
         "teamWord": "team",
@@ -721,7 +725,8 @@
           "name": "Database",
           "body": "clients · requests · status"
         },
-        "reply": "Reply and updates"
+        "reply": "Reply and updates",
+        "live": "live"
       }
     }
   }

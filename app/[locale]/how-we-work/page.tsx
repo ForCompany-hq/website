@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { MethodFlow, StartSteps, SystemFlow } from "@/components/sections/HowFlow";
+import { MethodFlow, StartSteps } from "@/components/sections/HowFlow";
 import { PageHero } from "@/components/sections/PageHero";
 import { FlowPlay } from "@/components/ui/FlowPlay";
 import { pageMetadata } from "@/lib/metadata";
@@ -17,7 +17,6 @@ export default async function HowWeWorkPage({ params }: { params: PageParams }) 
     <>
       <PageHero id="how-title" title={t("hero.title")} lead={t("hero.lead")} />
       <StartSteps />
-      <SystemFlow />
       <MethodFlow />
       <FlowPlay />
     </>

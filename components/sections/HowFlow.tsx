@@ -2,32 +2,31 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
-import { arrow, card, wire, type Pt } from "@/lib/diagram";
+import { arrow, wire, type Pt } from "@/lib/diagram";
 import { PAGES } from "@/lib/pages";
 import styles from "./HowFlow.module.css";
 
 /*
  * The "how we work" sections, each answering one question:
  *   StartSteps  – how a visitor starts with FOR (three steps, plain HTML);
- *   SystemFlow  – how a smart system we design handles a request (diagram);
  *   MethodFlow  – how FOR Tech runs a client project (seven phases).
  *
  * Diagrams are SVG laid out left to right and mirrored for Arabic, with a wide
  * version for desktop and a tall one for phones. FlowPlay draws them in when
- * they come into view (groups: `data-o`), then runs requests along the routes
- * (`data-route`), lighting the cards they reach (`data-node`).
+ * they come into view (groups: `data-o`), then runs a request along the route
+ * (`data-route`), lighting the stations it reaches (`data-node`).
  */
 
 /* ---------- Diagram board ---------- */
 
-type Kind = "card" | "dark" | "wire" | "soft" | "accent";
+type Kind = "card" | "wire" | "soft";
 type Shape = { d: string; o: number; kind: Kind; node?: string };
 type Label = {
   x: number;
   y: number;
   text: string;
   o: number;
-  kind: "title" | "body" | "tag" | "num" | "onDark" | "onDarkBody" | "onDarkTag" | "wireLabel";
+  kind: "title" | "body" | "num" | "wireLabel";
   anchor?: "start" | "middle";
 };
 
@@ -49,16 +48,6 @@ class Board {
   pts(pts: Pt[]) {
     return pts.map(([x, y]) => [this.x(x), y] as Pt);
   }
-  card(x: number, y: number, w: number, h: number, node?: string, dark = false) {
-    const o = this.order++;
-    this.shapes.push({
-      d: card(this.rtl ? this.w - x - w : x, y, w, h),
-      o,
-      kind: dark ? "dark" : "card",
-      node,
-    });
-    return o;
-  }
   arrow(pts: Pt[], opts: { both?: boolean; route?: string; soft?: boolean; size?: number } = {}) {
     const o = this.order++;
     const m = this.pts(pts);
@@ -77,11 +66,6 @@ class Board {
     const d = `M${x} ${cy - r}A${r} ${r} 0 1 1 ${x - 0.01} ${cy - r}Z`;
     this.shapes.push({ d, o, kind: "card", node });
     return o;
-  }
-  /** The brand bar: one signal stroke per diagram. */
-  bar(cx: number, y: number, w: number, o: number) {
-    const x = this.x(cx) - w / 2;
-    this.shapes.push({ d: `M${x} ${y}H${x + w}`, o, kind: "accent" });
   }
   route(key: string, pts: Pt[]) {
     this.routes.push({ key, d: wire(this.pts(pts)) });
@@ -136,15 +120,7 @@ function Svg({ board, className, label }: { board: Board; className: string; lab
   );
 }
 
-function Figure({
-  kind,
-  count,
-  children,
-}: {
-  kind: "steps" | "system";
-  count: number;
-  children: ReactNode;
-}) {
+function Figure({ kind, count, children }: { kind: "steps"; count: number; children: ReactNode }) {
   return (
     <div className={styles.figure} data-flow={kind} data-n={count}>
       {children}
@@ -246,176 +222,7 @@ export async function StartSteps({ more = false }: { more?: boolean } = {}) {
   );
 }
 
-/* ---------- 2. How a smart system we design works ---------- */
-
-type Lane = { agent: string; body: string; team: string };
-
-export async function SystemFlow() {
-  const t = await getTranslations("how.system");
-  const rtl = (await getLocale()) === "ar";
-  const lanes = (t.raw as (key: string) => unknown)("lanes") as Lane[];
-  const tasks = (t.raw as (key: string) => unknown)("orchestrator.tasks") as string[];
-  const n = lanes.length;
-
-  /* Wide: client → orchestrator → four lanes (agent ↔ team) → database → reply. */
-  const w = new Board(1200, 600, rtl);
-  w.y0 = 76;
-  const mid = 288;
-  const c = w.card(20, mid - 48, 150, 96, "client");
-  w.text(95, mid - 4, t("client.name"), c, "title");
-  w.text(95, mid + 22, t("client.channels"), c, "body");
-  w.arrow(
-    [
-      [170, mid],
-      [228, mid],
-    ],
-    { route: "in" },
-  );
-  const o = w.card(232, mid - 104, 226, 208, "orch", true);
-  w.text(345, mid - 58, t("orchestrator.name"), o, "onDark");
-  w.text(345, mid - 34, t("orchestrator.tag"), o, "onDarkTag");
-  w.bar(345, mid - 16, 28, o);
-  tasks.forEach((task, i) => w.text(345, mid + 20 + i * 28, task, o, "onDarkBody"));
-
-  const rowH = 76;
-  const gap = 26;
-  const top0 = mid - (n * rowH + (n - 1) * gap) / 2;
-  const cy = (i: number) => top0 + i * (rowH + gap) + rowH / 2;
-  // Lanes are drawn together: one group per column.
-  const g = w.order;
-  lanes.forEach((lane, i) => {
-    w.order = g;
-    const y = cy(i);
-    w.arrow(
-      [
-        [458, mid],
-        [494, mid],
-        [494, y],
-        [526, y],
-      ],
-      { route: `a${i}` },
-    );
-    const a = w.card(530, y - rowH / 2, 210, rowH, `agent${i}`);
-    w.text(635, y - 4, lane.agent, a, "title");
-    w.text(635, y + 20, lane.body, a, "body");
-    w.arrow(
-      [
-        [744, y],
-        [786, y],
-      ],
-      { both: true, route: `t${i}` },
-    );
-    const tm = w.card(790, y - rowH / 2, 150, rowH, `team${i}`);
-    w.text(865, y + 6, lane.team, tm, "title");
-    w.arrow(
-      [
-        [940, y],
-        [972, y],
-        [972, mid],
-        [1000, mid],
-      ],
-      { route: `s${i}` },
-    );
-  });
-  w.order = g + 4;
-  const db = w.card(1004, mid - 48, 180, 96, "db");
-  w.text(1094, mid - 4, t("database.name"), db, "title");
-  w.text(1094, mid + 22, t("database.body"), db, "body");
-  const r = w.arrow(
-    [
-      [1094, mid + 48],
-      [1094, 560],
-      [95, 560],
-      [95, mid + 52],
-    ],
-    { route: "out" },
-  );
-  w.text(600, 548, t("reply"), r, "wireLabel");
-
-  /* Tall, for phones: the same flow from top to bottom. */
-  const lane0 = 318;
-  const laneStep = 92;
-  const ly = (i: number) => lane0 + i * laneStep + 34;
-  const dbTop = lane0 + n * laneStep + 26;
-  const tb = new Board(340, dbTop + 160, rtl);
-  const tc = tb.card(20, 0, 300, 70, "client");
-  tb.text(170, 30, t("client.name"), tc, "title");
-  tb.text(170, 54, t("client.channels"), tc, "body");
-  tb.arrow(
-    [
-      [170, 70],
-      [170, 100],
-    ],
-    { route: "in" },
-  );
-  const to = tb.card(20, 104, 300, 170, "orch", true);
-  tb.text(170, 140, t("orchestrator.name"), to, "onDark");
-  tb.text(170, 162, t("orchestrator.tag"), to, "onDarkTag");
-  tb.bar(170, 178, 24, to);
-  tasks.forEach((task, i) => tb.text(170, 206 + i * 24, task, to, "onDarkBody"));
-  const tg = tb.order;
-  lanes.forEach((lane, i) => {
-    tb.order = tg;
-    const y = ly(i);
-    tb.arrow(
-      [
-        [60, 274],
-        [60, 292],
-        [10, 292],
-        [10, y],
-        [24, y],
-      ],
-      { route: `a${i}`, size: 6 },
-    );
-    const a = tb.card(26, y - 34, 168, 68, `agent${i}`);
-    tb.text(110, y - 4, lane.agent, a, "title");
-    tb.text(110, y + 18, lane.body, a, "body");
-    tb.arrow(
-      [
-        [196, y],
-        [214, y],
-      ],
-      { both: true, route: `t${i}`, size: 6 },
-    );
-    const tm = tb.card(216, y - 34, 102, 68, `team${i}`);
-    tb.text(267, y + 6, lane.team, tm, "title");
-    tb.arrow(
-      [
-        [318, y],
-        [330, y],
-        [330, dbTop - 4],
-      ],
-      { route: `s${i}`, size: 6 },
-    );
-  });
-  tb.order = tg + 4;
-  const tdb = tb.card(20, dbTop, 300, 70, "db");
-  tb.text(170, dbTop + 30, t("database.name"), tdb, "title");
-  tb.text(170, dbTop + 54, t("database.body"), tdb, "body");
-  const tr = tb.arrow(
-    [
-      [170, dbTop + 70],
-      [170, dbTop + 110],
-    ],
-    { route: "out" },
-  );
-  tb.text(170, dbTop + 140, t("replyShort"), tr, "wireLabel");
-
-  return (
-    <section id="system" className="section" aria-labelledby="system-title">
-      <div className="container">
-        <Head id="system-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
-        <Figure kind="system" count={n}>
-          <Svg board={w} className={styles.wide ?? ""} label={t("label")} />
-          <Svg board={tb} className={styles.tall ?? ""} label={t("label")} />
-        </Figure>
-        <p className={styles.note}>{t("note")}</p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 3. FOR Tech's project method ---------- */
+/* ---------- 2. FOR Tech's project method ---------- */
 
 type Phase = { name: string; body: string };
 

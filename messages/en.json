@@ -22,7 +22,7 @@
     },
     "how": {
       "title": "How we work — FOR",
-      "description": "How to start with FOR in three steps, an example of a smart system we design, and the FOR Tech method for delivering software projects."
+      "description": "How to start with FOR in three steps, and the FOR Tech method for delivering software projects."
     },
     "about": {
       "title": "About FOR",
@@ -642,7 +642,7 @@
   "how": {
     "hero": {
       "title": "How we work",
-      "lead": "Three steps to start with us, a clear system behind every request, and an engineering method in every project."
+      "lead": "Three steps to start with us, and an engineering method in every project."
     },
     "start": {
       "eyebrow": "For visitors",
@@ -685,54 +685,6 @@
         }
       },
       "more": "How we work, in detail"
-    },
-    "system": {
-      "eyebrow": "FOR Tech · example",
-      "title": "How a smart system we design works",
-      "intro": "An orchestrator understands each request and routes it, specialised agents work with the teams, a database is updated at every step, and the reply goes back to the client on the channel they used.",
-      "note": "An illustrative example of a system we design for companies. Not a delivered client project.",
-      "label": "The client sends a request from the website or WhatsApp to the orchestrator, which understands it and routes it to one of four parallel lanes: the sales, training, hiring or support agent, each working with its team. Every lane updates the database, and the reply goes back to the client on the same channel.",
-      "client": {
-        "name": "Client",
-        "channels": "website · WhatsApp"
-      },
-      "orchestrator": {
-        "name": "Orchestrator",
-        "tag": "ROUTES EVERY REQUEST",
-        "tasks": [
-          "Understands the request",
-          "Routes it to the right place",
-          "Tracks its status"
-        ]
-      },
-      "lanes": [
-        {
-          "agent": "Sales agent",
-          "body": "offers, projects",
-          "team": "Sales team"
-        },
-        {
-          "agent": "Training agent",
-          "body": "courses, sign-ups",
-          "team": "Training team"
-        },
-        {
-          "agent": "Hiring agent",
-          "body": "jobs, applications",
-          "team": "Hiring team"
-        },
-        {
-          "agent": "Support agent",
-          "body": "questions, issues",
-          "team": "Support team"
-        }
-      ],
-      "database": {
-        "name": "Database",
-        "body": "clients · requests · status"
-      },
-      "reply": "Reply and follow-up: back to the client on the same channel (website or WhatsApp)",
-      "replyShort": "Reply and follow-up, on the same channel"
     },
     "method": {
       "eyebrow": "The FOR Tech method",

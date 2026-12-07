@@ -226,10 +226,8 @@
 }
 
 .card,
-.dark,
 .wire,
-.soft,
-.accent {
+.soft {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -237,15 +235,6 @@
 .card {
   fill: var(--bone);
   stroke: rgba(18, 19, 17, 0.3);
-  stroke-width: 1.25;
-  transition:
-    fill 0.45s ease-out,
-    stroke 0.45s ease-out;
-}
-
-.dark {
-  fill: var(--graphite);
-  stroke: var(--graphite);
   stroke-width: 1.25;
   transition:
     fill 0.45s ease-out,
@@ -265,21 +254,9 @@
   opacity: 0.55;
 }
 
-/* The brand bar under the orchestrator: the diagram's one signal mark. */
-.accent {
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 4;
-  stroke-linecap: square;
-}
-
 .title,
 .body,
-.tag,
 .num,
-.onDark,
-.onDarkBody,
-.onDarkTag,
 .wireLabel {
   pointer-events: none;
 }
@@ -299,22 +276,6 @@
   font: 500 14px var(--font-mono);
 }
 
-.onDark {
-  fill: var(--bone);
-  font: 700 18px var(--font-display);
-}
-
-.onDarkTag {
-  fill: #a3a094;
-  font: 500 12px var(--font-mono);
-  letter-spacing: 0.04em;
-}
-
-.onDarkBody {
-  fill: #dcd8cd;
-  font: 400 14px var(--font-text);
-}
-
 .wireLabel {
   fill: var(--cobalt);
   font: 500 13px var(--font-mono);
@@ -324,13 +285,11 @@
   stroke-linejoin: round;
 }
 
-.title:lang(ar),
-.onDark:lang(ar) {
+.title:lang(ar) {
   font-family: var(--font-arabic);
 }
 
 .body:lang(ar),
-.onDarkBody:lang(ar),
 .wireLabel:lang(ar) {
   font-family: var(--font-arabic);
   letter-spacing: 0;
@@ -344,8 +303,7 @@
   font-size: 15px;
 }
 
-.tall .body,
-.tall .onDarkBody {
+.tall .body {
   font-size: 13px;
 }
 
@@ -356,8 +314,7 @@
   stroke-dashoffset: 1;
 }
 
-.figure[data-flow-ready] .card:not([data-on]),
-.figure[data-flow-ready] .dark:not([data-on]) {
+.figure[data-flow-ready] .card:not([data-on]) {
   fill: transparent;
 }
 
@@ -378,11 +335,6 @@
 /* A card a request has reached. */
 .figure .card[data-lit] {
   fill: #e9ebfb;
-  stroke: var(--cobalt);
-  transition-duration: 0.15s;
-}
-
-.figure .dark[data-lit] {
   stroke: var(--cobalt);
   transition-duration: 0.15s;
 }

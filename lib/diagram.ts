@@ -1,5 +1,5 @@
 /**
- * Geometry for the flow diagrams: rounded cards and right-angled connectors
+ * Geometry for the flow diagrams: right-angled connectors
  * with arrowheads. Every shape is one path, so it can be drawn in with
  * stroke-dashoffset. Coordinates are in the diagram's viewBox units.
  */
@@ -7,22 +7,6 @@
 export type Pt = [number, number];
 
 const n = (v: number) => Math.round(v * 10) / 10;
-
-/** A rounded rectangle, drawn from the top start corner. */
-export function card(x: number, y: number, w: number, h: number, r = 12): string {
-  return [
-    `M${n(x + r)} ${n(y)}`,
-    `H${n(x + w - r)}`,
-    `Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + r)}`,
-    `V${n(y + h - r)}`,
-    `Q${n(x + w)} ${n(y + h)} ${n(x + w - r)} ${n(y + h)}`,
-    `H${n(x + r)}`,
-    `Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - r)}`,
-    `V${n(y + r)}`,
-    `Q${n(x)} ${n(y)} ${n(x + r)} ${n(y)}`,
-    "Z",
-  ].join("");
-}
 
 /** A polyline with softly rounded corners. */
 export function wire(pts: Pt[], r = 10): string {

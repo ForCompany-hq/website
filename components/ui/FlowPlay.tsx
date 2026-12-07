@@ -132,34 +132,6 @@ async function travel(
   core.remove();
 }
 
-/** The system diagram at work: one request at a time, each to a different agent. */
-async function runSystem(fig: HTMLElement, clock: Clock) {
-  const n = Number(fig.dataset.n) || 1;
-  for (let k = 0; !clock.stopped; k = (k + 1) % n) {
-    const svg = visibleSvg(fig);
-    if (!svg) {
-      await wait(clock, 500);
-      continue;
-    }
-    light(svg, "client");
-    await travel(svg, clock, "in");
-    light(svg, "orch");
-    await wait(clock, 380);
-    await travel(svg, clock, `a${k}`);
-    light(svg, `agent${k}`);
-    await wait(clock, 320);
-    await travel(svg, clock, `t${k}`);
-    light(svg, `team${k}`);
-    await wait(clock, 420);
-    await travel(svg, clock, `s${k}`);
-    light(svg, "db");
-    await wait(clock, 300);
-    await travel(svg, clock, "out");
-    light(svg, "client");
-    await wait(clock, 1100);
-  }
-}
-
 /** The steps at work: a request walks the line, station by station, and loops back. */
 async function runSteps(fig: HTMLElement, clock: Clock) {
   const n = Number(fig.dataset.n) || 7;
@@ -207,8 +179,7 @@ export function FlowPlay() {
       if (svg) await draw(svg, clock);
       if (clock.stopped) return;
       await wait(clock, 500);
-      if (fig.dataset.flow === "system") await runSystem(fig, clock);
-      else await runSteps(fig, clock);
+      await runSteps(fig, clock);
     };
 
     const io = new IntersectionObserver(

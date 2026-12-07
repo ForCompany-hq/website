@@ -176,8 +176,8 @@
       },
       "course": {
         "key": "First course",
-        "value": "In preparation.",
-        "note": "Name, content and date will be announced here."
+        "value": "Python and AI Engineering.",
+        "note": "16 chapters, 128 episodes and 16 projects. In preparation; the date will be announced here."
       },
       "output": {
         "key": "Output",
@@ -213,7 +213,7 @@
         },
         "price": {
           "q": "Is it free or paid?",
-          "a": "Not decided yet. We'll say so clearly before anything starts."
+          "a": "Paid, with its first episodes free. We will state the price clearly before the course opens."
         },
         "language": {
           "q": "In what language?",
@@ -221,7 +221,7 @@
         },
         "who": {
           "q": "Do I need to be a programmer?",
-          "a": "The Academy is for university students, graduates and anyone developing their skills. The first course's level comes with its announcement."
+          "a": "No. The first course starts from zero and needs no prior experience; maths is kept to a minimum and explained when needed."
         }
       }
     },

@@ -1,4 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/lib/i18n/navigation";
+import { PAGES } from "@/lib/pages";
 import styles from "./AcademySpec.module.css";
 
 /** Order matters: the grid places the first two wide, the rest in a row. */
@@ -23,7 +25,9 @@ export async function AcademySpec() {
                   <>
                     <span className={styles.status}>
                       <span className={styles.bar} aria-hidden="true" />
-                      {t("fields.course.value")}
+                      <Link href={PAGES.course} className="bar-link">
+                        {t("fields.course.value")}
+                      </Link>
                     </span>
                     <span className={styles.note}>{t("fields.course.note")}</span>
                   </>

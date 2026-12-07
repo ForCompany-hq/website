@@ -4,23 +4,24 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Brings the hand-drawn diagrams to life.
+ * Brings the flow diagrams to life.
  *
- * 1. Drawn live: once a drawing is in view, a pen draws it stroke by stroke at a
- *    hand's pace (strokes in one `data-o` group draw together), and each word
- *    appears once its shape is drawn.
+ * 1. Drawn in: once a diagram is in view, its shapes trace in group by group
+ *    (`data-o`), cards fill once outlined, and each word follows its shape.
  * 2. Then it runs: a request travels the routes of the drawing (`data-route`)
  *    and lights each shape it reaches (`data-node`); the system diagram names
  *    the request in its ticker. Time only passes while the drawing is on screen.
  *
- * Without JavaScript or with reduced motion, the drawings are simply complete.
+ * Without JavaScript or with reduced motion, the diagrams are simply complete.
  */
 
 const SVG = "http://www.w3.org/2000/svg";
-const PEN_SPEED = 1500; // drawing units per second
+const DRAW = 520; // ms for one shape to draw in
+const STAGGER = 150; // ms between groups
 const TRAVEL_SPEED = 460;
 
 const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 type Clock = { visible: boolean; stopped: boolean };
 
@@ -59,56 +60,34 @@ function dot(svg: SVGSVGElement, className: string, r: number) {
   return c;
 }
 
-/** Draws one svg live, group by group, with a pen tip on each stroke being drawn. */
+/** Draws one svg in, group by group: cards trace their outline, then fill; words follow. */
 async function draw(svg: SVGSVGElement, clock: Clock) {
   const paths = Array.from(svg.querySelectorAll<SVGPathElement>("path[data-o]"));
   const words = Array.from(svg.querySelectorAll<SVGTextElement>("text[data-after]"));
-  const groups = new Map<number, { el: SVGPathElement; len: number }[]>();
+  const groups = new Map<number, SVGPathElement[]>();
   for (const el of paths) {
     const o = Number(el.dataset.o);
-    const list = groups.get(o) ?? [];
-    list.push({ el, len: el.getTotalLength() });
-    groups.set(o, list);
+    groups.set(o, [...(groups.get(o) ?? []), el]);
   }
-  // Each group starts when the one before is most of the way done.
-  type Job = { el: SVGPathElement; len: number; start: number; dur: number };
-  const jobs: Job[] = [];
-  const groupEnd = new Map<number, number>();
-  let at = 0;
-  for (const o of [...groups.keys()].sort((a, b) => a - b)) {
-    let longest = 0;
-    for (const { el, len } of groups.get(o)!) {
-      const dur = Math.min(700, Math.max(160, (len / PEN_SPEED) * 1000));
-      jobs.push({ el, len, start: at, dur });
-      longest = Math.max(longest, dur);
-    }
-    groupEnd.set(o, at + longest);
-    at += longest * 0.72;
-  }
-  const total = Math.max(...jobs.map((j) => j.start + j.dur));
-  const nibs = Array.from({ length: 6 }, () => dot(svg, "sketch-nib", 4.5));
+  const keys = [...groups.keys()].sort((a, b) => a - b);
+  const total = (keys.length - 1) * STAGGER + DRAW;
+  const start = (o: number) => keys.indexOf(o) * STAGGER;
 
   await tween(clock, total, (t) => {
     const now = t * total;
-    let n = 0;
-    for (const j of jobs) {
-      const k = Math.min(1, Math.max(0, (now - j.start) / j.dur));
-      const e = easeInOut(k);
-      j.el.style.strokeDashoffset = `${1 - e}`;
-      if (k > 0 && k < 1 && n < nibs.length) {
-        const p = j.el.getPointAtLength(j.len * e);
-        const nib = nibs[n++]!;
-        nib.setAttribute("cx", String(p.x));
-        nib.setAttribute("cy", String(p.y));
-        nib.style.opacity = "1";
+    for (const o of keys) {
+      const k = Math.min(1, Math.max(0, (now - start(o)) / DRAW));
+      const e = easeOut(k);
+      for (const el of groups.get(o)!) {
+        el.style.strokeDashoffset = `${1 - e}`;
+        if (k >= 1) el.dataset.on = "";
       }
     }
-    for (let i = n; i < nibs.length; i++) nibs[i]!.style.opacity = "0";
     for (const w of words) {
-      if (now >= (groupEnd.get(Number(w.dataset.after)) ?? 0) - 60) w.dataset.on = "";
+      if (now >= start(Number(w.dataset.after)) + DRAW * 0.6) w.dataset.on = "";
     }
   });
-  for (const nib of nibs) nib.remove();
+  for (const el of paths) el.dataset.on = "";
   for (const w of words) w.dataset.on = "";
 }
 
@@ -138,8 +117,8 @@ async function travel(
   const route = svg.querySelector<SVGPathElement>(`path[data-route="${key}"]`);
   if (!route) return;
   const len = route.getTotalLength();
-  const halo = dot(svg, "sketch-halo", 11);
-  const core = dot(svg, "sketch-packet", 5);
+  const halo = dot(svg, "flow-halo", 9);
+  const core = dot(svg, "flow-packet", 4.5);
   await tween(clock, Math.max(320, (len / speed) * 1000), (t) => {
     const e = ease(t);
     const p = route.getPointAtLength(len * e);
@@ -222,12 +201,12 @@ async function runSteps(fig: HTMLElement, clock: Clock) {
   }
 }
 
-export function SketchDraw() {
+export function FlowPlay() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const figures = Array.from(document.querySelectorAll<HTMLElement>("[data-sketch]"));
+    const figures = Array.from(document.querySelectorAll<HTMLElement>("[data-flow]"));
     if (!figures.length) return;
 
     const clocks = new Map<HTMLElement, Clock>();
@@ -240,7 +219,7 @@ export function SketchDraw() {
       if (svg) await draw(svg, clock);
       if (clock.stopped) return;
       await wait(clock, 500);
-      if (fig.dataset.sketch === "system") await runSystem(fig, clock);
+      if (fig.dataset.flow === "system") await runSystem(fig, clock);
       else await runSteps(fig, clock);
     };
 
@@ -262,7 +241,7 @@ export function SketchDraw() {
 
     for (const fig of figures) {
       clocks.set(fig, { visible: false, stopped: false });
-      fig.dataset.sketchReady = "";
+      fig.dataset.flowReady = "";
       io.observe(fig);
     }
 
@@ -270,11 +249,9 @@ export function SketchDraw() {
       io.disconnect();
       for (const [fig, clock] of clocks) {
         clock.stopped = true;
-        delete fig.dataset.sketchReady;
+        delete fig.dataset.flowReady;
         delete fig.dataset.live;
-        fig
-          .querySelectorAll(".sketch-nib, .sketch-halo, .sketch-packet")
-          .forEach((el) => el.remove());
+        fig.querySelectorAll(".flow-halo, .flow-packet").forEach((el) => el.remove());
         fig.querySelectorAll<SVGElement>("path, text").forEach((el) => {
           el.style.strokeDashoffset = "";
           delete el.dataset.on;

@@ -637,14 +637,109 @@
   "how": {
     "hero": {
       "title": "How we work",
-      "lead": "We don't start with code. We start with the problem, go through every step a serious engineering team goes through, and draw the solution before we build it."
+      "lead": "Three steps to start with us, a clear system behind every request, and an engineering method in every project."
     },
-    "steps": {
-      "title": "Seven steps, from a problem to a working system",
-      "intro": "Every project goes through the same steps, and each one ends with something the client can see.",
-      "loop": "Round again, with what we learned",
-      "label": "The seven steps: understand, plan, design, build, test, deliver, follow up and improve.",
-      "items": [
+    "start": {
+      "eyebrow": "For visitors",
+      "title": "How do I start?",
+      "intro": "Three steps, from the first click until your request is done.",
+      "steps": {
+        "choose": {
+          "title": "Choose where to go",
+          "body": "Tell us what you need, so your request reaches the right team."
+        },
+        "send": {
+          "title": "Send your details",
+          "body": "Through a short form on the site. We only ask what we need to understand your request.",
+          "link": "Open the contact form"
+        },
+        "follow": {
+          "title": "We act and follow up",
+          "body": "We review your request, reply, and keep you posted at every step until it is done.",
+          "stagesLabel": "Your request's stages",
+          "stages": [
+            "Received",
+            "In review",
+            "Answered",
+            "Done"
+          ]
+        }
+      },
+      "destinations": {
+        "tech": {
+          "name": "Request a technical project",
+          "unit": "FOR Tech"
+        },
+        "academy": {
+          "name": "Join a course",
+          "unit": "FOR Academy"
+        },
+        "support": {
+          "name": "A question or support",
+          "unit": "FOR"
+        }
+      }
+    },
+    "system": {
+      "eyebrow": "FOR Tech · example",
+      "title": "How a smart system we design works",
+      "intro": "An orchestrator understands each request and routes it, specialised agents work with the teams, a database is updated at every step, and the reply goes back to the client on the channel they used.",
+      "note": "An illustrative example of a system we design for companies. Not a delivered client project.",
+      "live": "live",
+      "label": "The client sends a request from the website or WhatsApp to the orchestrator, which understands it and routes it to one of four parallel lanes: the sales, training, hiring or support agent, each working with its team. Every lane updates the database, and the reply goes back to the client on the same channel.",
+      "client": {
+        "name": "Client",
+        "channels": "website · WhatsApp"
+      },
+      "orchestrator": {
+        "name": "Orchestrator",
+        "tag": "ROUTES EVERY REQUEST",
+        "tasks": [
+          "Understands the request",
+          "Routes it to the right place",
+          "Tracks its status"
+        ]
+      },
+      "lanes": [
+        {
+          "agent": "Sales agent",
+          "body": "offers, projects",
+          "team": "Sales team",
+          "request": "A quote for a project"
+        },
+        {
+          "agent": "Training agent",
+          "body": "courses, sign-ups",
+          "team": "Training team",
+          "request": "When does the course start?"
+        },
+        {
+          "agent": "Hiring agent",
+          "body": "jobs, applications",
+          "team": "Hiring team",
+          "request": "A new job application"
+        },
+        {
+          "agent": "Support agent",
+          "body": "questions, issues",
+          "team": "Support team",
+          "request": "Can't sign in"
+        }
+      ],
+      "database": {
+        "name": "Database",
+        "body": "clients · requests · status"
+      },
+      "reply": "Reply and follow-up: back to the client on the same channel (website or WhatsApp)",
+      "replyShort": "Reply and follow-up, on the same channel"
+    },
+    "method": {
+      "eyebrow": "The FOR Tech method",
+      "title": "How we deliver your software project",
+      "intro": "These are the phases inside every project we build for a client. They are separate from the steps to get in touch above.",
+      "loop": "Then round again, with what we learned",
+      "label": "FOR Tech project phases: understand, plan, design, build, test, deliver, follow up, then round again with what we learned.",
+      "phases": [
         {
           "name": "Understand",
           "body": "the problem, the user"
@@ -674,60 +769,6 @@
           "body": "measure, improve"
         }
       ]
-    },
-    "design": {
-      "title": "Design the system",
-      "intro": "Before the first line of code we draw the whole system: where a request comes in, who decides, where the data lives, and when a person steps in. A drawing shows a problem while it is still cheap to fix.",
-      "note": "An illustrative example of a system that takes client requests and routes them. Not a delivered client project.",
-      "label": "Example: a client sends a request, the orchestrator understands it and routes it to the right agent and then the team, the status is kept in the database, and the reply reaches the client.",
-      "system": {
-        "client": {
-          "name": "Client",
-          "body": "website · WhatsApp"
-        },
-        "orchestrator": {
-          "name": "Orchestrator",
-          "tag": "routes every request",
-          "items": [
-            "Understands the request",
-            "Sends it to the right place",
-            "Tracks its status"
-          ]
-        },
-        "agents": [
-          {
-            "name": "Sales agent",
-            "body": "offers, projects",
-            "team": "Sales",
-            "request": "A quote for a project"
-          },
-          {
-            "name": "Training agent",
-            "body": "courses, sign-ups",
-            "team": "Training",
-            "request": "When does the course start?"
-          },
-          {
-            "name": "Hiring agent",
-            "body": "jobs, applications",
-            "team": "Hiring",
-            "request": "A new job application"
-          },
-          {
-            "name": "Support agent",
-            "body": "questions, issues",
-            "team": "Support",
-            "request": "Can't sign in"
-          }
-        ],
-        "teamWord": "team",
-        "database": {
-          "name": "Database",
-          "body": "clients · requests · status"
-        },
-        "reply": "Reply and updates",
-        "live": "live"
-      }
     }
   }
 }

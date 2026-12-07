@@ -8,6 +8,7 @@ import { Track } from "@/components/sections/Track";
 import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
+import styles from "./page.module.css";
 import { Logo } from "@/components/ui/Logo";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
@@ -26,7 +27,15 @@ export default async function TechPage({ params }: { params: PageParams }) {
     <>
       <PageHero
         id="tech-title"
-        badge={<Logo unit="tech" ink="bone" height={28} />}
+        badge={
+          <div className={styles.badge}>
+            <Logo unit="tech" ink="bone" height={28} />
+            <span className={styles.soon}>
+              <span className={styles.slot} aria-hidden="true" />
+              {t("hero.soon")}
+            </span>
+          </div>
+        }
         title={t("hero.title")}
         lead={t("hero.lead")}
         actions={

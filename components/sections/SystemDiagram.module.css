@@ -1,5 +1,7 @@
 .grid {
   display: grid;
+  /* minmax(0, …): the drawing must not widen the column past a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
   align-items: center;
 }
@@ -46,7 +48,7 @@
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: 5fr 6fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--space-16);
   }
 
@@ -99,4 +101,9 @@
     opacity: 0;
     transform: scale(0.6);
   }
+}
+
+/* The layers start scaled out before they settle; keep that inside the section. */
+.section {
+  overflow-x: clip;
 }

@@ -1,0 +1,38 @@
+.badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* "Coming soon", up front: the bar's slot drawn empty and dashed, then the word. */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--signal);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slot {
+  width: 22px;
+  height: 6px;
+  outline: 1px dashed var(--signal);
+  outline-offset: -1px;
+  animation: wait 1.6s ease-in-out infinite;
+}
+
+@keyframes wait {
+  50% {
+    background: var(--signal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    animation: none;
+  }
+}

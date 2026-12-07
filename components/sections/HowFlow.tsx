@@ -36,6 +36,8 @@ class Board {
   labels: Label[] = [];
   routes: { key: string; d: string }[] = [];
   order = 0;
+  /** Top of the visible area, to trim empty space above the drawing. */
+  y0 = 0;
   constructor(
     readonly w: number,
     readonly h: number,
@@ -100,7 +102,7 @@ function Svg({ board, className, label }: { board: Board; className: string; lab
   return (
     <svg
       className={`${styles.svg} ${className}`}
-      viewBox={`0 0 ${board.w} ${board.h}`}
+      viewBox={`0 ${board.y0} ${board.w} ${board.h - board.y0}`}
       role="img"
       aria-label={label}
       direction={board.rtl ? "rtl" : "ltr"}
@@ -137,28 +139,14 @@ function Svg({ board, className, label }: { board: Board; className: string; lab
 function Figure({
   kind,
   count,
-  ticker,
   children,
 }: {
   kind: "steps" | "system";
   count: number;
-  ticker?: { live: string; requests: string[] };
   children: ReactNode;
 }) {
   return (
     <div className={styles.figure} data-flow={kind} data-n={count}>
-      {ticker ? (
-        // Names the request now running through the diagram; decoration, hidden from screen readers.
-        <p
-          className={styles.ticker}
-          aria-hidden="true"
-          data-requests={JSON.stringify(ticker.requests)}
-        >
-          <span className={styles.dot} />
-          <span className={styles.liveWord}>{ticker.live}</span>
-          <span className={styles.request} data-ticker="" />
-        </p>
-      ) : null}
       {children}
     </div>
   );
@@ -260,7 +248,7 @@ export async function StartSteps({ more = false }: { more?: boolean } = {}) {
 
 /* ---------- 2. How a smart system we design works ---------- */
 
-type Lane = { agent: string; body: string; team: string; request: string };
+type Lane = { agent: string; body: string; team: string };
 
 export async function SystemFlow() {
   const t = await getTranslations("how.system");
@@ -271,6 +259,7 @@ export async function SystemFlow() {
 
   /* Wide: client → orchestrator → four lanes (agent ↔ team) → database → reply. */
   const w = new Board(1200, 600, rtl);
+  w.y0 = 76;
   const mid = 288;
   const c = w.card(20, mid - 48, 150, 96, "client");
   w.text(95, mid - 4, t("client.name"), c, "title");
@@ -412,19 +401,11 @@ export async function SystemFlow() {
   );
   tb.text(170, dbTop + 140, t("replyShort"), tr, "wireLabel");
 
-  const arrowWord = rtl ? "←" : "→";
   return (
     <section id="system" className="section" aria-labelledby="system-title">
       <div className="container">
         <Head id="system-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
-        <Figure
-          kind="system"
-          count={n}
-          ticker={{
-            live: t("live"),
-            requests: lanes.map((l) => `${l.request} ${arrowWord} ${l.agent}`),
-          }}
-        >
+        <Figure kind="system" count={n}>
           <Svg board={w} className={styles.wide ?? ""} label={t("label")} />
           <Svg board={tb} className={styles.tall ?? ""} label={t("label")} />
         </Figure>

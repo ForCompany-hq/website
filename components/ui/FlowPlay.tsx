@@ -9,8 +9,7 @@ import { useEffect } from "react";
  * 1. Drawn in: once a diagram is in view, its shapes trace in group by group
  *    (`data-o`), cards fill once outlined, and each word follows its shape.
  * 2. Then it runs: a request travels the routes of the drawing (`data-route`)
- *    and lights each shape it reaches (`data-node`); the system diagram names
- *    the request in its ticker. Time only passes while the drawing is on screen.
+ *    and lights each shape it reaches (`data-node`). Time only passes while the drawing is on screen.
  *
  * Without JavaScript or with reduced motion, the diagrams are simply complete.
  */
@@ -135,23 +134,12 @@ async function travel(
 
 /** The system diagram at work: one request at a time, each to a different agent. */
 async function runSystem(fig: HTMLElement, clock: Clock) {
-  const ticker = fig.querySelector<HTMLElement>("[data-ticker]");
-  const requests = JSON.parse(
-    fig.querySelector<HTMLElement>("[data-requests]")?.dataset.requests ?? "[]",
-  ) as string[];
   const n = Number(fig.dataset.n) || 1;
-  fig.dataset.live = "";
   for (let k = 0; !clock.stopped; k = (k + 1) % n) {
     const svg = visibleSvg(fig);
     if (!svg) {
       await wait(clock, 500);
       continue;
-    }
-    if (ticker) {
-      ticker.dataset.swap = "";
-      await wait(clock, 180);
-      ticker.textContent = requests[k] ?? "";
-      delete ticker.dataset.swap;
     }
     light(svg, "client");
     await travel(svg, clock, "in");
@@ -250,7 +238,6 @@ export function FlowPlay() {
       for (const [fig, clock] of clocks) {
         clock.stopped = true;
         delete fig.dataset.flowReady;
-        delete fig.dataset.live;
         fig.querySelectorAll(".flow-halo, .flow-packet").forEach((el) => el.remove());
         fig.querySelectorAll<SVGElement>("path, text").forEach((el) => {
           el.style.strokeDashoffset = "";

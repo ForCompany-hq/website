@@ -171,7 +171,7 @@
 
 .figure {
   position: relative;
-  padding: var(--space-16) var(--space-4) var(--space-6);
+  padding: var(--space-6) var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background-color: var(--surface-raised);
@@ -181,7 +181,7 @@
 
 @media (min-width: 900px) {
   .figure {
-    padding: var(--space-16) var(--space-8) var(--space-8);
+    padding: var(--space-8);
   }
 
   .figure[data-flow="steps"] {
@@ -393,75 +393,6 @@
 
 .figure :global(.flow-halo) {
   fill: rgba(53, 80, 255, 0.2);
-}
-
-/* ---------- Live ticker ---------- */
-
-.ticker {
-  position: absolute;
-  inset-block-start: var(--space-4);
-  inset-inline-start: var(--space-4);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  max-width: calc(100% - 2 * var(--space-4));
-  margin: 0;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bone);
-  color: var(--graphite);
-  font: 500 13px var(--font-text);
-  opacity: 0;
-  transition: opacity 0.4s ease-out;
-}
-
-.ticker:lang(ar) {
-  font-family: var(--font-arabic);
-}
-
-.figure[data-live] .ticker {
-  opacity: 1;
-}
-
-.dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cobalt);
-  animation: live-dot 1.6s ease-in-out infinite;
-}
-
-@keyframes live-dot {
-  50% {
-    opacity: 0.25;
-  }
-}
-
-.liveWord {
-  flex: none;
-  color: var(--cobalt-text);
-  font: 600 11px var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.liveWord:lang(ar) {
-  font-family: var(--font-arabic);
-  font-size: 12px;
-  letter-spacing: 0;
-}
-
-.request {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  transition: opacity 0.18s ease-out;
-}
-
-.request[data-swap] {
-  opacity: 0;
 }
 
 .note {

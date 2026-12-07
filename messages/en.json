@@ -691,7 +691,6 @@
       "title": "How a smart system we design works",
       "intro": "An orchestrator understands each request and routes it, specialised agents work with the teams, a database is updated at every step, and the reply goes back to the client on the channel they used.",
       "note": "An illustrative example of a system we design for companies. Not a delivered client project.",
-      "live": "live",
       "label": "The client sends a request from the website or WhatsApp to the orchestrator, which understands it and routes it to one of four parallel lanes: the sales, training, hiring or support agent, each working with its team. Every lane updates the database, and the reply goes back to the client on the same channel.",
       "client": {
         "name": "Client",
@@ -710,26 +709,22 @@
         {
           "agent": "Sales agent",
           "body": "offers, projects",
-          "team": "Sales team",
-          "request": "A quote for a project"
+          "team": "Sales team"
         },
         {
           "agent": "Training agent",
           "body": "courses, sign-ups",
-          "team": "Training team",
-          "request": "When does the course start?"
+          "team": "Training team"
         },
         {
           "agent": "Hiring agent",
           "body": "jobs, applications",
-          "team": "Hiring team",
-          "request": "A new job application"
+          "team": "Hiring team"
         },
         {
           "agent": "Support agent",
           "body": "questions, issues",
-          "team": "Support team",
-          "request": "Can't sign in"
+          "team": "Support team"
         }
       ],
       "database": {

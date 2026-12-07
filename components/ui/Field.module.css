@@ -41,3 +41,16 @@
   color: var(--danger);
   font-size: 14px;
 }
+
+.textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.meta {
+  justify-self: end;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

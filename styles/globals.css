@@ -252,8 +252,8 @@ a {
 }
 
 /*
- * Two handovers a page (SectionStack): the opening section holds still while
- * the next slides over it, and the closing call slides over the one before.
+ * Sections hand over to each other (SectionStack): each holds still at its end
+ * while the next slides over it and it sinks into the graphite stage behind.
  * Sticky only once the script has measured the offsets.
  */
 html[data-stack] main {
@@ -313,7 +313,7 @@ main section[data-in="go"] :is(.container > *, .container > * > *, .reveal) {
 }
 
 /* The line: drawn along the section's top edge, then it hands over to the hairline. */
-html[data-motion] main > section:not([data-hold])::before {
+html[data-motion] main > section::before {
   content: "";
   position: absolute;
   inset-block-start: -1px;

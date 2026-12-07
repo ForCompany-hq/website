@@ -1,4 +1,4 @@
-/** Shared by the form (client) and the server action. */
+/** Shared by the forms (client) and the server actions. */
 
 export const EMAIL_MAX_LENGTH = 254;
 
@@ -14,9 +14,48 @@ export function isValidEmail(value: string): boolean {
   return value.length > 0 && value.length <= EMAIL_MAX_LENGTH && EMAIL_PATTERN.test(value);
 }
 
+/*
+ * The signup questions. The values match the database's check constraints
+ * (public.waitlist); the wording lives in messages under join.form.
+ */
+export const FIELDS = [
+  "computer_engineering",
+  "computer_science",
+  "information_systems",
+  "engineering",
+  "science",
+  "other",
+  "not_university",
+] as const;
+
+export const STAGES = [
+  "years_1_2",
+  "years_3_4",
+  "years_5_plus",
+  "graduate",
+  "employed",
+  "self_learning",
+] as const;
+
+export const GOALS = ["ai_job", "own_project", "current_work", "research", "understand"] as const;
+
+export const QUESTIONS = { field: FIELDS, stage: STAGES, goal: GOALS } as const;
+export type Question = keyof typeof QUESTIONS;
+export const QUESTION_KEYS = Object.keys(QUESTIONS) as Question[];
+
+export const PROBLEM_MAX_LENGTH = 600;
+
+export function isChoice<Q extends Question>(
+  question: Q,
+  value: unknown,
+): value is (typeof QUESTIONS)[Q][number] {
+  return typeof value === "string" && (QUESTIONS[question] as readonly string[]).includes(value);
+}
+
 export type WaitlistStatus = "idle" | "success" | "invalid" | "error";
 
-export type WaitlistState = { status: WaitlistStatus };
+/** invalid: the email is wrong, or `missing` lists unanswered questions. */
+export type WaitlistState = { status: WaitlistStatus; missing?: Question[] };
 
 /** Name of the hidden field bots fill in and people never see. */
 export const HONEYPOT_FIELD = "company";

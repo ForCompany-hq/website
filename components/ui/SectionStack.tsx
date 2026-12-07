@@ -4,10 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Two handovers a page, no more: the opening section holds still and the next
- * slides up over it, and the closing call (a section marked data-finale)
- * slides over the one before it. The held section sinks back a little under a
- * graphite veil. Every other section scrolls normally and has its own motion.
+ * Sections hand over to each other as the page scrolls: each one holds still
+ * once its end reaches the bottom of the screen, and the next one slides up
+ * over it while it sinks back (it shrinks a little under a graphite veil).
  *
  * Cheap by design: one passive scroll listener, at most one update per frame,
  * reads before writes, and only a transform and a veil's opacity change, so
@@ -29,10 +28,11 @@ export function SectionStack() {
       (el): el is HTMLElement => el instanceof HTMLElement && el.tagName === "SECTION",
     );
     if (sections.length < 2) return;
-    // The sections that hold: the first, and the one before the closing call.
+    // Every section holds while the one after it slides over, except one
+    // with a form: nothing may cover a field or a button someone is using.
     const held = sections.flatMap((s, i) => {
       const next = sections[i + 1];
-      return next && (i === 0 || next.hasAttribute("data-finale")) ? [{ s, next }] : [];
+      return next && !s.querySelector("form") ? [{ s, next }] : [];
     });
     if (!held.length) return;
     for (const { s } of held) s.dataset.hold = "";

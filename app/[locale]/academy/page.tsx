@@ -3,6 +3,7 @@ import { AcademySpec } from "@/components/sections/AcademySpec";
 import { Audience } from "@/components/sections/Audience";
 import { CourseCard } from "@/components/sections/CourseCard";
 import { Faq } from "@/components/sections/Faq";
+import { JoinLink } from "@/components/sections/JoinLink";
 import { PageHero } from "@/components/sections/PageHero";
 import { SpecDrawing } from "@/components/sections/SpecDrawing";
 import { Track } from "@/components/sections/Track";
@@ -33,9 +34,7 @@ export default async function AcademyPage({ params }: { params: PageParams }) {
         lead={t("hero.lead")}
         actions={
           <>
-            <a href="#waitlist" className={buttonClassName("primary")}>
-              {t("hero.primary")}
-            </a>
+            <JoinLink label={t("hero.primary")} />
             <a href={site.social.youtube ?? "#"} className={buttonClassName("ghost")}>
               {t("hero.youtube")}
             </a>

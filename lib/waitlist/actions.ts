@@ -3,9 +3,20 @@
 import { hasLocale } from "next-intl";
 import { routing } from "@/lib/i18n/routing";
 import { saveWaitlistEntry } from "./store";
-import { HONEYPOT_FIELD, isValidEmail, normalizeEmail, type WaitlistState } from "./validate";
+import {
+  HONEYPOT_FIELD,
+  isChoice,
+  isValidEmail,
+  normalizeEmail,
+  PROBLEM_MAX_LENGTH,
+  QUESTION_KEYS,
+  type WaitlistState,
+} from "./validate";
 
-/** Server action behind the waitlist form. Stores only email, language and time. */
+/**
+ * Server action behind the signup form. Stores the email, the three answers,
+ * the optional problem, the page language and the time; nothing else.
+ */
 export async function joinWaitlist(
   _previous: WaitlistState,
   formData: FormData,
@@ -18,13 +29,32 @@ export async function joinWaitlist(
 
   const rawEmail = formData.get("email");
   const email = typeof rawEmail === "string" ? normalizeEmail(rawEmail) : "";
-  if (!isValidEmail(email)) {
-    return { status: "invalid" };
+  const missing = QUESTION_KEYS.filter((q) => !isChoice(q, formData.get(q)));
+  if (!isValidEmail(email) || missing.length > 0) {
+    return { status: "invalid", missing };
   }
+
+  const field = formData.get("field");
+  const stage = formData.get("stage");
+  const goal = formData.get("goal");
+  if (!isChoice("field", field) || !isChoice("stage", stage) || !isChoice("goal", goal)) {
+    return { status: "invalid", missing };
+  }
+
+  const rawProblem = formData.get("problem");
+  const problem =
+    typeof rawProblem === "string" ? rawProblem.trim().slice(0, PROBLEM_MAX_LENGTH) : "";
 
   const rawLocale = formData.get("locale");
   const locale = hasLocale(routing.locales, rawLocale) ? rawLocale : routing.defaultLocale;
 
-  const { ok } = await saveWaitlistEntry({ email, locale });
+  const { ok } = await saveWaitlistEntry({
+    email,
+    locale,
+    field,
+    stage,
+    goal,
+    problem: problem || null,
+  });
   return { status: ok ? "success" : "error" };
 }

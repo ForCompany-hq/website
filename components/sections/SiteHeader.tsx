@@ -43,10 +43,7 @@ export async function SiteHeader() {
       }
       // The logo's bar is the header's accent, so the button stays neutral.
       action={
-        <Link
-          href={{ pathname: PAGES.academy, hash: "waitlist" }}
-          className={buttonClassName("secondary", "sm")}
-        >
+        <Link href={PAGES.join} className={buttonClassName("secondary", "sm")}>
           {t("cta")}
         </Link>
       }

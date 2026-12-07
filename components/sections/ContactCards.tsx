@@ -27,7 +27,7 @@ export async function ContactCards() {
         <div className={`reveal scroll-rise ${styles.card}`} data-accent="academy">
           <h2 className={styles.title}>{t("academy.title")}</h2>
           <p className={styles.body}>{t("academy.body")}</p>
-          <Link href={{ pathname: PAGES.academy, hash: "waitlist" }} className="bar-link">
+          <Link href={PAGES.join} className="bar-link">
             {t("academy.link")}
           </Link>
         </div>

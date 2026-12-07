@@ -31,6 +31,10 @@
     "privacy": {
       "title": "Privacy at FOR",
       "description": "What the FOR website stores about you, why, where, and how to have it deleted."
+    },
+    "join": {
+      "title": "Reserve your seat — FOR Academy",
+      "description": "Join the waitlist for the first FOR Academy course: your email, field, stage and where you want to get to. One minute."
     }
   },
   "common": {
@@ -66,19 +70,32 @@
       "pause": "Pause the intro film",
       "company": "An engineering-driven technology company for applied intelligence.",
       "units": "FOR Academy · FOR Tech",
-      "plan": ["FOR", "Plan v1", "2026"],
+      "plan": [
+        "FOR",
+        "Plan v1",
+        "2026"
+      ],
       "academy": {
         "tag": "FOR Academy · starting now",
         "title": "Students come in with a question and leave with a project that works.",
         "body": "For university students, graduates, and anyone growing their skills.",
-        "steps": ["Why", "How", "Build", "Limits"],
+        "steps": [
+          "Why",
+          "How",
+          "Build",
+          "Limits"
+        ],
         "exit": "Job market"
       },
       "tech": {
         "tag": "FOR Tech · Soon",
         "title": "We sit with the client, understand the problem, and build the solution.",
         "body": "For small and medium-sized companies and startups.",
-        "services": ["Business automation", "Smart assistants", "Custom solutions"],
+        "services": [
+          "Business automation",
+          "Smart assistants",
+          "Custom solutions"
+        ],
         "client": "Client"
       }
     }
@@ -250,7 +267,12 @@
       "status": "In preparation",
       "title": "Python and AI Engineering",
       "subtitle": "From your first line of code to an AI app deployed on the internet.",
-      "facts": ["16 chapters", "4 phases", "16 projects", "Taught in Arabic"],
+      "facts": [
+        "16 chapters",
+        "4 phases",
+        "16 projects",
+        "Taught in Arabic"
+      ],
       "price": "A paid course; the first episodes are free.",
       "more": "See the course page and full syllabus",
       "seat": {
@@ -261,7 +283,7 @@
   },
   "waitlist": {
     "title": "The first course is in the works.",
-    "body": "Leave your email and we'll tell you when it's out. No spam.",
+    "body": "Reserve your seat and we'll tell you when it's out. One minute: your email, your field, and where you want to get to.",
     "label": "Email",
     "placeholder": "name@example.com",
     "submit": "Notify me",
@@ -273,7 +295,8 @@
     "errorPrefix": "Error:",
     "privacy": "We store only your email, the page language and the time, and only use them to tell you about the Academy.",
     "honeypot": "Leave this field empty",
-    "privacyLink": "How we handle your email"
+    "privacyLink": "How we handle your email",
+    "cta": "Reserve your seat"
   },
   "tech": {
     "hero": {
@@ -376,11 +399,41 @@
     },
     "academy": {
       "title": "Waiting for the first course?",
-      "body": "Join the waitlist and we'll tell you when it's out.",
-      "link": "Join the waitlist"
+      "body": "Reserve your seat in the first course and we'll tell you when it's out.",
+      "link": "Reserve your seat"
     },
     "social": {
       "title": "Follow"
+    },
+    "form": {
+      "title": "Write to us here",
+      "intro": "Your message comes straight to our inbox, and we reply to your email.",
+      "name": "Name",
+      "email": "Your email",
+      "emailPlaceholder": "name@example.com",
+      "topic": "What is it about?",
+      "topics": {
+        "academy": "FOR Academy",
+        "tech": "A project for your company (FOR Tech)",
+        "partnership": "Partnership",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Write what you'd like to say…",
+      "count": "{n} of {max}",
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email, like name@example.com.",
+      "submit": "Send message",
+      "submitting": "Sending…",
+      "privacy": "We use your name, email and message only to reply to you.",
+      "success": {
+        "title": "Your message is in.",
+        "body": "We'll reply to your email soon."
+      },
+      "successPrefix": "Sent:",
+      "error": "We couldn't send your message just now. Try again shortly, or email us at {email}.",
+      "errorPrefix": "Error:",
+      "honeypot": "Leave this field empty"
     }
   },
   "footer": {
@@ -403,15 +456,15 @@
     "lead": "What we store about you, why, and how to have it deleted.",
     "store": {
       "title": "What we store",
-      "body": "When you join the FOR Academy waitlist we store three things only: your email, the language of the page you signed up on, and the time. We do not ask for your name or phone number."
+      "body": "When you join the FOR Academy waitlist we store: your email, your field of study, your stage of study or work, your goal, and a description of a problem you want to solve if you write one, plus the language of the page and the time. When you write to us from the contact page we store your name, email, the topic and your message. We do not ask for your phone number."
     },
     "use": {
       "title": "Why",
-      "body": "To tell you when the first FOR Academy course starts, and to send Academy news only. We do not sell your email or share it with anyone for marketing."
+      "body": "To tell you when the first FOR Academy course starts and to send Academy news, to understand who is signing up and what they need so we can shape the course, and to reply to your messages. We do not sell your data or share it with anyone for marketing."
     },
     "where": {
       "title": "Where",
-      "body": "The list is kept in a Supabase database in Frankfurt, Germany. It cannot be read or changed from a browser; only the website's server writes to it."
+      "body": "The data is kept in a Supabase database in Frankfurt, Germany. It cannot be read or changed from a browser; only the website's server writes to it. Contact-page messages are also sent to our inbox through the email service Resend."
     },
     "not": {
       "title": "What we do not do",
@@ -419,9 +472,9 @@
     },
     "delete": {
       "title": "Deleting your data",
-      "body": "Email us at {email} from the address you signed up with, and we will remove it from the list."
+      "body": "Email us at {email} from the address you used, and we will delete your data."
     },
-    "updated": "Last updated: 6 December 2026."
+    "updated": "Last updated: 7 December 2026."
   },
   "coursePage": {
     "code": "COURSE 01",
@@ -490,6 +543,71 @@
         "practice": "Practice",
         "project": "Project"
       }
+    }
+  },
+  "join": {
+    "hero": {
+      "title": "Reserve your seat in the first course.",
+      "lead": "One minute. We ask your field, your stage and where you want to get to, so we build the course for real people, not guesses."
+    },
+    "form": {
+      "email": {
+        "label": "Email",
+        "placeholder": "name@example.com",
+        "invalid": "Enter a valid email, like name@example.com."
+      },
+      "field": {
+        "legend": "What do you study?",
+        "options": {
+          "computer_engineering": "Computer engineering",
+          "computer_science": "Computer science",
+          "information_systems": "Information systems",
+          "engineering": "Another engineering field",
+          "science": "Another science field",
+          "other": "A non-science field",
+          "not_university": "Not at university"
+        }
+      },
+      "stage": {
+        "legend": "Where are you now?",
+        "options": {
+          "years_1_2": "Year 1 or 2",
+          "years_3_4": "Year 3 or 4",
+          "years_5_plus": "Year 5 or later",
+          "graduate": "Graduate",
+          "employed": "Working",
+          "self_learning": "Learning on my own"
+        }
+      },
+      "goal": {
+        "legend": "Where do you want to get to?",
+        "options": {
+          "ai_job": "A job as an AI engineer",
+          "own_project": "My own project or company",
+          "current_work": "Using AI in my current job",
+          "research": "Graduate study or research",
+          "understand": "Understanding how it works"
+        }
+      },
+      "required": "Pick one.",
+      "problem": {
+        "label": "Is there a real problem you want to solve with AI? (optional)",
+        "hint": "Tell us in a couple of lines. It could become a project in the course.",
+        "placeholder": "For example: a tool that summarises my lectures and writes practice questions.",
+        "count": "{n} of {max}"
+      },
+      "submit": "Reserve my seat",
+      "submitting": "Sending…",
+      "privacy": "We store your email, your answers, the page language and the time, and only use them to tell you about the course and to shape it. We don't ask for your name or phone number.",
+      "success": {
+        "title": "Your seat is on the list.",
+        "body": "We'll email you when the course starts. Thanks for your answers: we'll build on them.",
+        "link": "Back to the course page"
+      },
+      "successPrefix": "Saved:",
+      "error": "We couldn't sign you up just now. Try again in a moment.",
+      "errorPrefix": "Error:",
+      "honeypot": "Leave this field empty"
     }
   }
 }

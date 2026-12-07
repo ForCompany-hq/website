@@ -1,0 +1,109 @@
+.form {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 760px;
+}
+
+.email {
+  max-width: 480px;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.privacy {
+  max-width: 60ch;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Bots fill every field; people never see this one. */
+.honeypot {
+  position: absolute;
+  inset-inline-start: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.status:empty {
+  display: none;
+}
+
+.error {
+  padding: var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* Done: the blank closes under the confirmation. */
+.done {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 640px;
+}
+
+.bar {
+  width: 54px;
+  height: 10px;
+  background: var(--academy-gold);
+  transform-origin: var(--origin-start, left);
+}
+
+.doneTitle {
+  font: 700 clamp(28px, 4vw, 40px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.doneTitle:lang(ar) {
+  font-family: var(--font-arabic, inherit);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.doneBody {
+  color: var(--ink-muted);
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: close 0.6s var(--ease-draw) both;
+  }
+
+  .doneTitle,
+  .doneBody {
+    animation: up 0.5s var(--ease-snap) 0.15s both;
+  }
+}
+
+@keyframes close {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Two short fields side by side on wide screens. */
+.pair {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}

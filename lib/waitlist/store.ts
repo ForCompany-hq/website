@@ -1,9 +1,17 @@
 import type { Locale } from "@/lib/i18n/routing";
+import type { FIELDS, GOALS, STAGES } from "./validate";
 
-export type WaitlistEntry = { email: string; locale: Locale };
+export type WaitlistEntry = {
+  email: string;
+  locale: Locale;
+  field: (typeof FIELDS)[number];
+  stage: (typeof STAGES)[number];
+  goal: (typeof GOALS)[number];
+  problem: string | null;
+};
 
 /**
- * Saves one waitlist entry. Server only.
+ * Saves one signup (email, answers, optional problem). Server only.
  *
  * With SUPABASE_URL and SUPABASE_SECRET_KEY set, inserts into the `waitlist`
  * table through Supabase's REST API (no client library needed). The table has
@@ -30,7 +38,7 @@ export async function saveWaitlistEntry(entry: WaitlistEntry): Promise<{ ok: boo
         "Content-Type": "application/json",
         Prefer: "resolution=ignore-duplicates,return=minimal",
       },
-      body: JSON.stringify({ email: entry.email, locale: entry.locale }),
+      body: JSON.stringify(entry),
       cache: "no-store",
     });
     return { ok: response.ok };

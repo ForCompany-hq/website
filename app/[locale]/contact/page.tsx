@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ContactCards } from "@/components/sections/ContactCards";
+import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
@@ -15,6 +16,7 @@ export default async function ContactPage({ params }: { params: PageParams }) {
   return (
     <>
       <PageHero id="contact-title" title={t("title")} lead={t("lead")} />
+      <ContactFormSection />
       <ContactCards />
     </>
   );

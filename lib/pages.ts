@@ -5,6 +5,7 @@ export const PAGES = {
   home: "/",
   academy: "/academy",
   course: "/academy/python-ai-engineering",
+  join: "/academy/join",
   tech: "/tech",
   about: "/about",
   contact: "/contact",

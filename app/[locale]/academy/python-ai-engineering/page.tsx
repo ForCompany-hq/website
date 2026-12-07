@@ -2,8 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { CourseVideo } from "@/components/sections/CourseVideo";
 import { EpisodeList } from "@/components/sections/EpisodeList";
 import { PageHero } from "@/components/sections/PageHero";
-import { waitlistCopy } from "@/components/sections/Waitlist";
-import { WaitlistForm } from "@/components/sections/WaitlistForm";
+import { JoinLink } from "@/components/sections/JoinLink";
 import { buttonClassName } from "@/components/ui/Button";
 import { course, episodeCount, introVideo, isFree, tr } from "@/lib/course";
 import { pageMetadata } from "@/lib/metadata";
@@ -54,9 +53,7 @@ export default async function CoursePage({ params }: { params: PageParams }) {
         lead={tr(course.subtitle, locale)}
         actions={
           <>
-            <a href="#seat" className={buttonClassName("primary")}>
-              {t("seat.title")}
-            </a>
+            <JoinLink label={t("seat.title")} />
             <a href="#path" className={buttonClassName("ghost")}>
               {t("path.cta")}
             </a>
@@ -220,7 +217,6 @@ export default async function CoursePage({ params }: { params: PageParams }) {
       </section>
 
       <section
-        data-finale
         id="seat"
         className="section blueprint"
         data-surface="dark"
@@ -234,7 +230,9 @@ export default async function CoursePage({ params }: { params: PageParams }) {
             </h2>
             <p className="section-intro">{t("seat.body")}</p>
           </div>
-          <WaitlistForm locale={locale} copy={await waitlistCopy()} />
+          <div>
+            <JoinLink label={t("seat.title")} />
+          </div>
         </div>
       </section>
     </>

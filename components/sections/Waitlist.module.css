@@ -29,3 +29,7 @@
     align-items: start;
   }
 }
+
+.cta {
+  align-self: center;
+}

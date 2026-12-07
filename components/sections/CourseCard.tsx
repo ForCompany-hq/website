@@ -1,14 +1,12 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
-import { WaitlistForm } from "./WaitlistForm";
-import { waitlistCopy } from "./Waitlist";
+import { JoinLink } from "./JoinLink";
 import styles from "./CourseCard.module.css";
 
 /** The first course as a card, with "reserve a seat" (the waitlist) beside it. */
 export async function CourseCard() {
   const t = await getTranslations("academy.course");
-  const locale = await getLocale();
   const facts = t.raw("facts") as string[];
 
   return (
@@ -43,7 +41,7 @@ export async function CourseCard() {
         <div id="waitlist" className={styles.seat}>
           <h3 className={styles.seatTitle}>{t("seat.title")}</h3>
           <p className={styles.seatBody}>{t("seat.body")}</p>
-          <WaitlistForm locale={locale} copy={await waitlistCopy()} />
+          <JoinLink label={t("seat.title")} />
         </div>
       </div>
     </section>

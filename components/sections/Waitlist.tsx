@@ -1,17 +1,15 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
-import { WaitlistForm } from "./WaitlistForm";
+import { JoinLink } from "./JoinLink";
 import styles from "./Waitlist.module.css";
 
 export async function Waitlist() {
   const t = await getTranslations("waitlist");
-  const locale = await getLocale();
 
   return (
     <section
-      data-finale
       id="waitlist"
       className="section"
       data-surface="dark"
@@ -30,26 +28,10 @@ export async function Waitlist() {
             <Link href={PAGES.privacy}>{t("privacyLink")}</Link>
           </p>
         </div>
-        <WaitlistForm locale={locale} copy={await waitlistCopy()} />
+        <div className={styles.cta}>
+          <JoinLink label={t("cta")} />
+        </div>
       </div>
     </section>
   );
-}
-
-/** The form's text, shared by every place the waitlist form appears. */
-export async function waitlistCopy() {
-  const t = await getTranslations("waitlist");
-  return {
-    label: t("label"),
-    placeholder: t("placeholder"),
-    submit: t("submit"),
-    submitting: t("submitting"),
-    success: t("success"),
-    successPrefix: t("successPrefix"),
-    invalid: t("invalid"),
-    error: t("error"),
-    errorPrefix: t("errorPrefix"),
-    privacy: t("privacy"),
-    honeypot: t("honeypot"),
-  };
 }

@@ -212,15 +212,20 @@ a {
 :root {
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-draw: cubic-bezier(0.3, 0, 0.1, 1);
+  /* Arrivals: quick off the mark, settles firmly. */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 0.16s;
   --dur: 0.32s;
-  --dur-slow: 0.6s;
+  --dur-slow: 0.55s;
 }
 
 /* Off screen, looping animations hold still: no paint, no battery. */
 [data-offscreen] *,
 [data-offscreen] *::before,
-[data-offscreen] *::after {
+[data-offscreen] *::after,
+[data-covered] *,
+[data-covered] *::before,
+[data-covered] *::after {
   animation-play-state: paused !important;
 }
 
@@ -244,6 +249,40 @@ a {
 }
 
 /*
+ * Sections hand over to each other (SectionStack): each holds still at its end
+ * while the next slides over it and it sinks into the graphite stage behind.
+ * Sticky only once the script has measured the offsets.
+ */
+html[data-stack] main {
+  background: var(--graphite);
+}
+
+html[data-stack] main > section {
+  position: sticky;
+}
+
+:where(html[data-stack] main > section) {
+  background-color: var(--surface);
+}
+
+/* The darkening: a graphite veil over the covered section (opacity only). */
+@property --cover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+html[data-stack] main > section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--graphite);
+  opacity: var(--cover);
+  pointer-events: none;
+}
+
+/*
  * Every section moves as it arrives (SectionMotion sets the attributes): its
  * parts rise into place one after another, then lists follow item by item.
  * Hidden only once the script runs and only below the first screen, so no
@@ -254,7 +293,7 @@ html[data-motion] main section:not([data-in]) :is(.container > *, .container > *
 }
 
 main section[data-in="go"] :is(.container > *, .reveal) {
-  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation: rise var(--dur-slow) var(--ease-snap) backwards;
   animation-delay: calc(var(--k, 0) * 90ms);
   /* An arrival always finishes, even if the section has already scrolled away. */
   animation-play-state: running !important;
@@ -263,7 +302,7 @@ main section[data-in="go"] :is(.container > *, .reveal) {
 /* Lists and grids inside a section: each item a beat after the one before. */
 main section[data-in="go"] .container > :is(ul, ol, dl) > :is(li, div),
 main section[data-in="go"] .container > * > :is(ul, ol, dl, div) > :is(li, div) {
-  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation: rise var(--dur-slow) var(--ease-snap) backwards;
   animation-delay: calc(180ms + var(--n, 0) * 70ms);
   animation-play-state: running !important;
 }
@@ -302,7 +341,7 @@ main section[data-in="go"] .container > * > :is(ul, ol, dl, div) > :is(li, div) 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(36px);
   }
 }
 

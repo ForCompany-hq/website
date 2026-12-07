@@ -11,6 +11,7 @@ import { site } from "@/lib/site";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import { SectionMotion } from "@/components/ui/SectionMotion";
+import { SectionStack } from "@/components/ui/SectionStack";
 
 type Params = Promise<{ locale: string }>;
 
@@ -75,6 +76,7 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter />
           <SectionMotion />
+          <SectionStack />
         </NextIntlClientProvider>
       </body>
     </html>

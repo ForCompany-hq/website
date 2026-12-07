@@ -32,18 +32,6 @@ export function tr(text: Text, locale: Locale): string {
   return (locale === "en" ? text.en : undefined) ?? text.ar;
 }
 
-/**
- * The course introduction video: the animated course roadmap, copied from
- * academy-course (courses/01-python-for-ai/track/roadmap.mp4) into
- * public/videos with fast start, and served by the website itself. It has
- * no sound, so it plays muted on a loop. A YouTube ID, when set, replaces it.
- */
-export const introVideo: { src: string | null; poster: string | null; youtubeId: string | null } = {
-  src: "/videos/course-01-roadmap.mp4",
-  poster: "/videos/course-01-roadmap.jpg",
-  youtubeId: null,
-};
-
 /** The course trailer, played as the opening of the course page (picture and sound as delivered). */
 export const trailer = {
   src: "/videos/course-01-trailer.mp4",

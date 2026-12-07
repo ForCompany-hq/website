@@ -1,43 +1,44 @@
 /*
- * The first screen of the course page: the trailer, centred on graphite,
- * as large as the screen allows at 16:9, with two quiet controls under it.
+ * The first screen of the course page: the trailer runs edge to edge, with no
+ * frame, border or corners, as if the page itself were playing it. Its
+ * background is the site's graphite, and the strip below takes the exact colour
+ * the browser shows at the video's edge, so they meet without a seam. Two quiet controls sit in a strip of the same colour below.
  */
 .trailer {
+  --strip: 72px;
   display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--gutter);
-  background: var(--graphite);
-}
-
-/* Wide screens: the trailer takes the whole first screen. On phones it is as
-   wide as the screen, and the page goes on right under it. */
-@media (min-width: 900px) {
-  .trailer {
-    min-height: calc(100svh - var(--header-h, 76px));
-    padding-block: var(--space-4) var(--space-6);
-  }
+  /* The video's own background; replaced in the browser by the colour it
+     actually renders at the video's edge (see CourseTrailer.tsx). */
+  background: var(--edge, #131311);
 }
 
 .stage {
-  /* As wide as fits both the width and the height left for it. */
-  width: min(100%, calc((100svh - var(--header-h, 72px) - 120px) * 16 / 9));
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: #000;
+}
+
+/* Wide screens: the trailer and its strip take exactly the first screen;
+   where the screen is wider than 16:9, it fills it and trims the top and bottom
+   edges a little rather than showing bars. */
+@media (min-width: 900px) {
+  .stage {
+    max-height: calc(100svh - var(--header-h, 76px) - var(--strip));
+  }
 }
 
 .video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .controls {
   display: flex;
+  min-height: var(--strip);
+  padding: var(--space-3) var(--gutter);
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;

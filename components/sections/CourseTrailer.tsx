@@ -28,6 +28,7 @@ export function CourseTrailer({
   next: string;
 }) {
   const video = useRef<HTMLVideoElement>(null);
+  const section = useRef<HTMLElement>(null);
   const [sound, setSound] = useState(false);
   const [ended, setEnded] = useState(false);
 
@@ -46,7 +47,40 @@ export function CourseTrailer({
       { threshold: 0.25 },
     );
     seen.observe(v);
-    return () => seen.disconnect();
+
+    // Browsers decode the video's blacks slightly differently (colour range), so
+    // the strip under it takes the colour this browser actually shows at the
+    // video's edge: one seamless surface, whatever the browser.
+    const sample = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = c.height = 8;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        if (!g || !v.videoWidth) return;
+        g.drawImage(v, 0, 0, 8, 8, 0, 0, 8, 8);
+        const d = g.getImageData(0, 0, 8, 8).data;
+        let r = 0, gr = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          r += d[i]!;
+          gr += d[i + 1]!;
+          b += d[i + 2]!;
+        }
+        const n = d.length / 4;
+        section.current?.style.setProperty(
+          "--edge",
+          `rgb(${Math.round(r / n)} ${Math.round(gr / n)} ${Math.round(b / n)})`,
+        );
+      } catch {
+        /* keep the default colour */
+      }
+    };
+    v.addEventListener("playing", sample, { once: true });
+    v.addEventListener("loadeddata", sample, { once: true });
+    return () => {
+      seen.disconnect();
+      v.removeEventListener("playing", sample);
+      v.removeEventListener("loadeddata", sample);
+    };
   }, []);
 
   const playWithSound = () => {
@@ -81,7 +115,7 @@ export function CourseTrailer({
   };
 
   return (
-    <section className={styles.trailer} data-surface="dark" aria-label={label}>
+    <section ref={section} className={styles.trailer} data-surface="dark" aria-label={label}>
       <div className={styles.stage}>
         <video
           ref={video}

@@ -1,11 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { CourseTrailer } from "@/components/sections/CourseTrailer";
-import { CourseVideo } from "@/components/sections/CourseVideo";
 import { EpisodeList } from "@/components/sections/EpisodeList";
 import { PageHero } from "@/components/sections/PageHero";
 import { JoinLink } from "@/components/sections/JoinLink";
 import { buttonClassName } from "@/components/ui/Button";
-import { course, episodeCount, introVideo, isFree, trailer, tr } from "@/lib/course";
+import { course, episodeCount, isFree, trailer, tr } from "@/lib/course";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 import styles from "./page.module.css";
@@ -14,7 +13,7 @@ export async function generateMetadata({ params }: { params: PageParams }) {
   return pageMetadata(await metadataLocale(params), "course");
 }
 
-/** Course 01: the introduction video, what you will be able to do, the path, and a seat. */
+/** Course 01: the trailer, what you will be able to do, the path, and a seat. */
 export default async function CoursePage({ params }: { params: PageParams }) {
   const locale = await setupPage(params);
   const t = await getTranslations("coursePage");
@@ -71,17 +70,6 @@ export default async function CoursePage({ params }: { params: PageParams }) {
               {t("path.cta")}
             </a>
           </>
-        }
-        aside={
-          <CourseVideo
-            src={introVideo.src}
-            poster={introVideo.poster}
-            youtubeId={introVideo.youtubeId}
-            title={t("video.title")}
-            play={t("video.play")}
-            soon={t("video.soon")}
-            note={t("video.note")}
-          />
         }
       />
 

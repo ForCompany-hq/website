@@ -484,12 +484,6 @@
   "coursePage": {
     "code": "COURSE 01",
     "status": "In preparation",
-    "video": {
-      "title": "Course introduction",
-      "play": "Play the introduction",
-      "soon": "Introduction video coming soon",
-      "note": "The video is on YouTube and only loads when you press play."
-    },
     "facts": {
       "chapters": "{n} chapters",
       "episodes": "{n} episodes",

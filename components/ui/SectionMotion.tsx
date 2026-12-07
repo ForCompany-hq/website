@@ -9,6 +9,7 @@ import { useEffect } from "react";
  *   place one after another (CSS, transform and opacity only).
  * - Sections already on screen when a page loads stay as they are, so the
  *   first paint is never held back.
+ * - Numbers marked data-count count up from zero as their section arrives.
  * - A section off screen gets data-offscreen: its looping animations pause.
  * - On navigation inside the site, the new page rises in under the page bar.
  * Nothing runs for visitors who ask for reduced motion, and without
@@ -35,7 +36,10 @@ export function SectionMotion() {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const s = e.target as HTMLElement;
-          s.dataset.in ??= "go";
+          if (!s.dataset.in) {
+            s.dataset.in = "go";
+            for (const el of s.querySelectorAll<HTMLElement>("[data-count]")) countUp(el);
+          }
           enter.unobserve(s);
         }
       },
@@ -78,4 +82,31 @@ export function SectionMotion() {
   }, [pathname]);
 
   return null;
+}
+
+/** Counts the first number in an element up from zero, without moving the layout. */
+function countUp(el: HTMLElement) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node as Text;
+    const match = /\d+/.exec(text.data);
+    if (!match) continue;
+    const target = Number(match[0]);
+    const before = text.data.slice(0, match.index);
+    const after = text.data.slice(match.index + match[0].length);
+    // Hold the box at its final width while the digits run.
+    el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+    const start = performance.now();
+    const duration = 1100;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - p) ** 3;
+      text.data = `${before}${Math.round(target * eased)}${after}`;
+      if (p < 1) requestAnimationFrame(step);
+      else el.style.minWidth = "";
+    };
+    text.data = `${before}0${after}`;
+    requestAnimationFrame(step);
+    return;
+  }
 }

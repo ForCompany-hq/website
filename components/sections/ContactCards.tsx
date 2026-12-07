@@ -13,7 +13,7 @@ export async function ContactCards() {
   return (
     <section id="channels" className="section">
       <div className={`container ${styles.grid}`}>
-        <div className={`reveal ${styles.card} ${styles.wide}`}>
+        <div className={`reveal scroll-rise ${styles.card} ${styles.wide}`}>
           <h2 className={styles.title}>{t("email.title")}</h2>
           {site.email ? (
             <a href={`mailto:${site.email}`} dir="ltr" className={styles.email}>
@@ -24,7 +24,7 @@ export async function ContactCards() {
           )}
         </div>
 
-        <div className={`reveal ${styles.card}`} data-accent="academy">
+        <div className={`reveal scroll-rise ${styles.card}`} data-accent="academy">
           <h2 className={styles.title}>{t("academy.title")}</h2>
           <p className={styles.body}>{t("academy.body")}</p>
           <Link href={{ pathname: PAGES.academy, hash: "waitlist" }} className="bar-link">
@@ -32,7 +32,7 @@ export async function ContactCards() {
           </Link>
         </div>
 
-        <div className={`reveal ${styles.card}`}>
+        <div className={`reveal scroll-rise ${styles.card}`}>
           <h2 className={styles.title}>{t("social.title")}</h2>
           {/* TODO(ceo): Instagram link in lib/site.ts. */}
           <ul className={styles.list}>

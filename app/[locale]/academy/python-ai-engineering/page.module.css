@@ -35,6 +35,7 @@
 }
 
 .facts li {
+  font-variant-numeric: tabular-nums;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line-strong);
   font-weight: 600;

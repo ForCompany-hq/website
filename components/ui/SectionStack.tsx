@@ -4,16 +4,15 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Sections hand over to each other as the page scrolls: each one holds still
- * once its end reaches the bottom of the screen, and the next one slides up
- * over it while it sinks back (it shrinks a little and darkens into the
- * graphite stage behind, under a graphite veil).
+ * Two handovers a page, no more: the opening section holds still and the next
+ * slides up over it, and the closing call (a section marked data-finale)
+ * slides over the one before it. The held section sinks back a little under a
+ * graphite veil. Every other section scrolls normally and has its own motion.
  *
  * Cheap by design: one passive scroll listener, at most one update per frame,
- * reads before writes, and only a transform and a veil's opacity change, so the
- * compositor does the moving. Sticky positions are measured once per resize.
- * Off under prefers-reduced-motion and without JavaScript (the page then
- * simply scrolls).
+ * reads before writes, and only a transform and a veil's opacity change, so
+ * the compositor does the moving. Sticky offsets are measured once per resize.
+ * Off under prefers-reduced-motion and without JavaScript.
  */
 const SCALE = 0.08; // how far a covered section shrinks
 const FADE = 0.65; // how far it darkens
@@ -30,16 +29,23 @@ export function SectionStack() {
       (el): el is HTMLElement => el instanceof HTMLElement && el.tagName === "SECTION",
     );
     if (sections.length < 2) return;
+    // The sections that hold: the first, and the one before the closing call.
+    const held = sections.flatMap((s, i) => {
+      const next = sections[i + 1];
+      return next && (i === 0 || next.hasAttribute("data-finale")) ? [{ s, next }] : [];
+    });
+    if (!held.length) return;
+    for (const { s } of held) s.dataset.hold = "";
 
     let vh = window.innerHeight;
-    // Height of each section's part on screen while it holds still.
-    let held: number[] = [];
-    const last = new Array<number>(sections.length).fill(0);
+    // Height of each held section's part on screen while it holds still.
+    let shown: number[] = [];
+    const last = new Array<number>(held.length).fill(0);
 
     const place = () => {
       vh = window.innerHeight;
-      held = sections.map((s) => Math.min(s.offsetHeight, vh));
-      for (const s of sections) {
+      shown = held.map(({ s }) => Math.min(s.offsetHeight, vh));
+      for (const { s } of held) {
         const h = s.offsetHeight;
         // Holds still when its end meets the bottom of the screen.
         s.style.top = `${Math.min(0, vh - h)}px`;
@@ -51,13 +57,13 @@ export function SectionStack() {
     const update = () => {
       frame = 0;
       // Read every position first, then write.
-      const tops = sections.map((s) => s.getBoundingClientRect().top);
-      for (let i = 0; i < sections.length - 1; i++) {
-        const s = sections[i];
-        const nextTop = tops[i + 1];
+      const tops = held.map(({ next }) => next.getBoundingClientRect().top);
+      for (let i = 0; i < held.length; i++) {
+        const s = held[i]?.s;
+        const nextTop = tops[i];
         if (!s || nextTop === undefined) continue;
         // How much of its on-screen part the next section now covers.
-        const d = held[i] ?? vh;
+        const d = shown[i] ?? vh;
         const p = Math.min(1, Math.max(0, 1 - nextTop / d));
         const q = Math.round(p * 1000) / 1000;
         if (q === last[i]) continue;
@@ -88,9 +94,8 @@ export function SectionStack() {
 
     // A keyboard user who tabs into a section that is being covered sees it uncovered.
     const onFocus = (e: FocusEvent) => {
-      const i = sections.findIndex((s) => s.contains(e.target as Node));
-      const next = sections[i + 1];
-      if (i < 0 || !next) return;
+      const next = held.find(({ s }) => s.contains(e.target as Node))?.next;
+      if (!next) return;
       const hidden = vh - next.getBoundingClientRect().top;
       if (hidden > 0) window.scrollBy({ top: -hidden, behavior: "instant" });
     };
@@ -99,7 +104,7 @@ export function SectionStack() {
     root.dataset.stack = "";
     update();
     const ro = new ResizeObserver(onResize);
-    for (const s of sections) ro.observe(s);
+    for (const { s } of held) ro.observe(s);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     main.addEventListener("focusin", onFocus);
@@ -111,7 +116,8 @@ export function SectionStack() {
       window.removeEventListener("resize", onResize);
       main.removeEventListener("focusin", onFocus);
       delete root.dataset.stack;
-      for (const s of sections) {
+      for (const { s } of held) {
+        delete s.dataset.hold;
         s.style.top = s.style.transform = s.style.willChange = "";
         s.style.removeProperty("--cover");
         s.style.transformOrigin = "";

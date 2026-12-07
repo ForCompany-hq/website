@@ -11,6 +11,7 @@ export async function Waitlist() {
 
   return (
     <section
+      data-finale
       id="waitlist"
       className="section"
       data-surface="dark"

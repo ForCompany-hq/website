@@ -79,7 +79,9 @@ export default async function CoursePage({ params }: { params: PageParams }) {
         <div className="container">
           <ul className={styles.facts}>
             {facts.map((f) => (
-              <li key={f}>{f}</li>
+              <li key={f} data-count>
+                {f}
+              </li>
             ))}
           </ul>
           <p className={styles.price}>{t("price")}</p>
@@ -218,6 +220,7 @@ export default async function CoursePage({ params }: { params: PageParams }) {
       </section>
 
       <section
+        data-finale
         id="seat"
         className="section blueprint"
         data-surface="dark"

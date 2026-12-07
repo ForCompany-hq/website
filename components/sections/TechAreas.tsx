@@ -17,7 +17,7 @@ export async function TechAreas() {
         </div>
         <ul className={styles.list}>
           {ITEMS.map((item) => (
-            <li key={item} className={`reveal ${styles.item}`}>
+            <li key={item} className={`reveal scroll-rise ${styles.item}`}>
               <h3 className={styles.name}>{t(`items.${item}.name`)}</h3>
               <p className={styles.body}>{t(`items.${item}.body`)}</p>
               <ul className={styles.examples}>

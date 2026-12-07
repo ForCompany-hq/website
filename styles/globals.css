@@ -249,15 +249,19 @@ a {
 }
 
 /*
- * Sections hand over to each other (SectionStack): each holds still at its end
- * while the next slides over it and it sinks into the graphite stage behind.
+ * Two handovers a page (SectionStack): the opening section holds still while
+ * the next slides over it, and the closing call slides over the one before.
  * Sticky only once the script has measured the offsets.
  */
 html[data-stack] main {
   background: var(--graphite);
 }
 
-html[data-stack] main > section {
+html[data-motion] main > section {
+  position: relative;
+}
+
+html[data-stack] main > section[data-hold] {
   position: sticky;
 }
 
@@ -265,14 +269,14 @@ html[data-stack] main > section {
   background-color: var(--surface);
 }
 
-/* The darkening: a graphite veil over the covered section (opacity only). */
+/* The darkening: a graphite veil over the held section (opacity only). */
 @property --cover {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
 }
 
-html[data-stack] main > section::after {
+html[data-stack] main > section[data-hold]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -283,8 +287,13 @@ html[data-stack] main > section::after {
 }
 
 /*
- * Every section moves as it arrives (SectionMotion sets the attributes): its
- * parts rise into place one after another, then lists follow item by item.
+ * Arrivals (SectionMotion sets data-in). Each kind of thing has its own move,
+ * all from one vocabulary, so the site never repeats one effect everywhere:
+ * - the section's top edge is drawn across as a line (the blank opens),
+ * - its title rises out from behind that line,
+ * - text simply fades in after it,
+ * - list bars draw themselves, numbers count up (SectionMotion),
+ * - cards travel up with the scroll itself, each a beat after the last.
  * Hidden only once the script runs and only below the first screen, so no
  * content waits on JavaScript and the first paint is never held back.
  */
@@ -292,19 +301,77 @@ html[data-motion] main section:not([data-in]) :is(.container > *, .container > *
   opacity: 0;
 }
 
-main section[data-in="go"] :is(.container > *, .reveal) {
-  animation: rise var(--dur-slow) var(--ease-snap) backwards;
-  animation-delay: calc(var(--k, 0) * 90ms);
+/* Default: a quick fade, one part after another. */
+main section[data-in="go"] :is(.container > *, .container > * > *, .reveal) {
+  animation: fade var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(200ms + var(--k, 0) * 80ms + var(--n, 0) * 60ms);
   /* An arrival always finishes, even if the section has already scrolled away. */
   animation-play-state: running !important;
 }
 
-/* Lists and grids inside a section: each item a beat after the one before. */
-main section[data-in="go"] .container > :is(ul, ol, dl) > :is(li, div),
-main section[data-in="go"] .container > * > :is(ul, ol, dl, div) > :is(li, div) {
-  animation: rise var(--dur-slow) var(--ease-snap) backwards;
-  animation-delay: calc(180ms + var(--n, 0) * 70ms);
+/* The line: drawn along the section's top edge, then it hands over to the hairline. */
+html[data-motion] main > section:not([data-hold])::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start, left);
+  pointer-events: none;
+}
+
+main > section[data-in="go"]::before {
+  animation: line 1.1s var(--ease-draw) both;
   animation-play-state: running !important;
+}
+
+/* The title rises out from behind the line. */
+main section[data-in="go"] .section-title {
+  animation: unmask 0.8s var(--ease-snap) backwards;
+  animation-delay: 0.15s;
+}
+
+/* List bars draw themselves, one after another. */
+html[data-motion] main section li.reveal::before {
+  transform-origin: var(--origin-start, left);
+}
+
+main section[data-in="go"] li.reveal::before {
+  animation: bar 0.5s var(--ease-draw) backwards;
+  animation-delay: calc(350ms + var(--n, 0) * 110ms);
+  animation-play-state: running !important;
+}
+
+/* Cards travel up with the scroll, each a beat behind the one before. */
+@supports (animation-timeline: view()) {
+  html[data-motion] main section .scroll-rise {
+    opacity: 1;
+    animation-name: travel !important;
+    animation-duration: auto !important;
+    animation-timing-function: linear !important;
+    animation-fill-mode: both !important;
+    animation-delay: 0s !important;
+    /* Tied to the scroll, so the off-screen pause must not hold it back. */
+    animation-play-state: running !important;
+    animation-timeline: view() !important;
+    animation-range: entry calc(var(--lag, 0) * 12%) cover calc(25% + var(--lag, 0) * 6%) !important;
+  }
+
+  /* Side by side, each card trails the one before; stacked on a phone, none. */
+  @media (min-width: 900px) {
+    .scroll-rise {
+      --lag: var(--n, 0);
+    }
+  }
+
+  /* Their row is already in place: the cards themselves do the arriving. */
+  html[data-motion] main section .container > :has(> .scroll-rise) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }
 
 .container > :nth-child(2) {
@@ -338,10 +405,48 @@ main section[data-in="go"] .container > * > :is(ul, ol, dl, div) > :is(li, div) 
   --n: 6;
 }
 
-@keyframes rise {
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(36px);
+  }
+}
+
+@keyframes line {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes unmask {
+  from {
+    clip-path: inset(100% -0.2em -0.4em -0.2em);
+    transform: translateY(0.45em);
+  }
+  to {
+    clip-path: inset(-0.4em -0.2em -0.4em -0.2em);
+    transform: none;
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes travel {
+  from {
+    opacity: 0;
+    transform: translateY(96px);
   }
 }
 

@@ -18,7 +18,7 @@ export async function Units() {
         <div className={styles.grid}>
           {/* Built and opening: solid, dark, the Academy's gold. */}
           <article
-            className={`reveal ${styles.unit} ${styles.academy}`}
+            className={`reveal scroll-rise ${styles.unit} ${styles.academy}`}
             data-surface="dark"
             data-accent="academy"
             aria-labelledby="unit-academy"
@@ -37,7 +37,10 @@ export async function Units() {
           </article>
 
           {/* Still on the drawing board: drawn as a dashed outline on a grid. */}
-          <article className={`reveal ${styles.unit} ${styles.tech}`} aria-labelledby="unit-tech">
+          <article
+            className={`reveal scroll-rise ${styles.unit} ${styles.tech}`}
+            aria-labelledby="unit-tech"
+          >
             <h3 id="unit-tech" className={styles.logo}>
               <Logo unit="tech" ink="graphite" height={44} />
             </h3>

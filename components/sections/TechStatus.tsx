@@ -8,7 +8,7 @@ export async function TechStatus() {
   const common = await getTranslations("common");
 
   return (
-    <section id="status" className="section" aria-labelledby="status-title">
+    <section data-finale id="status" className="section" aria-labelledby="status-title">
       <div className={`container reveal ${styles.box}`}>
         <p className={styles.badge}>
           <span className={styles.slot} aria-hidden="true" />

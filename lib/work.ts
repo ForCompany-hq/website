@@ -14,6 +14,8 @@ export type Project = {
   name: Text;
   /** What it honestly is: client project, prototype, internal tool. */
   kind: Text;
+  /** Its founder, when it is one person's own product and not a FOR project. */
+  by?: Text;
   problem: Text;
   solution: Text;
   /** What it is made of, as far as its screens show; the stack once confirmed. */
@@ -26,6 +28,8 @@ export type Project = {
   wire: Src | null;
   /** One phone, cut to the device's edge. */
   phone: Src | null;
+  /** Its width over its height, when it is not 0.505. */
+  phoneRatio?: number;
   /** A caveat about the pictures, such as sample data. */
   note?: Text;
   link: string | null;

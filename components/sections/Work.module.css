@@ -205,6 +205,20 @@ html[dir="rtl"] :is(.wire, .shot) {
   font-size: 14px;
 }
 
+.by {
+  color: var(--ink-muted);
+  font-size: 17px;
+}
+
+.by strong {
+  margin-inline-start: var(--space-1);
+  color: var(--ink);
+}
+
+.side > a {
+  align-self: start;
+}
+
 .captions {
   display: grid;
   margin-block-start: var(--space-2);

@@ -44,6 +44,7 @@ export async function Work() {
               waiting={t("waiting")}
               wire={p.wire ? src(p.wire) : null}
               phone={p.phone ? src(p.phone) : null}
+              phoneRatio={p.phoneRatio}
               shots={p.shots.map((s) => ({
                 src: src(s.src),
                 title: tr(s.title, locale),
@@ -56,6 +57,11 @@ export async function Work() {
                   <h3 id={`work-name-${p.slug}`} className={styles.name}>
                     {tr(p.name, locale)}
                   </h3>
+                  {p.by ? (
+                    <p className={styles.by}>
+                      {t("founder")} <strong>{tr(p.by, locale)}</strong>
+                    </p>
+                  ) : null}
                 </>
               }
               foot={

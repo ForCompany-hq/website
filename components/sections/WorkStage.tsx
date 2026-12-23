@@ -20,6 +20,7 @@ export function WorkStage({
   shots,
   wire,
   phone,
+  phoneRatio,
   waiting,
   head,
   foot,
@@ -27,6 +28,7 @@ export function WorkStage({
   shots: Shot[];
   wire: string | null;
   phone: string | null;
+  phoneRatio?: number;
   waiting: string;
   head: ReactNode;
   foot: ReactNode;
@@ -101,7 +103,7 @@ export function WorkStage({
           )}
         </div>
         {phone ? (
-          <div className={styles.phone}>
+          <div className={styles.phone} style={{ aspectRatio: phoneRatio }}>
             <Image src={phone} alt="" fill sizes="(min-width: 1100px) 190px, 28vw" />
           </div>
         ) : null}

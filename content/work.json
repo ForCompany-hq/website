@@ -201,34 +201,98 @@
     }
   },
   {
-    "slug": "sahihli",
+    "slug": "sahihly",
     "draft": true,
     "name": {
       "ar": "صحيحلي",
-      "en": "Sahihli"
+      "en": "Sahihly"
     },
     "kind": {
-      "ar": "من عمل محمد، الشريك المؤسس",
-      "en": "By Mohammad, co-founder"
+      "ar": "كاشف نصوص الذكاء الاصطناعي بالعربية",
+      "en": "An AI text detector for Arabic"
     },
     "problem": {
-      "ar": "مكان المشكلة التي يحلها المشروع.",
-      "en": "The problem this project solves goes here."
+      "ar": "معظم أدوات كشف نصوص الذكاء الاصطناعي بُنيت للإنجليزية ثم أضيفت إليها العربية، وتعطي رقماً دون أن تشرح سببه.",
+      "en": "Most AI text detectors were built for English with Arabic added later, and they give a number without explaining it."
     },
     "theme": {
-      "ground": "#1c1d1a"
+      "ground": "#1e1a30"
     },
-    "shots": [],
-    "link": null,
-    "phone": null,
-    "wire": null,
+    "shots": [
+      {
+        "src": {
+          "ar": "/work/sahihly/home-ar.webp",
+          "en": "/work/sahihly/home-en.webp"
+        },
+        "title": {
+          "ar": "الصق النص وافحصه",
+          "en": "Paste a text and check it"
+        },
+        "body": {
+          "ar": "بالعربية أو الإنجليزية، من الكمبيوتر أو الموبايل.",
+          "en": "In Arabic or English, on a computer or a phone."
+        },
+        "alt": {
+          "ar": "الصفحة الرئيسية في صحيحلي",
+          "en": "The Sahihly home page"
+        }
+      },
+      {
+        "src": "/work/sahihly/report.webp",
+        "title": {
+          "ar": "تقرير يشرح النتيجة",
+          "en": "A report that explains the result"
+        },
+        "body": {
+          "ar": "مؤشر من 100، وكل جملة ملوّنة حسب قوة الإشارة.",
+          "en": "A score out of 100, with each sentence coloured by the strength of its signal."
+        },
+        "alt": {
+          "ar": "تقرير الفحص في صحيحلي: مؤشر من 100 وجمل ملوّنة",
+          "en": "A Sahihly report: a score out of 100 and coloured sentences"
+        }
+      },
+      {
+        "src": "/work/sahihly/model.webp",
+        "title": {
+          "ar": "ثلاث طبقات تحليل",
+          "en": "Three layers of analysis"
+        },
+        "body": {
+          "ar": "مقاييس الأسلوب، وكاشف متخصص، ونموذج مدرّب للعربية.",
+          "en": "Style measures, a specialised detector, and a model trained for Arabic."
+        },
+        "alt": {
+          "ar": "صفحة كيف يعمل صحيحلي: نموذج عربي وثلاث طبقات تحليل",
+          "en": "How Sahihly works: an Arabic model and three layers of analysis"
+        }
+      }
+    ],
+    "link": "https://sahihly.com",
+    "phone": "/work/sahihly/phone.webp",
+    "wire": {
+      "ar": "/work/sahihly/home-ar-wire.webp",
+      "en": "/work/sahihly/home-en-wire.webp"
+    },
     "solution": {
-      "ar": "مكان ما بُني، وكيف يعمل.",
-      "en": "What was built, and how it works, goes here."
+      "ar": "منصة تحلل النص العربي والإنجليزي بنموذج دُرِّب خصيصاً على العربية، وتبيّن الجمل ذات النمط الآلي، وتساعد الكاتب على تحسين أسلوبه. والنتيجة مؤشر أسلوبي، وليست دليلاً.",
+      "en": "A platform that analyses Arabic and English text with a model trained specifically on Arabic, marks the sentences that read as machine-written, and helps the writer improve their style. The result is a style signal, not proof."
     },
     "tech": {
-      "ar": ["مكان التقنيات"],
-      "en": ["Technologies go here"]
+      "ar": [
+        "Next.js 16",
+        "React 19",
+        "Tailwind 4",
+        "Cloudflare Workers",
+        "Supabase",
+        "ONNX model"
+      ],
+      "en": ["Next.js 16", "React 19", "Tailwind 4", "Cloudflare Workers", "Supabase", "ONNX model"]
+    },
+    "phoneRatio": 0.574,
+    "by": {
+      "ar": "محمد",
+      "en": "Mohammad"
     }
   }
 ]

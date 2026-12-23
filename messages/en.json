@@ -18,7 +18,7 @@
     },
     "tech": {
       "title": "FOR Tech — AI and automation for companies",
-      "description": "FOR Tech: business automation, smart assistants on company data, and custom AI solutions. Coming soon."
+      "description": "FOR Tech: business automation, smart assistants on company data, and custom AI solutions."
     },
     "how": {
       "title": "How we work — FOR",
@@ -44,7 +44,7 @@
   "common": {
     "skipToContent": "Skip to content",
     "now": "Starting now",
-    "later": "Soon"
+    "open": "Taking on projects"
   },
   "nav": {
     "label": "Main navigation",
@@ -84,7 +84,7 @@
         "exit": "Job market"
       },
       "tech": {
-        "tag": "FOR Tech · Soon",
+        "tag": "FOR Tech · taking on projects",
         "title": "We sit with the client, understand the problem, and build the solution.",
         "body": "For small and medium-sized companies and startups.",
         "services": ["Business automation", "Smart assistants", "Custom solutions"],
@@ -131,7 +131,6 @@
     },
     "tech": {
       "body": "Business automation, smart assistants on company data, and custom AI solutions.",
-      "note": "Coming soon.",
       "link": "About FOR Tech"
     }
   },
@@ -287,11 +286,10 @@
   },
   "tech": {
     "hero": {
-      "soon": "Coming soon",
       "title": "AI and automation, inside your work.",
       "lead": "FOR Tech builds systems that work for companies: automation for repeated work, smart assistants that know the company's data, and solutions designed around the problem.",
       "cta": "Tell us about your problem",
-      "drawing": "The FOR logo as a technical drawing, with the bar's slot waiting: FOR Tech is coming soon.",
+      "drawing": "The FOR logo as a technical drawing, with the bar in its place and its measurements.",
       "work": "See the work"
     },
     "work": {
@@ -404,8 +402,8 @@
       "model": "Model"
     },
     "status": {
-      "title": "FOR Tech is coming soon.",
-      "body": "We are preparing the unit now. If you have repeated work you want automated, or data you want to ask questions of, send us a short description of the problem.",
+      "title": "Start your project with FOR Tech.",
+      "body": "If you have repeated work you want automated, or data you want to ask questions of, send us a short description of the problem.",
       "link": "Write to us"
     }
   },
@@ -420,12 +418,12 @@
     },
     "stage": {
       "title": "Where we are",
-      "body": "FOR is at its foundation stage. FOR Academy is in preparation, and FOR Tech is coming soon. There are no clients or results to show yet, and we won't invent any."
+      "body": "FOR is at its foundation stage. FOR Academy is in preparation, and FOR Tech is taking on projects. We only show a client or a result when it is real."
     }
   },
   "contact": {
     "title": "Contact",
-    "lead": "For anything about FOR, the Academy, or a future FOR Tech project.",
+    "lead": "For anything about FOR, the Academy, or a project with FOR Tech.",
     "email": {
       "title": "Email",
       "pending": "Coming soon"

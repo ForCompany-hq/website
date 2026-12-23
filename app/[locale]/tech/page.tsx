@@ -11,9 +11,7 @@ import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
 import { projects } from "@/lib/work";
-import styles from "./page.module.css";
 import { Logo } from "@/components/ui/Logo";
-import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import { pageMetadata } from "@/lib/metadata";
 import { metadataLocale, setupPage, type PageParams } from "@/lib/page-setup";
 
@@ -31,15 +29,7 @@ export default async function TechPage({ params }: { params: PageParams }) {
     <>
       <PageHero
         id="tech-title"
-        badge={
-          <div className={styles.badge}>
-            <Logo unit="tech" ink="bone" height={28} />
-            <PauseOffscreen className={styles.soon}>
-              <span className={styles.slot} aria-hidden="true" />
-              {t("hero.soon")}
-            </PauseOffscreen>
-          </div>
-        }
+        badge={<Logo unit="tech" ink="bone" height={28} />}
         title={t("hero.title")}
         lead={t("hero.lead")}
         actions={
@@ -54,8 +44,7 @@ export default async function TechPage({ params }: { params: PageParams }) {
             ) : null}
           </>
         }
-        // The bar's slot stays empty: FOR Tech is coming soon.
-        aside={<SpecDrawing label={t("hero.drawing")} state="empty" />}
+        aside={<SpecDrawing label={t("hero.drawing")} />}
       />
       <Work />
       <TechAreas />

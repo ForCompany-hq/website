@@ -36,7 +36,7 @@ export async function Units() {
             </Link>
           </article>
 
-          {/* Still on the drawing board: drawn as a dashed outline on a grid. */}
+          {/* Taking on projects: drawn on the engineering grid. */}
           <article
             className={`reveal scroll-rise ${styles.unit} ${styles.tech}`}
             aria-labelledby="unit-tech"
@@ -45,11 +45,10 @@ export async function Units() {
               <Logo unit="tech" ink="graphite" height={44} />
             </h3>
             <p className={styles.status}>
-              <span className={`${styles.dot} ${styles.dotOpen}`} aria-hidden="true" />
-              {common("later")}
+              <span className={styles.dot} aria-hidden="true" />
+              {common("open")}
             </p>
             <p className={styles.body}>{t("tech.body")}</p>
-            <p className={styles.note}>{t("tech.note")}</p>
             <Link href={PAGES.tech} className={`bar-link ${styles.link}`}>
               {t("tech.link")}
             </Link>

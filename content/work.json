@@ -120,15 +120,15 @@
     ]
   },
   {
-    "slug": "project-03",
+    "slug": "sahihli",
     "draft": true,
     "name": {
-      "ar": "اسم المشروع الثالث",
-      "en": "Third project name"
+      "ar": "صحيحلي",
+      "en": "Sahihli"
     },
     "kind": {
-      "ar": "نوع المشروع",
-      "en": "Kind of project"
+      "ar": "من عمل محمد، الشريك المؤسس",
+      "en": "By Mohammad, co-founder"
     },
     "problem": {
       "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",

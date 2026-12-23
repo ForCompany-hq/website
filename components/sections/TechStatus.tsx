@@ -5,15 +5,10 @@ import styles from "./TechStatus.module.css";
 
 export async function TechStatus() {
   const t = await getTranslations("tech");
-  const common = await getTranslations("common");
 
   return (
     <section id="status" className="section" aria-labelledby="status-title">
       <div className={`container reveal ${styles.box}`}>
-        <p className={styles.badge}>
-          <span className={styles.slot} aria-hidden="true" />
-          {common("later")}
-        </p>
         <h2 id="status-title" className="section-title">
           {t("status.title")}
         </h2>

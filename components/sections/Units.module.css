@@ -40,12 +40,6 @@
   background: var(--accent);
 }
 
-.dotOpen {
-  background: transparent;
-  outline: 1px dashed var(--ink-muted);
-  outline-offset: -1px;
-}
-
 .body {
   max-width: 38ch;
   font-size: 17px;
@@ -77,7 +71,7 @@
 }
 
 .tech {
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line-strong);
   background-color: var(--surface);
   background-image:
     linear-gradient(rgba(18, 19, 17, 0.045) 1px, transparent 1px),
@@ -85,13 +79,8 @@
   background-size: 24px 24px;
 }
 
-.tech .body,
-.note {
+.tech .body {
   color: var(--ink-muted);
-}
-
-.note {
-  font-size: 14px;
 }
 
 @media (min-width: 900px) {

@@ -1,0 +1,408 @@
+/*
+ * The work reel. Written first as a plain list of full-colour scenes, which is
+ * what phones, reduced motion and no JavaScript get; the pinned version for
+ * larger screens is the last block.
+ */
+.reel {
+  --head: 76px;
+  /* Which way "towards the end edge" is, for rotations. */
+  --turn: 1;
+  background: var(--graphite);
+}
+
+html[dir="rtl"] .reel {
+  --turn: -1;
+}
+
+.title {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--gutter) var(--space-12);
+}
+
+.title h2 {
+  font: 700 clamp(52px, 11.5vw, 184px) / 0.95 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.title h2:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.title p {
+  max-width: 40ch;
+  color: var(--ink-muted);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+/* The logo's bar, waiting under the title. */
+.title::after {
+  content: "";
+  width: clamp(88px, 18vw, 180px);
+  height: clamp(14px, 2.6vw, 28px);
+  background: var(--signal);
+}
+
+/* One project, in its own colours, edge to edge. */
+.scene {
+  --open: 1;
+  --time: 0.5;
+  --cover: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--gutter);
+}
+
+.head,
+.foot {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.kind {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.name {
+  font: 700 min(calc(118vw / var(--letters)), 200px) / 0.9 var(--font-display);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.name:lang(ar) {
+  letter-spacing: 0;
+  /* Room for the marks under and over Arabic letters. */
+  line-height: 1.55;
+}
+
+.problem {
+  max-width: 34ch;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.problem:lang(ar) {
+  line-height: 1.8;
+}
+
+/* The devices: a window leaning into depth, phones floating in front of it. */
+.devices {
+  position: relative;
+  perspective: 1600px;
+  margin-block: var(--space-4) var(--space-24);
+}
+
+.window {
+  position: relative;
+  /* Runs off the end edge: the product is bigger than the page. */
+  width: 118%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border: 5px solid color-mix(in srgb, var(--ink) 92%, #fff);
+  border-radius: 12px;
+  background: var(--screen);
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--open)) * 90px)) rotateX(calc((1 - var(--open)) * 24deg));
+}
+
+.shot {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.75s var(--ease-draw);
+}
+
+.shot[data-at="next"] {
+  transform: translateY(101%);
+}
+
+.shot[data-at="past"] {
+  transform: translateY(-35%);
+}
+
+/* The incoming screen covers the one it replaces. */
+.shot[data-at="now"] {
+  z-index: 1;
+}
+
+.shot[data-at="next"] {
+  z-index: 2;
+}
+
+.phone {
+  position: absolute;
+  inset-block-end: -30%;
+  inset-inline-end: 2%;
+  z-index: 3;
+  width: 31%;
+  aspect-ratio: 0.5;
+  overflow: hidden;
+  border-radius: 14% / 7%;
+  background: var(--screen);
+  /* A flat cast shadow, one light from above the start edge. */
+  box-shadow: calc(var(--turn) * 10px) 14px 0 color-mix(in srgb, var(--ink) 22%, transparent);
+  transform: translateY(calc((0.5 - var(--time)) * 90px));
+}
+
+.phone img {
+  object-fit: cover;
+}
+
+.waiting {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: #a3a094;
+}
+
+.captions {
+  display: grid;
+  width: 100%;
+}
+
+.captions button {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-block-start: 2px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The bar marks the screen that is showing. */
+.captions button::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline: 0;
+  height: 5px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start);
+  transition: transform 0.6s var(--ease-draw);
+}
+
+.captions button[aria-current]::before {
+  transform: none;
+}
+
+.captions strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.captions span {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 14px;
+}
+
+.index {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reel {
+    height: calc((var(--length) + 1) * 100vh);
+  }
+
+  .stage {
+    position: sticky;
+    inset-block-start: var(--head);
+    height: calc(100vh - var(--head));
+    overflow: hidden;
+  }
+
+  .title {
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    padding: 0 max(var(--gutter), calc((100vw - var(--content-max)) / 2)) 16vh;
+  }
+
+  /* The first scene is the bar itself, so the title does not draw another. */
+  .title::after {
+    display: none;
+  }
+
+  /*
+   * The blank opens: a scene is first a slot, then the whole screen. The
+   * first slot is the logo's bar under the title; later ones rise from the
+   * bottom edge.
+   */
+  .scene {
+    --open: 0;
+    --top: 100%;
+    --bottom: 0%;
+    --start: 32%;
+    --end: 32%;
+    /* The slot runs ahead sideways, then grows tall. */
+    --wide: min(1, var(--open) * 1.9);
+    position: absolute;
+    inset: 0;
+    clip-path: inset(
+      calc(var(--top) * (1 - var(--open)) * (1 - var(--open)))
+        calc(var(--right, 32%) * (1 - var(--wide))) calc(var(--bottom) * (1 - var(--open)))
+        calc(var(--left, 32%) * (1 - var(--wide)))
+    );
+  }
+
+  .scene[data-shut] {
+    visibility: hidden;
+  }
+
+  .scene[data-first] {
+    --top: 76%;
+    --bottom: 18%;
+    --edge: max(var(--gutter), calc((100vw - var(--content-max)) / 2));
+    --left: var(--edge);
+    --right: calc(100% - var(--edge) - 22vw);
+    visibility: visible;
+  }
+
+  html[dir="rtl"] .scene[data-first] {
+    --left: calc(100% - var(--edge) - 22vw);
+    --right: var(--edge);
+  }
+
+  /* Signal while it is still the bar, the project's own colour once open. */
+  .scene[data-first]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: var(--signal);
+    opacity: calc(1 - var(--open) * 2.2);
+    pointer-events: none;
+  }
+
+  .inner {
+    grid-template: auto 1fr / minmax(300px, 33%) 1fr;
+    gap: 0 5vw;
+    height: 100%;
+    padding: clamp(24px, 5vh, 56px) 0 clamp(28px, 5vh, 56px);
+    padding-inline-start: max(var(--gutter), calc((100vw - var(--content-max)) / 2 - 3vw));
+    /* A covered scene sinks back a little. */
+    transform: scale(calc(1 - var(--cover) * 0.07)) translateY(calc(var(--cover) * -4vh));
+  }
+
+  .head {
+    gap: clamp(8px, 1.6vh, 16px);
+    transform: translateY(calc((1 - var(--open)) * 16vh));
+  }
+
+  .name {
+    font-size: min(calc(50vw / var(--letters)), 25vh, 230px);
+  }
+
+  .problem {
+    font-size: clamp(16px, 1.25vw, 19px);
+  }
+
+  .foot {
+    align-self: end;
+    gap: var(--space-3);
+  }
+
+  .captions button {
+    padding-block: clamp(6px, 1.3vh, 12px);
+  }
+
+  /* Only the caption of the screen on show keeps its second line. */
+  .captions span {
+    display: grid;
+    max-height: 3.4em;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.4s;
+  }
+
+  .captions button:not([aria-current]) span {
+    display: none;
+  }
+
+  .captions button:not([aria-current]):hover::before {
+    transform: scaleX(0.12);
+  }
+
+  .devices {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    margin: 0;
+  }
+
+  .window {
+    width: min(66vw, 128vh);
+    border-width: 8px;
+    border-radius: 18px;
+    transform-origin: 50% 60%;
+    transform: translateY(calc((1 - var(--open)) * 46vh)) rotateX(calc((1 - var(--open)) * 34deg))
+      rotateY(calc(var(--turn) * (-15deg + var(--time) * 9deg)))
+      scale(calc(0.86 + var(--open) * 0.14));
+  }
+
+  .phone {
+    inset-block-end: -9%;
+    inset-inline: -5% auto;
+    width: min(15.5vw, 31vh);
+    transform: translateY(calc((1 - var(--open)) * 70vh + (0.5 - var(--time)) * 15vh))
+      rotate(calc(var(--turn) * -4deg));
+  }
+
+  /* Project names, always within reach. */
+  .index {
+    position: absolute;
+    inset-block-end: 14px;
+    inset-inline-end: var(--gutter);
+    z-index: 6;
+    display: flex;
+    gap: var(--space-1);
+    --ground: var(--graphite);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .index button {
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font: 600 15px/1 var(--font-text);
+    cursor: pointer;
+  }
+
+  .index button:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .index button[aria-current] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}

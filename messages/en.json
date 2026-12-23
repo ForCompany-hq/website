@@ -295,16 +295,14 @@
     "work": {
       "title": "Selected work",
       "intro": "Projects we built: the problem first, then what works today.",
-      "choose": "Choose a project",
-      "problem": "The problem",
-      "built": "What we built",
+      "choose": "Projects",
       "visit": "Visit the project",
-      "picture": "Picture",
-      "waiting": "Project picture goes here"
+      "waiting": "The project’s screens go here"
     },
     "areas": {
       "title": "Services",
       "intro": "For small and medium-sized companies and startups.",
+      "example": "Illustrative example",
       "items": {
         "automation": {
           "name": "Business automation",
@@ -339,36 +337,39 @@
       "title": "Packages",
       "intro": "Three sizes of work with us. Start with the smallest if you are not sure.",
       "price": "Priced per project",
-      "cta": "Ask for this package",
+      "leave": "You leave with",
+      "compare": "What each package includes",
+      "included": "Included",
+      "notIncluded": "Not included",
       "items": {
         "assessment": {
           "name": "Assessment",
           "fit": "You have a problem and do not know whether AI is the answer.",
-          "gets": [
-            "A review of how the work is done now",
-            "A clear opinion: automation, AI, or neither",
-            "A written plan with the next step"
-          ]
+          "outcome": "A clear decision and a written plan.",
+          "cta": "Ask for an assessment"
         },
         "prototype": {
           "name": "Prototype",
           "fit": "The idea is clear and you want to see it work before full investment.",
-          "gets": [
-            "Everything in the assessment",
-            "A version that works on one part of the problem",
-            "A trial on real cases from your work"
-          ]
+          "outcome": "A version that works on part of the problem.",
+          "cta": "Ask for a prototype"
         },
         "system": {
           "name": "Complete system",
           "fit": "You want a system that works every day inside your company.",
-          "gets": [
-            "Everything in the prototype",
-            "Connected to your tools and data, within clear permissions",
-            "Documentation, handover, and a way to measure that it works"
-          ]
+          "outcome": "A system that works every day in your company.",
+          "cta": "Ask for a complete system"
         }
-      }
+      },
+      "rows": [
+        "A review of how the work is done now",
+        "A clear opinion: automation, AI, or neither",
+        "A written plan with the next step",
+        "A version that works on one part of the problem",
+        "A trial on real cases from your work",
+        "Connected to your tools and data, within clear permissions",
+        "Documentation, handover, and a way to measure that it works"
+      ]
     },
     "steps": {
       "title": "How we work",
@@ -405,6 +406,27 @@
       "title": "Start your project with FOR Tech.",
       "body": "If you have repeated work you want automated, or data you want to ask questions of, send us a short description of the problem.",
       "link": "Write to us"
+    },
+    "demo": {
+      "automation": {
+        "arrive": "An invoice arrives",
+        "read": "It is read",
+        "done": "It is filed on its own",
+        "doc": "Invoice",
+        "fields": ["Supplier", "Date", "Amount"],
+        "table": "Invoice log",
+        "ok": "Filed"
+      },
+      "assistants": {
+        "q": "How long does a customer have to return a product?",
+        "a": "14 days from delivery, if the product is unopened.",
+        "source": "Returns policy, page 3",
+        "doc": "Returns policy"
+      },
+      "custom": {
+        "core": "The solution",
+        "parts": ["Your data", "Your tools", "Your team", "Your customers"]
+      }
     }
   },
   "about": {

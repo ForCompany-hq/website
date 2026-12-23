@@ -1,81 +1,222 @@
-.list {
+.cards {
   display: grid;
-  gap: var(--space-12);
-}
-
-.item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-4);
 }
 
-/* How much of the line this package covers. */
-.scope {
-  position: relative;
-  width: 100%;
-  height: 8px;
-  margin-block-end: var(--space-2);
-  outline: 1px dashed var(--line-strong);
-  outline-offset: -1px;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
 }
 
-.scope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* The whole thing: the one light card on the dark ground. */
+.card[data-full] {
+  --ink: var(--graphite);
+  --ink-muted: #5e5b53;
+  --line-strong: #8b887e;
+  --focus: var(--graphite);
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.size {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-block-end: var(--space-6);
+}
+
+.size i {
+  height: 30px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.size i[data-on] {
+  background: var(--ink);
+}
+
+.card[data-full] .size i {
   background: var(--signal);
-  transform: scaleX(var(--size));
-  transform-origin: var(--origin-start);
 }
 
 .name {
-  font: 700 clamp(22px, 2.2vw, 28px) / 1.25 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 700 clamp(32px, 3.4vw, 48px) / 1.05 var(--font-display);
+  letter-spacing: -0.035em;
 }
 
 .name:lang(ar) {
   letter-spacing: 0;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 .fit {
+  max-width: 34ch;
   color: var(--ink-muted);
+}
+
+.outcome {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.outcome span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .gets {
   display: grid;
   gap: var(--space-2);
-  width: 100%;
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--line);
+  font-size: 15px;
 }
 
 .gets li {
   display: flex;
   gap: var(--space-3);
-  align-items: baseline;
 }
 
 .gets li::before {
   content: "";
   flex: none;
-  width: 10px;
-  height: 3px;
-  background: var(--ink);
-  translate: 0 -4px;
+  width: 12px;
+  height: 4px;
+  margin-block-start: 0.8em;
+  background: currentColor;
 }
 
-/* Prices and buttons line up across the three, whatever the text above. */
-.price {
+.end {
+  display: grid;
+  gap: var(--space-3);
   margin-block-start: auto;
   padding-block-start: var(--space-4);
+}
+
+.price {
   font-weight: 600;
 }
 
+.table {
+  display: none;
+}
+
 @media (min-width: 900px) {
-  .list {
+  .cards {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-8);
+    align-items: end;
+  }
+
+  .card {
+    padding: var(--space-8);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  /* Each size stands taller than the one before. */
+  .card:nth-child(1) {
+    min-height: 480px;
+  }
+
+  .card:nth-child(2) {
+    min-height: 540px;
+  }
+
+  .card:nth-child(3) {
+    min-height: 600px;
+  }
+
+  .gets {
+    display: none;
+  }
+
+  .table {
+    display: table;
+    width: 100%;
+    margin-block-start: var(--space-16);
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .table caption {
+    padding-block-end: var(--space-6);
+    font: 700 24px/1.4 var(--font-display);
+    text-align: start;
+  }
+
+  .table thead td {
+    width: 40%;
+  }
+
+  .table th {
+    padding-block: var(--space-4);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .table tbody th {
+    padding-inline-end: var(--space-8);
+    font-weight: 500;
+  }
+
+  .table tbody tr {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .table tbody td {
+    position: relative;
+    padding: 0;
+  }
+
+  .table td[data-has]::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(50% - 5px);
+    inset-inline: 0;
+    background: var(--ink);
+    transform-origin: var(--origin-start);
+  }
+
+  .table td[data-has]:last-child::before {
+    background: var(--signal);
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The blocks are laid from the ground up, then the bars run across. */
+  section[data-in="go"] .size i[data-on] {
+    animation: lay 0.45s var(--ease-snap) backwards;
+    animation-delay: calc(0.35s + var(--n, 0) * 0.12s + var(--d) * 45ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .table td[data-has]::before {
+      animation: run linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--c) * 60%) entry calc(120% + var(--c) * 60%);
+    }
+  }
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes run {
+  from {
+    transform: scaleX(0);
   }
 }

@@ -104,6 +104,11 @@
   font: 400 13px/1.8 var(--font-mono);
 }
 
+.note {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
 .pictures {
   display: flex;
   flex-wrap: wrap;
@@ -228,5 +233,26 @@
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/* Phones: the small pictures sit right under the large one they change. */
+@media (max-width: 899.98px) {
+  .panel {
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .text {
+    display: contents;
+  }
+
+  .frame {
+    order: -2;
+    width: 100%;
+  }
+
+  .pictures {
+    order: -1;
   }
 }

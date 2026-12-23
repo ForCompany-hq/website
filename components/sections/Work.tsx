@@ -35,9 +35,13 @@ export async function Work() {
             kind: tr(p.kind, locale),
             problem: tr(p.problem, locale),
             built: tr(p.built, locale),
+            note: p.note ? tr(p.note, locale) : null,
             stack: p.stack,
             link: p.link,
-            images: p.images.map((i) => ({ src: i.src, alt: tr(i.alt, locale) })),
+            images: p.images.map((i) => ({
+              src: typeof i.src === "string" ? i.src : tr(i.src, locale),
+              alt: tr(i.alt, locale),
+            })),
           }))}
         />
       </div>

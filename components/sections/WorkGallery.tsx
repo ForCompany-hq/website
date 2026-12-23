@@ -10,6 +10,7 @@ type Item = {
   kind: string;
   problem: string;
   built: string;
+  note: string | null;
   stack: string[];
   link: string | null;
   images: { src: string; alt: string }[];
@@ -185,6 +186,7 @@ function Panel({
             ))}
           </div>
         ) : null}
+        {item.note ? <p className={styles.note}>{item.note}</p> : null}
         {item.link ? (
           <a href={item.link} className="bar-link" target="_blank" rel="noopener noreferrer">
             {copy.visit}

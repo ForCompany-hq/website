@@ -1,43 +1,135 @@
 [
   {
-    "slug": "project-01",
+    "slug": "wid",
     "draft": true,
-    "name": { "ar": "اسم المشروع الأول", "en": "First project name" },
-    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "name": {
+      "ar": "وِدّ",
+      "en": "Wid"
+    },
+    "kind": {
+      "ar": "منصة للعيادات",
+      "en": "A platform for clinics"
+    },
     "problem": {
-      "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
-      "en": "One or two lines: what was repeated or lost before the project."
+      "ar": "المرضى يكتبون للعيادة وهي مغلقة، وحجز المواعيد والتذكير بها يأخذان وقت الفريق.",
+      "en": "Patients write to the clinic while it is closed, and booking and reminders take the team's time."
     },
     "built": {
-      "ar": "سطر أو سطران: ما الذي بنيناه، ومن يستخدمه.",
-      "en": "One or two lines: what we built, and who uses it."
+      "ar": "مساعد ذكي على واتساب وتيليجرام يحجز الموعد ويذكّر به ويسأل عن الزيارة بعدها. والفريق يتابع كل شيء من لوحة واحدة، ويستلم أي محادثة متى أراد.",
+      "en": "A smart assistant on WhatsApp and Telegram that books the appointment, sends the reminder and asks about the visit afterwards. The team follows everything from one dashboard and can take over any conversation."
+    },
+    "note": {
+      "ar": "الأسماء والأرقام في الصور تجريبية.",
+      "en": "Names and numbers in the pictures are sample data."
     },
     "stack": [],
     "link": null,
-    "images": []
+    "images": [
+      {
+        "src": "/work/wid/01-overview.webp",
+        "alt": {
+          "ar": "لوحة وِدّ: مواعيد اليوم وحالة التذكيرات، ومعها شاشة المحادثات على الهاتف",
+          "en": "The Wid dashboard with today's appointments and reminders, and the conversations screen on a phone"
+        }
+      },
+      {
+        "src": "/work/wid/02-conversations.webp",
+        "alt": {
+          "ar": "شاشة المحادثات: المساعد يحجز موعداً لمريضة، مع زر لاستلام المحادثة",
+          "en": "The conversations screen: the assistant books an appointment, with a button to take over"
+        }
+      },
+      {
+        "src": "/work/wid/03-services.webp",
+        "alt": {
+          "ar": "شاشة خدمات العيادة: المدة والسعر والموظف لكل خدمة",
+          "en": "The clinic's services: duration, price and staff for each"
+        }
+      },
+      {
+        "src": "/work/wid/04-mobile.webp",
+        "alt": {
+          "ar": "أربع شاشات من وِدّ على الهاتف: الرئيسية واليوم والمحادثات والتقارير",
+          "en": "Four Wid screens on a phone: home, today, conversations and reports"
+        }
+      }
+    ]
   },
   {
-    "slug": "project-02",
+    "slug": "ai-rank",
     "draft": true,
-    "name": { "ar": "اسم المشروع الثاني", "en": "Second project name" },
-    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "name": {
+      "ar": "AI Rank",
+      "en": "AI Rank"
+    },
+    "kind": {
+      "ar": "دليل عربي لأدوات الذكاء الاصطناعي",
+      "en": "An Arabic-first guide to AI tools"
+    },
     "problem": {
-      "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
-      "en": "One or two lines: what was repeated or lost before the project."
+      "ar": "أدوات الذكاء الاصطناعي كثيرة، ومن الصعب أن تعرف أيها يناسب عملك ويدعم العربية قبل أن تدفع.",
+      "en": "There are many AI tools, and it is hard to know which one suits your work and supports Arabic before you pay."
     },
     "built": {
-      "ar": "سطر أو سطران: ما الذي بنيناه، ومن يستخدمه.",
-      "en": "One or two lines: what we built, and who uses it."
+      "ar": "موقع بالعربية والإنجليزية يعطي كل أداة درجة من 10 على ستة معايير منشورة، منها دعم العربية، ويقارن بين الأدوات. والظهور المدفوع مكتوب عليه أنه مموَّل.",
+      "en": "A site in Arabic and English that scores each tool out of 10 on six published criteria, Arabic support among them, and compares tools side by side. Paid placements are labelled."
     },
     "stack": [],
     "link": null,
-    "images": []
+    "images": [
+      {
+        "src": {
+          "ar": "/work/ai-rank/01-home-ar.webp",
+          "en": "/work/ai-rank/01-home-en.webp"
+        },
+        "alt": {
+          "ar": "الصفحة الرئيسية في AI Rank على الكمبيوتر والهاتف: بحث عن أداة وترتيب الأدوات",
+          "en": "The AI Rank home page on a computer and a phone: tool search and the ranking"
+        }
+      },
+      {
+        "src": {
+          "ar": "/work/ai-rank/02-tools-ar.webp",
+          "en": "/work/ai-rank/02-tools-en.webp"
+        },
+        "alt": {
+          "ar": "صفحة كل الأدوات: فئات وبحث، ودرجة من 10 لكل أداة",
+          "en": "All tools: categories, search, and a score out of 10 for each tool"
+        }
+      },
+      {
+        "src": {
+          "ar": "/work/ai-rank/03-compare-ar.webp",
+          "en": "/work/ai-rank/03-compare-en.webp"
+        },
+        "alt": {
+          "ar": "مقارنة بين أداتين على ستة معايير",
+          "en": "Two tools compared on six criteria"
+        }
+      },
+      {
+        "src": {
+          "ar": "/work/ai-rank/04-mobile-ar.webp",
+          "en": "/work/ai-rank/04-mobile-en.webp"
+        },
+        "alt": {
+          "ar": "ثلاث شاشات من AI Rank على الهاتف: الرئيسية وصفحة أداة وصفحة الشركات",
+          "en": "Three AI Rank screens on a phone: home, a tool page and the page for companies"
+        }
+      }
+    ]
   },
   {
     "slug": "project-03",
     "draft": true,
-    "name": { "ar": "اسم المشروع الثالث", "en": "Third project name" },
-    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "name": {
+      "ar": "اسم المشروع الثالث",
+      "en": "Third project name"
+    },
+    "kind": {
+      "ar": "نوع المشروع",
+      "en": "Kind of project"
+    },
     "problem": {
       "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
       "en": "One or two lines: what was repeated or lost before the project."

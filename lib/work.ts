@@ -1,7 +1,8 @@
 import data from "@/content/work.json";
 import type { Text } from "@/lib/course";
 
-export type WorkImage = { src: string; alt: Text };
+/** One picture for both languages, or one for each. */
+export type WorkImage = { src: string | Text; alt: Text };
 
 export type Project = {
   slug: string;
@@ -12,6 +13,8 @@ export type Project = {
   kind: Text;
   problem: Text;
   built: Text;
+  /** A caveat about the pictures, such as sample data. */
+  note?: Text;
   stack: string[];
   link: string | null;
   /** 1600×1000 pictures in public/work/<slug>/, the cover first. */

@@ -29,10 +29,10 @@ export function SectionStack() {
     );
     if (sections.length < 2) return;
     // Every section holds while the one after it slides over, except one
-    // with a form: nothing may cover a field or a button someone is using.
+    // with a form or tabs: nothing may cover a field or a button someone is using.
     const held = sections.flatMap((s, i) => {
       const next = sections[i + 1];
-      return next && !s.querySelector("form") ? [{ s, next }] : [];
+      return next && !s.querySelector("form, [role=tablist]") ? [{ s, next }] : [];
     });
     if (!held.length) return;
     for (const { s } of held) s.dataset.hold = "";

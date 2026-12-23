@@ -1,7 +1,7 @@
 [
   {
     "slug": "sahihly",
-    "draft": true,
+    "draft": false,
     "name": {
       "ar": "صحيحلي",
       "en": "Sahihly"
@@ -102,7 +102,7 @@
   },
   {
     "slug": "ai-rank",
-    "draft": true,
+    "draft": false,
     "name": {
       "ar": "AI Rank",
       "en": "AI Rank"
@@ -208,7 +208,7 @@
   },
   {
     "slug": "wid",
-    "draft": true,
+    "draft": false,
     "name": {
       "ar": "وِدّ",
       "en": "Widd"

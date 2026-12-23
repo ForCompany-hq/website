@@ -295,9 +295,12 @@
     "work": {
       "title": "Selected work",
       "intro": "Projects we built: the problem first, then what works today.",
-      "choose": "Projects",
-      "visit": "Visit the project",
-      "waiting": "The project’s screens go here"
+      "visit": "Try the project",
+      "waiting": "The project’s screens go here",
+      "problem": "The problem",
+      "solution": "The solution",
+      "tech": "Technology",
+      "soon": "Link to be added"
     },
     "areas": {
       "title": "Services",

@@ -15,10 +15,15 @@ export type Project = {
   /** What it honestly is: client project, prototype, internal tool. */
   kind: Text;
   problem: Text;
-  /** The project's own colours: its scene takes them edge to edge. */
-  theme: { ground: string; ink: string; screen: string };
+  solution: Text;
+  /** What it is made of, as far as its screens show; the stack once confirmed. */
+  tech: { ar: string[]; en: string[] };
+  /** A deep, quiet tone from the project's own colours, behind its screens. */
+  theme: { ground: string };
   /** 1600px wide screens in public/work/<slug>/, no device frame around them. */
   shots: Shot[];
+  /** The first screen as a line drawing (its edges only), shown before the bar passes. */
+  wire: Src | null;
   /** One phone, cut to the device's edge. */
   phone: Src | null;
   /** A caveat about the pictures, such as sample data. */

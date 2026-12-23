@@ -11,13 +11,11 @@
       "en": "A platform for clinics"
     },
     "problem": {
-      "ar": "المرضى يكتبون للعيادة وهي مغلقة، وحجز المواعيد والتذكير بها يأخذان وقت الفريق.",
-      "en": "Patients write to the clinic while it is closed, and booking and reminders take the team's time."
+      "ar": "مرضى يكتبون للعيادة بعد الدوام فلا يرد أحد، وفريق يقضي وقته في الحجز والتذكير بدل المرضى.",
+      "en": "Patients write after hours and nobody answers, while the team spends its time on booking and reminders instead of patients."
     },
     "theme": {
-      "ground": "#ff7757",
-      "ink": "#2a1230",
-      "screen": "#f5f3f7"
+      "ground": "#26132c"
     },
     "shots": [
       {
@@ -71,7 +69,30 @@
       "en": "Names and numbers in the pictures are sample data."
     },
     "link": null,
-    "phone": "/work/wid/phone-chat.webp"
+    "phone": "/work/wid/phone-chat.webp",
+    "wire": "/work/wid/chat-wire.webp",
+    "solution": {
+      "ar": "مساعد ذكي يتأكد من الدوام والمواعيد المتاحة ثم يحجز، ويذكّر المريض قبل موعده، ويسأله عن زيارته بعدها. والفريق يتابع كل شيء من لوحة واحدة، ويستلم أي محادثة بنفسه.",
+      "en": "An AI assistant checks opening hours and free slots, then books, reminds the patient before the visit, and asks about it afterwards. The team follows everything on one dashboard and can take over any conversation."
+    },
+    "tech": {
+      "ar": [
+        "مساعد محادثة ذكي",
+        "ربط مع واتساب",
+        "ربط مع تيليجرام",
+        "ربط بقاعدة بيانات العيادة",
+        "تذكيرات تلقائية",
+        "لوحة تحكم وتقارير"
+      ],
+      "en": [
+        "Conversational AI assistant",
+        "WhatsApp integration",
+        "Telegram integration",
+        "Connected to the clinic’s database",
+        "Automatic reminders",
+        "Dashboard and reports"
+      ]
+    }
   },
   {
     "slug": "ai-rank",
@@ -89,9 +110,7 @@
       "en": "There are many AI tools, and it is hard to know which one suits your work and supports Arabic before you pay."
     },
     "theme": {
-      "ground": "#a9d13c",
-      "ink": "#0f1410",
-      "screen": "#0b0e0c"
+      "ground": "#172012"
     },
     "shots": [
       {
@@ -153,6 +172,32 @@
     "phone": {
       "ar": "/work/ai-rank/phone-tool-ar.webp",
       "en": "/work/ai-rank/phone-tool-en.webp"
+    },
+    "wire": {
+      "ar": "/work/ai-rank/home-ar-wire.webp",
+      "en": "/work/ai-rank/home-en-wire.webp"
+    },
+    "solution": {
+      "ar": "دليل يعطي كل أداة درجة من 10 على ستة معايير منشورة، منها دعم العربية، ويقارن بين أداتين معياراً بمعيار. الظهور المدفوع مكتوب عليه أنه مدفوع، والدرجة لا تُباع.",
+      "en": "A guide that scores every tool out of 10 on six published criteria, Arabic support among them, and compares two tools criterion by criterion. Paid placement is labelled as paid, and the score is not for sale."
+    },
+    "tech": {
+      "ar": [
+        "بحث بالأداة أو بالمهمة",
+        "نظام تقييم بستة معايير",
+        "محرك مقارنة",
+        "عربي وإنجليزي بالاتجاهين",
+        "مدونة ومحتوى",
+        "واجهة خاصة بالموبايل"
+      ],
+      "en": [
+        "Search by tool or task",
+        "Six-criteria scoring",
+        "Side-by-side comparison",
+        "Arabic and English, both directions",
+        "Blog and content",
+        "A mobile interface of its own"
+      ]
     }
   },
   {
@@ -167,16 +212,23 @@
       "en": "By Mohammad, co-founder"
     },
     "problem": {
-      "ar": "كلمات هذا المشروع وصوره تصل قريباً.",
-      "en": "This project’s words and pictures are on their way."
+      "ar": "مكان المشكلة التي يحلها المشروع.",
+      "en": "The problem this project solves goes here."
     },
     "theme": {
-      "ground": "#1c1d1a",
-      "ink": "#f2efe7",
-      "screen": "#121311"
+      "ground": "#1c1d1a"
     },
     "shots": [],
     "link": null,
-    "phone": null
+    "phone": null,
+    "wire": null,
+    "solution": {
+      "ar": "مكان ما بُني، وكيف يعمل.",
+      "en": "What was built, and how it works, goes here."
+    },
+    "tech": {
+      "ar": ["مكان التقنيات"],
+      "en": ["Technologies go here"]
+    }
   }
 ]

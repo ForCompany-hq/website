@@ -5,7 +5,7 @@ description: How to design or redesign a section or page of the FOR website so i
 
 # Designing for the FOR website
 
-The founders' brief (2026-12-23): attractive to a client, never plain, and the site must stay fast.
+The founders' brief (2026-12-23): attractive to a client, never plain, very professional, with a technical touch, and the site must stay fast.
 Brand rules in `hq/brand/project/README.md` still hold.
 
 ## Before drawing
@@ -17,11 +17,12 @@ Brand rules in `hq/brand/project/README.md` still hold.
 ## What makes it strong
 
 - **Show it working.** A service is a small working scene, a project is its real interface. Text explains second.
-- **Scale and colour.** One very large element per screen; flat colour that reaches the edges. A project's scene uses that project's own colours; FOR's own sections keep graphite, bone and one signal moment.
-- **Depth from real things.** Perspective, overlap and one flat cast shadow. No glow, no gradients, no glass.
+- **Restraint around the work.** Graphite or bone ground, fine lines, generous space; the product's screens bring the colour. A project may tint its own sheet with a deep, quiet tone. Full-screen flat colour, tilted windows and giant names were tried for the gallery and rejected as messy.
+- **Technical touch from drafting.** Fine grid, register marks, a line drawing that becomes the finished screen when the bar passes. No glow, gradients or glass.
 - **Different neighbours.** Two sections in a row never share a layout. Avoid rows of identical cards.
 - **Nothing covers what must be read.** A device in front of a screen must not hide its headline.
 - **Packages:** who it is for, what you leave with, one action; the full comparison goes underneath.
+- **A project** always has: real screens, the problem, the solution, the technology, and a button to try it. State only technology its screens or its makers confirm.
 - **Honesty.** No invented clients, numbers or "most popular". Mark sample data and illustrative scenes.
 
 ## Motion
@@ -29,7 +30,7 @@ Brand rules in `hq/brand/project/README.md` still hold.
 - Motion explains: something opens, connects, gets read, is filed. If it explains nothing, remove it.
 - Each section has one main move. Buttons and hovers 100 to 200ms; scenes 500 to 750ms; staggers 30 to 80ms.
 - Use the site's curves (`--ease-snap`, `--ease-draw`), transitions for anything a visitor can interrupt.
-- Scroll drives a scene; it never takes the scroll away. Give a way to jump (the project names in the reel).
+- Scroll drives a scene; it never takes the scroll away.
 
 ## Speed budget
 

@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "project-01",
+    "draft": true,
+    "name": { "ar": "اسم المشروع الأول", "en": "First project name" },
+    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "problem": {
+      "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
+      "en": "One or two lines: what was repeated or lost before the project."
+    },
+    "built": {
+      "ar": "سطر أو سطران: ما الذي بنيناه، ومن يستخدمه.",
+      "en": "One or two lines: what we built, and who uses it."
+    },
+    "stack": [],
+    "link": null,
+    "images": []
+  },
+  {
+    "slug": "project-02",
+    "draft": true,
+    "name": { "ar": "اسم المشروع الثاني", "en": "Second project name" },
+    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "problem": {
+      "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
+      "en": "One or two lines: what was repeated or lost before the project."
+    },
+    "built": {
+      "ar": "سطر أو سطران: ما الذي بنيناه، ومن يستخدمه.",
+      "en": "One or two lines: what we built, and who uses it."
+    },
+    "stack": [],
+    "link": null,
+    "images": []
+  },
+  {
+    "slug": "project-03",
+    "draft": true,
+    "name": { "ar": "اسم المشروع الثالث", "en": "Third project name" },
+    "kind": { "ar": "نوع المشروع", "en": "Kind of project" },
+    "problem": {
+      "ar": "سطر أو سطران: ما الذي كان يتكرر أو يضيع قبل المشروع.",
+      "en": "One or two lines: what was repeated or lost before the project."
+    },
+    "built": {
+      "ar": "سطر أو سطران: ما الذي بنيناه، ومن يستخدمه.",
+      "en": "One or two lines: what we built, and who uses it."
+    },
+    "stack": [],
+    "link": null,
+    "images": []
+  }
+]

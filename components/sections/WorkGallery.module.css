@@ -1,0 +1,232 @@
+.stage {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--graphite);
+}
+
+.picture {
+  object-fit: cover;
+  object-position: top;
+}
+
+/* A picture still to come: a drawing sheet with its number and its size. */
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  color: #a3a094;
+  font-size: 15px;
+}
+
+.big {
+  color: var(--bone);
+  font:
+    700 clamp(64px, 11vw, 136px) / 1 var(--font-inter-tight),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.slot {
+  width: clamp(64px, 9vw, 112px);
+  height: 12px;
+  margin-block-end: var(--space-2);
+  outline: 1px dashed var(--stone);
+}
+
+.size {
+  font: 400 13px var(--font-mono);
+}
+
+.text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.kind {
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.name {
+  font: 700 clamp(24px, 2.6vw, 34px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.name:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  margin: 0;
+}
+
+.facts > div {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font: 400 13px/1.8 var(--font-mono);
+}
+
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pictures button {
+  position: relative;
+  width: 72px;
+  height: 45px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--graphite);
+  cursor: pointer;
+}
+
+.pictures button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pictures button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Phones: the projects follow one another, so there is nothing to choose. */
+.line {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    gap: 0;
+  }
+
+  /* All in one cell: the stage never changes height, so nothing jumps. */
+  .panel {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    visibility: hidden;
+  }
+
+  .panel[data-active] {
+    visibility: visible;
+  }
+
+  .line {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+    margin-block-start: var(--space-8);
+    border-block-start: 1px solid var(--line-strong);
+  }
+
+  .tab {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-6) 0 var(--space-2);
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: 600 17px/1.5 var(--font-text);
+    text-align: start;
+    cursor: pointer;
+    transition: color var(--dur-fast);
+  }
+
+  .tab:hover,
+  .tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .num {
+    font: 400 13px var(--font-mono);
+  }
+
+  .bar {
+    position: absolute;
+    inset-block-start: -4px;
+    inset-inline-start: 0;
+    width: calc(100% / var(--count));
+    height: 7px;
+    background: var(--signal);
+    transform: translateX(calc(var(--at) * -100% * var(--from-start)));
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .bar {
+    transition: transform var(--dur-slow) var(--ease-draw);
+  }
+
+  /* The blank opens: a shutter lifts off the picture from the baseline up. */
+  .gallery[data-chosen] .panel[data-active] .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: open var(--dur-slow) var(--ease-draw);
+  }
+
+  .gallery[data-chosen] .panel[data-active] .text {
+    animation: settle var(--dur-slow) var(--ease-out);
+  }
+}
+
+@keyframes open {
+  from {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

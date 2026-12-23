@@ -291,10 +291,21 @@
       "title": "AI and automation, inside your work.",
       "lead": "FOR Tech builds systems that work for companies: automation for repeated work, smart assistants that know the company's data, and solutions designed around the problem.",
       "cta": "Tell us about your problem",
-      "drawing": "The FOR logo as a technical drawing, with the bar's slot waiting: FOR Tech is coming soon."
+      "drawing": "The FOR logo as a technical drawing, with the bar's slot waiting: FOR Tech is coming soon.",
+      "work": "See the work"
+    },
+    "work": {
+      "title": "Selected work",
+      "intro": "Projects we built: the problem first, then what works today.",
+      "choose": "Choose a project",
+      "problem": "The problem",
+      "built": "What we built",
+      "visit": "Visit the project",
+      "picture": "Picture",
+      "waiting": "Project picture goes here"
     },
     "areas": {
-      "title": "What we build",
+      "title": "Services",
       "intro": "For small and medium-sized companies and startups.",
       "items": {
         "automation": {
@@ -322,6 +333,41 @@
             "An assessment: is AI the answer at all",
             "A prototype before full investment",
             "A complete system running in your environment"
+          ]
+        }
+      }
+    },
+    "packages": {
+      "title": "Packages",
+      "intro": "Three sizes of work with us. Start with the smallest if you are not sure.",
+      "price": "Priced per project",
+      "cta": "Ask for this package",
+      "items": {
+        "assessment": {
+          "name": "Assessment",
+          "fit": "You have a problem and do not know whether AI is the answer.",
+          "gets": [
+            "A review of how the work is done now",
+            "A clear opinion: automation, AI, or neither",
+            "A written plan with the next step"
+          ]
+        },
+        "prototype": {
+          "name": "Prototype",
+          "fit": "The idea is clear and you want to see it work before full investment.",
+          "gets": [
+            "Everything in the assessment",
+            "A version that works on one part of the problem",
+            "A trial on real cases from your work"
+          ]
+        },
+        "system": {
+          "name": "Complete system",
+          "fit": "You want a system that works every day inside your company.",
+          "gets": [
+            "Everything in the prototype",
+            "Connected to your tools and data, within clear permissions",
+            "Documentation, handover, and a way to measure that it works"
           ]
         }
       }

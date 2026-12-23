@@ -94,6 +94,8 @@ export function SectionStack() {
 
     // A keyboard user who tabs into a section that is being covered sees it uncovered.
     const onFocus = (e: FocusEvent) => {
+      // Not for a mouse press: moving the page under the pointer would lose the click.
+      if (!(e.target as Element).matches(":focus-visible")) return;
       const next = held.find(({ s }) => s.contains(e.target as Node))?.next;
       if (!next) return;
       const hidden = vh - next.getBoundingClientRect().top;

@@ -1,13 +1,16 @@
 import { getTranslations } from "next-intl/server";
+import { Packages } from "@/components/sections/Packages";
 import { PageHero } from "@/components/sections/PageHero";
 import { SpecDrawing } from "@/components/sections/SpecDrawing";
 import { SystemDiagram } from "@/components/sections/SystemDiagram";
 import { TechAreas } from "@/components/sections/TechAreas";
 import { TechStatus } from "@/components/sections/TechStatus";
 import { Track } from "@/components/sections/Track";
+import { Work } from "@/components/sections/Work";
 import { buttonClassName } from "@/components/ui/Button";
 import { Link } from "@/lib/i18n/navigation";
 import { PAGES } from "@/lib/pages";
+import { projects } from "@/lib/work";
 import styles from "./page.module.css";
 import { Logo } from "@/components/ui/Logo";
 import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
@@ -40,14 +43,23 @@ export default async function TechPage({ params }: { params: PageParams }) {
         title={t("hero.title")}
         lead={t("hero.lead")}
         actions={
-          <Link href={PAGES.contact} className={buttonClassName("primary")}>
-            {t("hero.cta")}
-          </Link>
+          <>
+            <Link href={PAGES.contact} className={buttonClassName("primary")}>
+              {t("hero.cta")}
+            </Link>
+            {projects.length ? (
+              <a href="#work" className={buttonClassName("ghost")}>
+                {t("hero.work")}
+              </a>
+            ) : null}
+          </>
         }
         // The bar's slot stays empty: FOR Tech is coming soon.
         aside={<SpecDrawing label={t("hero.drawing")} state="empty" />}
       />
+      <Work />
       <TechAreas />
+      <Packages />
       <section id="how" className="section" aria-labelledby="how-title">
         <div className="container">
           <div className="section-head">

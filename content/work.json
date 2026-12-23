@@ -4,7 +4,7 @@
     "draft": true,
     "name": {
       "ar": "وِدّ",
-      "en": "Wid"
+      "en": "Widd"
     },
     "kind": {
       "ar": "منصة للعيادات",
@@ -30,7 +30,7 @@
         },
         "alt": {
           "ar": "شاشة المحادثات في وِدّ: المساعد يحجز موعداً لمريضة",
-          "en": "The Wid conversations screen: the assistant books an appointment"
+          "en": "The Widd conversations screen: the assistant books an appointment"
         }
       },
       {
@@ -45,7 +45,7 @@
         },
         "alt": {
           "ar": "لوحة وِدّ: مواعيد اليوم وحالة التذكيرات",
-          "en": "The Wid dashboard: today’s appointments and their reminders"
+          "en": "The Widd dashboard: today’s appointments and their reminders"
         }
       },
       {
@@ -60,7 +60,7 @@
         },
         "alt": {
           "ar": "شاشة التقارير في وِدّ، ببيانات تجريبية",
-          "en": "The Wid reports screen, with sample data"
+          "en": "The Widd reports screen, with sample data"
         }
       }
     ],
@@ -68,7 +68,7 @@
       "ar": "الأسماء والأرقام في الصور تجريبية.",
       "en": "Names and numbers in the pictures are sample data."
     },
-    "link": null,
+    "link": "https://pluto-system-lake.vercel.app/",
     "phone": "/work/wid/phone-chat.webp",
     "wire": "/work/wid/chat-wire.webp",
     "solution": {

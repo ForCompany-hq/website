@@ -1,97 +1,103 @@
 [
   {
-    "slug": "wid",
+    "slug": "sahihly",
     "draft": true,
     "name": {
-      "ar": "وِدّ",
-      "en": "Widd"
+      "ar": "صحيحلي",
+      "en": "Sahihly"
     },
     "kind": {
-      "ar": "منصة للعيادات",
-      "en": "A platform for clinics"
+      "ar": "كاشف نصوص الذكاء الاصطناعي بالعربية",
+      "en": "An AI text detector for Arabic"
     },
     "problem": {
-      "ar": "مرضى يكتبون للعيادة بعد الدوام فلا يرد أحد، وفريق يقضي وقته في الحجز والتذكير بدل المرضى.",
-      "en": "Patients write after hours and nobody answers, while the team spends its time on booking and reminders instead of patients."
+      "ar": "معظم أدوات كشف نصوص الذكاء الاصطناعي بُنيت للإنجليزية ثم أضيفت إليها العربية، وتعطي رقماً دون أن تشرح سببه.",
+      "en": "Most AI text detectors were built for English with Arabic added later, and they give a number without explaining it."
     },
     "theme": {
-      "ground": "#26132c"
+      "ground": "#1e1a30"
     },
     "shots": [
       {
-        "src": "/work/wid/chat.webp",
+        "src": {
+          "ar": "/work/sahihly/home-ar.webp",
+          "en": "/work/sahihly/home-en.webp"
+        },
         "title": {
-          "ar": "المساعد يرد ويحجز",
-          "en": "The assistant replies and books"
+          "ar": "الصق النص وافحصه",
+          "en": "Paste a text and check it"
         },
         "body": {
-          "ar": "على واتساب وتيليجرام، والفريق يستلم أي محادثة متى أراد.",
-          "en": "On WhatsApp and Telegram, and the team can take over any conversation."
+          "ar": "بالعربية أو الإنجليزية، من الكمبيوتر أو الموبايل.",
+          "en": "In Arabic or English, on a computer or a phone."
         },
         "alt": {
-          "ar": "شاشة المحادثات في وِدّ: المساعد يحجز موعداً لمريضة",
-          "en": "The Widd conversations screen: the assistant books an appointment"
+          "ar": "الصفحة الرئيسية في صحيحلي",
+          "en": "The Sahihly home page"
         }
       },
       {
-        "src": "/work/wid/today.webp",
+        "src": "/work/sahihly/report.webp",
         "title": {
-          "ar": "يوم العيادة في شاشة واحدة",
-          "en": "The clinic’s day on one screen"
+          "ar": "تقرير يشرح النتيجة",
+          "en": "A report that explains the result"
         },
         "body": {
-          "ar": "المواعيد، ومن وصله التذكير، ومن لم يصله بعد.",
-          "en": "Appointments, who got a reminder, and who has not yet."
+          "ar": "مؤشر من 100، وكل جملة ملوّنة حسب قوة الإشارة.",
+          "en": "A score out of 100, with each sentence coloured by the strength of its signal."
         },
         "alt": {
-          "ar": "لوحة وِدّ: مواعيد اليوم وحالة التذكيرات",
-          "en": "The Widd dashboard: today’s appointments and their reminders"
+          "ar": "تقرير الفحص في صحيحلي: مؤشر من 100 وجمل ملوّنة",
+          "en": "A Sahihly report: a score out of 100 and coloured sentences"
         }
       },
       {
-        "src": "/work/wid/reports.webp",
+        "src": {
+          "ar": "/work/sahihly/model-ar.webp",
+          "en": "/work/sahihly/model-en.webp"
+        },
         "title": {
-          "ar": "تقارير تُقرأ بسرعة",
-          "en": "Reports you can read at a glance"
+          "ar": "ثلاث طبقات تحليل",
+          "en": "Three layers of analysis"
         },
         "body": {
-          "ar": "حجم المواعيد، ونسبة الحضور، والأيام الأكثر ازدحاماً.",
-          "en": "Appointment volume, attendance, and the busiest days."
+          "ar": "مقاييس الأسلوب، وكاشف متخصص، ونموذج مدرّب للعربية.",
+          "en": "Style measures, a specialised detector, and a model trained for Arabic."
         },
         "alt": {
-          "ar": "شاشة التقارير في وِدّ، ببيانات تجريبية",
-          "en": "The Widd reports screen, with sample data"
+          "ar": "صفحة كيف يعمل صحيحلي: نموذج عربي وثلاث طبقات تحليل",
+          "en": "How Sahihly works: an Arabic model and three layers of analysis"
         }
       }
     ],
-    "note": {
-      "ar": "الأسماء والأرقام في الصور تجريبية.",
-      "en": "Names and numbers in the pictures are sample data."
+    "link": {
+      "ar": "https://sahihly.com/ar",
+      "en": "https://sahihly.com"
     },
-    "link": "https://pluto-system-lake.vercel.app/",
-    "phone": "/work/wid/phone-chat.webp",
-    "wire": "/work/wid/chat-wire.webp",
+    "phone": "/work/sahihly/phone.webp",
+    "wire": {
+      "ar": "/work/sahihly/home-ar-wire.webp",
+      "en": "/work/sahihly/home-en-wire.webp"
+    },
     "solution": {
-      "ar": "مساعد ذكي يتأكد من الدوام والمواعيد المتاحة ثم يحجز، ويذكّر المريض قبل موعده، ويسأله عن زيارته بعدها. والفريق يتابع كل شيء من لوحة واحدة، ويستلم أي محادثة بنفسه.",
-      "en": "An AI assistant checks opening hours and free slots, then books, reminds the patient before the visit, and asks about it afterwards. The team follows everything on one dashboard and can take over any conversation."
+      "ar": "منصة تحلل النص العربي والإنجليزي بنموذج دُرِّب خصيصاً على العربية، وتبيّن الجمل ذات النمط الآلي، وتساعد الكاتب على تحسين أسلوبه. والنتيجة مؤشر أسلوبي، وليست دليلاً.",
+      "en": "A platform that analyses Arabic and English text with a model trained specifically on Arabic, marks the sentences that read as machine-written, and helps the writer improve their style. The result is a style signal, not proof."
     },
     "tech": {
       "ar": [
-        "مساعد محادثة ذكي",
-        "ربط مع واتساب",
-        "ربط مع تيليجرام",
-        "ربط بقاعدة بيانات العيادة",
-        "تذكيرات تلقائية",
-        "لوحة تحكم وتقارير"
+        "Next.js 16",
+        "React 19",
+        "Tailwind 4",
+        "Cloudflare Workers",
+        "Supabase",
+        "ONNX model"
       ],
-      "en": [
-        "Conversational AI assistant",
-        "WhatsApp integration",
-        "Telegram integration",
-        "Connected to the clinic’s database",
-        "Automatic reminders",
-        "Dashboard and reports"
-      ]
+      "en": ["Next.js 16", "React 19", "Tailwind 4", "Cloudflare Workers", "Supabase", "ONNX model"]
+    },
+    "phoneRatio": 0.574,
+    "by": {
+      "ar": "محمد أبو سعادة",
+      "en": "Mohammad Abu Saada"
     }
   },
   {
@@ -201,104 +207,98 @@
     }
   },
   {
-    "slug": "sahihly",
+    "slug": "wid",
     "draft": true,
     "name": {
-      "ar": "صحيحلي",
-      "en": "Sahihly"
+      "ar": "وِدّ",
+      "en": "Widd"
     },
     "kind": {
-      "ar": "كاشف نصوص الذكاء الاصطناعي بالعربية",
-      "en": "An AI text detector for Arabic"
+      "ar": "منصة للعيادات",
+      "en": "A platform for clinics"
     },
     "problem": {
-      "ar": "معظم أدوات كشف نصوص الذكاء الاصطناعي بُنيت للإنجليزية ثم أضيفت إليها العربية، وتعطي رقماً دون أن تشرح سببه.",
-      "en": "Most AI text detectors were built for English with Arabic added later, and they give a number without explaining it."
+      "ar": "مرضى يكتبون للعيادة بعد الدوام فلا يرد أحد، وفريق يقضي وقته في الحجز والتذكير بدل المرضى.",
+      "en": "Patients write after hours and nobody answers, while the team spends its time on booking and reminders instead of patients."
     },
     "theme": {
-      "ground": "#1e1a30"
+      "ground": "#26132c"
     },
     "shots": [
       {
-        "src": {
-          "ar": "/work/sahihly/home-ar.webp",
-          "en": "/work/sahihly/home-en.webp"
-        },
+        "src": "/work/wid/chat.webp",
         "title": {
-          "ar": "الصق النص وافحصه",
-          "en": "Paste a text and check it"
+          "ar": "المساعد يرد ويحجز",
+          "en": "The assistant replies and books"
         },
         "body": {
-          "ar": "بالعربية أو الإنجليزية، من الكمبيوتر أو الموبايل.",
-          "en": "In Arabic or English, on a computer or a phone."
+          "ar": "على واتساب وتيليجرام، والفريق يستلم أي محادثة متى أراد.",
+          "en": "On WhatsApp and Telegram, and the team can take over any conversation."
         },
         "alt": {
-          "ar": "الصفحة الرئيسية في صحيحلي",
-          "en": "The Sahihly home page"
+          "ar": "شاشة المحادثات في وِدّ: المساعد يحجز موعداً لمريضة",
+          "en": "The Widd conversations screen: the assistant books an appointment"
         }
       },
       {
-        "src": "/work/sahihly/report.webp",
+        "src": "/work/wid/today.webp",
         "title": {
-          "ar": "تقرير يشرح النتيجة",
-          "en": "A report that explains the result"
+          "ar": "يوم العيادة في شاشة واحدة",
+          "en": "The clinic’s day on one screen"
         },
         "body": {
-          "ar": "مؤشر من 100، وكل جملة ملوّنة حسب قوة الإشارة.",
-          "en": "A score out of 100, with each sentence coloured by the strength of its signal."
+          "ar": "المواعيد، ومن وصله التذكير، ومن لم يصله بعد.",
+          "en": "Appointments, who got a reminder, and who has not yet."
         },
         "alt": {
-          "ar": "تقرير الفحص في صحيحلي: مؤشر من 100 وجمل ملوّنة",
-          "en": "A Sahihly report: a score out of 100 and coloured sentences"
+          "ar": "لوحة وِدّ: مواعيد اليوم وحالة التذكيرات",
+          "en": "The Widd dashboard: today’s appointments and their reminders"
         }
       },
       {
-        "src": {
-          "ar": "/work/sahihly/model-ar.webp",
-          "en": "/work/sahihly/model-en.webp"
-        },
+        "src": "/work/wid/reports.webp",
         "title": {
-          "ar": "ثلاث طبقات تحليل",
-          "en": "Three layers of analysis"
+          "ar": "تقارير تُقرأ بسرعة",
+          "en": "Reports you can read at a glance"
         },
         "body": {
-          "ar": "مقاييس الأسلوب، وكاشف متخصص، ونموذج مدرّب للعربية.",
-          "en": "Style measures, a specialised detector, and a model trained for Arabic."
+          "ar": "حجم المواعيد، ونسبة الحضور، والأيام الأكثر ازدحاماً.",
+          "en": "Appointment volume, attendance, and the busiest days."
         },
         "alt": {
-          "ar": "صفحة كيف يعمل صحيحلي: نموذج عربي وثلاث طبقات تحليل",
-          "en": "How Sahihly works: an Arabic model and three layers of analysis"
+          "ar": "شاشة التقارير في وِدّ، ببيانات تجريبية",
+          "en": "The Widd reports screen, with sample data"
         }
       }
     ],
-    "link": {
-      "ar": "https://sahihly.com/ar",
-      "en": "https://sahihly.com"
+    "note": {
+      "ar": "الأسماء والأرقام في الصور تجريبية.",
+      "en": "Names and numbers in the pictures are sample data."
     },
-    "phone": "/work/sahihly/phone.webp",
-    "wire": {
-      "ar": "/work/sahihly/home-ar-wire.webp",
-      "en": "/work/sahihly/home-en-wire.webp"
-    },
+    "link": "https://pluto-system-lake.vercel.app/",
+    "phone": "/work/wid/phone-chat.webp",
+    "wire": "/work/wid/chat-wire.webp",
     "solution": {
-      "ar": "منصة تحلل النص العربي والإنجليزي بنموذج دُرِّب خصيصاً على العربية، وتبيّن الجمل ذات النمط الآلي، وتساعد الكاتب على تحسين أسلوبه. والنتيجة مؤشر أسلوبي، وليست دليلاً.",
-      "en": "A platform that analyses Arabic and English text with a model trained specifically on Arabic, marks the sentences that read as machine-written, and helps the writer improve their style. The result is a style signal, not proof."
+      "ar": "مساعد ذكي يتأكد من الدوام والمواعيد المتاحة ثم يحجز، ويذكّر المريض قبل موعده، ويسأله عن زيارته بعدها. والفريق يتابع كل شيء من لوحة واحدة، ويستلم أي محادثة بنفسه.",
+      "en": "An AI assistant checks opening hours and free slots, then books, reminds the patient before the visit, and asks about it afterwards. The team follows everything on one dashboard and can take over any conversation."
     },
     "tech": {
       "ar": [
-        "Next.js 16",
-        "React 19",
-        "Tailwind 4",
-        "Cloudflare Workers",
-        "Supabase",
-        "ONNX model"
+        "مساعد محادثة ذكي",
+        "ربط مع واتساب",
+        "ربط مع تيليجرام",
+        "ربط بقاعدة بيانات العيادة",
+        "تذكيرات تلقائية",
+        "لوحة تحكم وتقارير"
       ],
-      "en": ["Next.js 16", "React 19", "Tailwind 4", "Cloudflare Workers", "Supabase", "ONNX model"]
-    },
-    "phoneRatio": 0.574,
-    "by": {
-      "ar": "محمد أبو سعادة",
-      "en": "Mohammad Abu Saada"
+      "en": [
+        "Conversational AI assistant",
+        "WhatsApp integration",
+        "Telegram integration",
+        "Connected to the clinic’s database",
+        "Automatic reminders",
+        "Dashboard and reports"
+      ]
     }
   }
 ]

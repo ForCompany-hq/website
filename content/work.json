@@ -189,20 +189,22 @@
     },
     "tech": {
       "ar": [
-        "بحث بالأداة أو بالمهمة",
-        "نظام تقييم بستة معايير",
-        "محرك مقارنة",
-        "عربي وإنجليزي بالاتجاهين",
-        "مدونة ومحتوى",
-        "واجهة خاصة بالموبايل"
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Supabase",
+        "Framer Motion",
+        "Vercel",
+        "Cloudflare"
       ],
       "en": [
-        "Search by tool or task",
-        "Six-criteria scoring",
-        "Side-by-side comparison",
-        "Arabic and English, both directions",
-        "Blog and content",
-        "A mobile interface of its own"
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Supabase",
+        "Framer Motion",
+        "Vercel",
+        "Cloudflare"
       ]
     }
   },
@@ -284,20 +286,24 @@
     },
     "tech": {
       "ar": [
-        "مساعد محادثة ذكي",
-        "ربط مع واتساب",
-        "ربط مع تيليجرام",
-        "ربط بقاعدة بيانات العيادة",
-        "تذكيرات تلقائية",
-        "لوحة تحكم وتقارير"
+        "Next.js",
+        "React 19",
+        "Tailwind CSS",
+        "Supabase",
+        "Vercel",
+        "WhatsApp",
+        "Telegram",
+        "مساعد محادثة ذكي"
       ],
       "en": [
-        "Conversational AI assistant",
-        "WhatsApp integration",
-        "Telegram integration",
-        "Connected to the clinic’s database",
-        "Automatic reminders",
-        "Dashboard and reports"
+        "Next.js",
+        "React 19",
+        "Tailwind CSS",
+        "Supabase",
+        "Vercel",
+        "WhatsApp",
+        "Telegram",
+        "Conversational AI"
       ]
     }
   }

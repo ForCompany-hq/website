@@ -32,7 +32,7 @@ export type Project = {
   phoneRatio?: number;
   /** A caveat about the pictures, such as sample data. */
   note?: Text;
-  link: string | null;
+  link: Src | null;
 };
 
 /**

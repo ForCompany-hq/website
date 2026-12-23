@@ -253,7 +253,10 @@
         }
       },
       {
-        "src": "/work/sahihly/model.webp",
+        "src": {
+          "ar": "/work/sahihly/model-ar.webp",
+          "en": "/work/sahihly/model-en.webp"
+        },
         "title": {
           "ar": "ثلاث طبقات تحليل",
           "en": "Three layers of analysis"
@@ -268,7 +271,10 @@
         }
       }
     ],
-    "link": "https://sahihly.com",
+    "link": {
+      "ar": "https://sahihly.com/ar",
+      "en": "https://sahihly.com"
+    },
     "phone": "/work/sahihly/phone.webp",
     "wire": {
       "ar": "/work/sahihly/home-ar-wire.webp",
@@ -291,8 +297,8 @@
     },
     "phoneRatio": 0.574,
     "by": {
-      "ar": "محمد",
-      "en": "Mohammad"
+      "ar": "محمد أبو سعادة",
+      "en": "Mohammad Abu Saada"
     }
   }
 ]

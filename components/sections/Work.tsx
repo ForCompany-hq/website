@@ -68,7 +68,7 @@ export async function Work() {
                 <>
                   {p.link ? (
                     <a
-                      href={p.link}
+                      href={src(p.link)}
                       className={buttonClassName("primary")}
                       target="_blank"
                       rel="noopener noreferrer"
